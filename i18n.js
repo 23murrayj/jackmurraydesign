@@ -52,7 +52,7 @@
 
       'hero.badge': "LET'S MAKE SOMETHING",
       'hero.cta': 'VIEW PROJECTS',
-      'hero.role': 'UX &<br>Visual Designer',
+      'hero.role': 'User Experience &<br>Visual Designer',
 
       'work.title': 'SELECTED PROJECTS',
       'filter.ALL': 'ALL',
