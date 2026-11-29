@@ -3440,6 +3440,10 @@ body.is-loading { overflow: hidden; }
    right in each. One rule where there were two. */
 @media (min-width: 1101px) {
   .cs-mast-media { margin-top: calc(var(--project-title-size) * 0.0928); }
+  /* 96.5% of the column, pinned right: the top and right edges stay put and the
+     foot comes up from 910 to about 884 at 1440, just under the brief box (869)
+     where it ran 41px past it. A fraction, so it holds as the column flexes. */
+  .cs-mast-media .cs-fig.is-portrait { width: 96.5%; margin-left: auto; }
 }
 /* A min-width query, which this stylesheet otherwise does not use, because
    the offset only means anything while the masthead is two columns. Below
