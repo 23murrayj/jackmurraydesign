@@ -1077,14 +1077,15 @@ body.is-loading { overflow: hidden; }
   background: var(--accent); border-radius: 50%; pointer-events: none;
   z-index: 1000; mix-blend-mode: difference;
   transform: translate(-50%, -50%);
-  transition: width .25s, height .25s, background .25s;
+  transition: width .25s, height .25s, background .25s, opacity .19s;
 }
-/* ONE HOVER SIZE: 30px over every link, button, card and enlargeable
-   picture, the colour unchanged. It was 60px in the highlight colour over
-   links and buttons (too big on top of link text) and 30 over pictures, and
-   the dot snapped back to 18 instantly after a picture. Now it eases both
-   ways, .19s. */
-.cursor-dot.big, .cursor-dot.zoom { width: 30px; height: 30px; transition-duration: .19s; }
+/* 30px over enlargeable pictures, 40px over anything clickable; both ease
+   both ways, .19s (the dot used to snap back to 18 after a picture). */
+.cursor-dot.zoom { width: 30px; height: 30px; transition-duration: .19s; }
+/* clickable things (links, buttons, cards) get 40px, and stop inverting: the
+   difference blend turned the words under the dot into an inverted outline, so
+   here it is a plain translucent disc and the text stays readable */
+.cursor-dot.big { width: 40px; height: 40px; transition-duration: .19s; mix-blend-mode: normal; opacity: .4; }
 @media (max-width: 900px) { .cursor-dot { display: none; } }
 
 /* NAV */
@@ -2692,19 +2693,24 @@ body.is-loading { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .card-cta-arrow, .card-cta { transition: none; }
 }
-/* TRIAL (2026-11-29): two across on a phone, so more than one project is on
-   screen at once. The cards go compact to fit ~187px columns. If it reads
-   too small, the one-column version is the previous commit; the fallback idea
-   is the one-column card with its CTA bar moved to the bottom right. */
 @media (max-width: 800px) {
-  .card-info { padding: 12px 12px 0; gap: 4px; }
-  .card-info h3 { font-size: 0.95rem; line-height: 1.1; }
-  .card-info p { font-size: 0.78rem; line-height: 1.4; }
-  .card-tags { margin-top: 4px; margin-bottom: 12px; gap: 2px 8px; }
-  .tag { font-size: 0.66rem; letter-spacing: 0.6px; }
-  .card-tags .tag + .tag { padding-left: 8px; }
-  .card-cta { margin: auto -12px 0; padding: 10px 12px; font-size: 0.66rem; letter-spacing: 0.4px; }
-  .card-media::after { width: 34px; height: 34px; font-size: 0.85rem; border-left-width: 2px; border-bottom-width: 2px; }
+  .gallery, .sk-cards { grid-template-columns: 1fr; }
+  /* One column means the second card is a full card-height down the page,
+     not beside the first - so the skeleton second block would stack
+     directly under the first and halve both. Only the first row is ever on
+     screen here, so drop it and let one block take the whole remainder. */
+  .sk-card:nth-child(2) { display: none; }
+  /* ON A PHONE the "View case study" bar is no longer a full-width strip: it
+     sits on the tags row, bottom right, and the extra rectangle is gone
+     (2026-11-29, Jack). The card is still one tap target. */
+  .card-info { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: end; padding-bottom: 22px; }
+  .card-info > h3, .card-info > p { grid-column: 1 / -1; }
+  .card-tags { margin-bottom: 0; }
+  .card-cta {
+    margin: 0; padding: 0; border-top: 0; gap: 8px; background: none;
+    justify-content: flex-end; align-self: end;
+  }
+  .card:active .card-cta, .card:focus-visible .card-cta { background: none; color: var(--accent-ink); }
 }
 
 /* ------------------------------------------------------------------------

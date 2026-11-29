@@ -1038,7 +1038,7 @@ function mediaTag(entry, projectId, index, projectTitle, eager) {
      own sizes and does not have one. */
   const srcset = (typeof entry === 'object' && entry.small && entry.w)
     ? ` srcset="${escapeAttr(entry.small)} 800w, ${escapeAttr(src)} ${entry.w}w"`
-      + ` sizes="50vw"` : '';
+      + ` sizes="(max-width: 800px) 100vw, 50vw"` : '';
   // An alt that came from the translation file has to be re-resolved when the
   // language changes. Stamping the project id and image index lets that happen
   // in place — re-rendering instead would restart any playing video and drop
@@ -1089,7 +1089,7 @@ function mediaTag(entry, projectId, index, projectTitle, eager) {
   const webpSet = (webpSmall && entry.w)
     ? `${escapeAttr(webpSmall)} 800w, ${escapeAttr(webp)} ${entry.w}w`
     : escapeAttr(webp);
-  const webpSizes = (webpSmall && entry.w) ? ` sizes="50vw"` : '';
+  const webpSizes = (webpSmall && entry.w) ? ` sizes="(max-width: 800px) 100vw, 50vw"` : '';
   /* The first gallery row is above the fold now that .hero is 66vh, and an
      image the visitor can already see has no business being lazy - lazy is
      for what is coming, and the browser's own margin is generous but it is
