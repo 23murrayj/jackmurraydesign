@@ -1335,6 +1335,7 @@ const FIG_ROW = { 1: 'cs-figs-1', 2: 'cs-figs-2', 3: 'cs-figs-3' };
 function renderCaseStudy(data) {
   const cs = data.caseStudy;
   projectDetailEl.classList.toggle('is-case', !!cs);
+  projectDetailEl.classList.toggle('is-bradley', !!(cs && cs.bradley));
   /* PARK THE BORROWED NODES BEFORE WIPING, or the wipe destroys them.
      This layout MOVES three permanent elements into itself - the chip, the
      <h2> and #projectStage - and the next render starts by replacing all
@@ -2723,6 +2724,19 @@ document.addEventListener('click', (e) => {
   navigate({ kind: 'project', id });
 });
 
+// GET IN TOUCH at the end of the about page: close the overlay, then land on
+// the contact section. The href is the no-JS fallback.
+document.addEventListener("click", (e) => {
+  const link = e.target.closest?.("[data-about-contact]");
+  if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  navigate({ kind: "home" });
+  setTimeout(() => {
+    const el = document.getElementById("contact");
+    if (el) el.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+  }, 80);
+});
+
 // Escape closes whichever overlay is currently open, restoring the
 // exact scroll position the user was at before it opened
 document.addEventListener('keydown', (e) => {
@@ -2918,7 +2932,10 @@ function animateCounter(el) {
   const duration = 1400;
   const start = performance.now();
   function frame(now) {
-    const progress = Math.min((now - start) / duration, 1);
+    // clamped at 0 too: rAF can hand the first frame a timestamp from just BEFORE
+    // performance.now() was read, so (now - start) is briefly negative and the
+    // cubic ease turns that into a negative count (the stats flashed "-1")
+    const progress = Math.max(0, Math.min((now - start) / duration, 1));
     const eased = 1 - Math.pow(1 - progress, 3);
     el.textContent = Math.round(eased * target) + suffix;
     if (progress < 1) requestAnimationFrame(frame);

@@ -233,6 +233,7 @@
       'about.stat.countries': "Countries visited",
       'about.stat.now': "Where I am right now",
       'about.readmore': "HOW I GOT HERE",
+      'aboutpage.contact': 'GET IN TOUCH →',
       'about.resume': 'VIEW MY OFFICIAL RESUME ↗︎',
 
       'aboutpage.back': '← BACK',
@@ -270,7 +271,7 @@
       'tl.5.desc': '3D design and animation, which is where Journey to the Oasis came from.',
       'tl.6.year': 'NEXT',
       'tl.6.role': 'Final year at Bradley!',
-      'tl.6.desc': 'Back from Milan in December, finishing the degree in May 2027, then grad school. Open to freelance now, and to internships or full-time work along the way.',
+      'tl.6.desc': 'Back in Peoria in January, finishing the degree in May 2027, then grad school. Open to freelance now, and to internships or full-time work along the way.',
 
       'magnetic.rows': ["LET'S MAKE", 'SOMETHING.'],
       'magnetic.aria': "Let's make something.",
@@ -518,6 +519,7 @@
       'about.stat.countries': "Países visitados",
       'about.stat.now': "Dónde estoy ahora mismo",
       'about.readmore': "CÓMO LLEGUÉ AQUÍ",
+      'aboutpage.contact': 'ESCRÍBEME →',
       'about.resume': 'VER MI CV OFICIAL ↗︎',
 
       'aboutpage.back': '← VOLVER',
@@ -555,7 +557,7 @@
       'tl.5.desc': 'Diseño 3D y animación, de donde salió Journey to the Oasis.',
       'tl.6.year': 'SIGUIENTE',
       'tl.6.role': '¡Último curso en Bradley!',
-      'tl.6.desc': 'Vuelta de Milán en diciembre, fin de carrera en mayo de 2027 y después un máster. Disponible para freelance ahora, y para prácticas o jornada completa por el camino.',
+      'tl.6.desc': 'De vuelta en Peoria en enero, fin de carrera en mayo de 2027 y después un máster. Disponible para freelance ahora, y para prácticas o jornada completa por el camino.',
 
       'magnetic.rows': ['HAGAMOS', 'ALGO JUNTOS.'],
       'magnetic.aria': 'Hagamos algo juntos.',
@@ -801,6 +803,7 @@
       'about.stat.countries': "訪れた国",
       'about.stat.now': "いま居る場所",
       'about.readmore': "ここに至るまで",
+      'aboutpage.contact': '連絡する →',
       'about.resume': '正式な履歴書を見る ↗︎',
 
       'aboutpage.back': '← 戻る',
@@ -838,7 +841,7 @@
       'tl.5.desc': '3Dデザインとアニメーション。Journey to the Oasisはここから生まれました。',
       'tl.6.year': 'これから',
       'tl.6.role': 'ブラッドリーでの最終学年！',
-      'tl.6.desc': '12月にミラノから戻り、2027年5月に卒業、その後は大学院へ進む予定です。今はフリーランス、その途中でインターンやフルタイムのお話も歓迎します。',
+      'tl.6.desc': '1月にピオリアへ戻り、2027年5月に卒業、その後は大学院へ進む予定です。今はフリーランス、その途中でインターンやフルタイムのお話も歓迎します。',
 
       'magnetic.rows': ['なにか', 'つくろう。'],
       'magnetic.aria': 'なにかつくろう。',
@@ -1084,6 +1087,7 @@
       'about.stat.countries': "Paesi visitati",
       'about.stat.now': "Dove sono adesso",
       'about.readmore': "COME CI SONO ARRIVATO",
+      'aboutpage.contact': 'SCRIVIMI →',
       'about.resume': 'GUARDA IL MIO CV UFFICIALE ↗︎',
 
       'aboutpage.back': '← INDIETRO',
@@ -1121,7 +1125,7 @@
       'tl.5.desc': 'Design 3D e animazione, da cui è nato Journey to the Oasis.',
       'tl.6.year': 'PROSSIMO',
       'tl.6.role': 'Ultimo anno alla Bradley!',
-      'tl.6.desc': 'Rientro da Milano a dicembre, laurea a maggio 2027 e poi la magistrale. Disponibile per freelance adesso, e per stage o full-time lungo il percorso.',
+      'tl.6.desc': 'Rientro a Peoria a gennaio, laurea a maggio 2027 e poi la magistrale. Disponibile per freelance adesso, e per stage o full-time lungo il percorso.',
 
       'magnetic.rows': ['CREIAMO', 'QUALCOSA.'],
       'magnetic.aria': 'Creiamo qualcosa.',

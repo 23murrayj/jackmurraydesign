@@ -3055,6 +3055,15 @@ body.is-loading { overflow: hidden; }
 .project-detail:not(.is-case) .project-media.layout-masonry { display: contents; }
 .project-detail:not(.is-case) .project-media { margin-bottom: 0; }
 .project-detail.is-case .project-bar { display: contents; }
+/* POT CLIP ONLY (bradley has its own sticky bar): the back button sits in a
+   solid band like the short pages, so the first screen of scrolling passes
+   under a clean edge. Jack may revert this: it is one scroll before the body
+   copy takes over. */
+.project-detail.is-case:not(.is-bradley) .project-bar {
+  display: block; position: sticky; top: 0; z-index: 5;
+  background: var(--white); padding: 14px 0 18px; margin-bottom: 18px;
+}
+.project-detail.is-case:not(.is-bradley) .project-back { position: static; margin-bottom: 0; }
 .project-detail:not(.is-case) { padding-top: 50px; }   /* 68 less the bar's own 18 */
 .project-detail:not(.is-case) .project-bar {
   position: sticky; top: 0; z-index: 5;
@@ -5042,7 +5051,12 @@ body.is-loading { overflow: hidden; }
     box-shadow: 5px 5px 0 var(--highlight);
   }
 }
-.about-page-intro .cv-btn { margin-top: 8px; }
+.about-page-intro .about-actions { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 14px; }
+/* the resume is the second action, so it is the quiet one: same box, outline only */
+.cv-btn.is-quiet { background: transparent; color: var(--black); border-color: var(--black); }
+@media (hover: hover) {
+  .cv-btn.is-quiet:hover { color: var(--black); }
+}
 
 /* dark-mode-only static texture inside the about slab */
 :root[data-theme="dark"] .about::before {
@@ -5718,11 +5732,10 @@ body.is-loading { overflow: hidden; }
   margin: 0;
   font-size: 0.75rem; /* 12px; was 10.6 */
   letter-spacing: 0.4px;
-  /* centred across the full footer width; on a phone it wraps into centred
-     lines, and 1.9 is the row gap between them. The separators are glued to
+  /* left-aligned with the copyright row below it (it was centred); on a phone it wraps into lines, and 1.9 is the row gap between them. The separators are glued to
      the item before them with a no-break space (in the strings), so a line
      can end on a dot but never begin on one. */
-  text-align: center;
+  text-align: left;
   text-wrap: balance;
   line-height: 1.9;
   color: color-mix(in srgb, var(--paper) 70%, transparent);
@@ -5737,7 +5750,7 @@ body.is-loading { overflow: hidden; }
      NOT in word-spacing, which also widened the gap inside "Four languages".
      The trailing letter-space is balanced on the left so the run is
      optically centred too */
-  padding-left: 0.4px;
+  padding-left: 0;
 }
 @media (max-width: 700px) {
   .footer-row { flex-wrap: wrap; row-gap: 10px; }
