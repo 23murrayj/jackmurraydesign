@@ -1079,15 +1079,12 @@ body.is-loading { overflow: hidden; }
   transform: translate(-50%, -50%);
   transition: width .25s, height .25s, background .25s;
 }
-.cursor-dot.big { width: 60px; height: 60px; background: var(--highlight); }
-/* 30, NOT THE 60 .big USES, and it keeps the accent rather than taking the
-   highlight: this is a hint that the picture opens, not the large playful
-   state the cards and the buttons get. Its own duration, because the ask
-   was 180-200ms where the shared one is 250. */
-.cursor-dot.zoom { width: 30px; height: 30px; transition-duration: .19s; }
-/* worn for exactly one reflow, to take the dot back to 18 with no
-   animation at all - "return it to 18px immediately when leaving". */
-.cursor-dot.no-anim { transition: none; }
+/* ONE HOVER SIZE: 30px over every link, button, card and enlargeable
+   picture, the colour unchanged. It was 60px in the highlight colour over
+   links and buttons (too big on top of link text) and 30 over pictures, and
+   the dot snapped back to 18 instantly after a picture. Now it eases both
+   ways, .19s. */
+.cursor-dot.big, .cursor-dot.zoom { width: 30px; height: 30px; transition-duration: .19s; }
 @media (max-width: 900px) { .cursor-dot { display: none; } }
 
 /* NAV */
@@ -2695,13 +2692,19 @@ body.is-loading { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .card-cta-arrow, .card-cta { transition: none; }
 }
+/* TRIAL (2026-11-29): two across on a phone, so more than one project is on
+   screen at once. The cards go compact to fit ~187px columns. If it reads
+   too small, the one-column version is the previous commit; the fallback idea
+   is the one-column card with its CTA bar moved to the bottom right. */
 @media (max-width: 800px) {
-  .gallery, .sk-cards { grid-template-columns: 1fr; }
-  /* One column means the second card is a full card-height down the page,
-     not beside the first - so the skeleton's second block would stack
-     directly under the first and halve both. Only the first row is ever on
-     screen here, so drop it and let one block take the whole remainder. */
-  .sk-card:nth-child(2) { display: none; }
+  .card-info { padding: 12px 12px 0; gap: 4px; }
+  .card-info h3 { font-size: 0.95rem; line-height: 1.1; }
+  .card-info p { font-size: 0.78rem; line-height: 1.4; }
+  .card-tags { margin-top: 4px; margin-bottom: 12px; gap: 2px 8px; }
+  .tag { font-size: 0.66rem; letter-spacing: 0.6px; }
+  .card-tags .tag + .tag { padding-left: 8px; }
+  .card-cta { margin: auto -12px 0; padding: 10px 12px; font-size: 0.66rem; letter-spacing: 0.4px; }
+  .card-media::after { width: 34px; height: 34px; font-size: 0.85rem; border-left-width: 2px; border-bottom-width: 2px; }
 }
 
 /* ------------------------------------------------------------------------
