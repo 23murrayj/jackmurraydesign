@@ -1082,10 +1082,10 @@ body.is-loading { overflow: hidden; }
 /* 30px over enlargeable pictures, 40px over anything clickable; both ease
    both ways, .19s (the dot used to snap back to 18 after a picture). */
 .cursor-dot.zoom { width: 30px; height: 30px; transition-duration: .19s; }
-/* clickable things (links, buttons, cards) get 40px, and stop inverting: the
-   difference blend turned the words under the dot into an inverted outline, so
-   here it is a plain translucent disc and the text stays readable */
-.cursor-dot.big { width: 40px; height: 40px; transition-duration: .19s; mix-blend-mode: normal; opacity: .4; }
+/* clickable things (links, buttons, cards): 40px, the inverting blend kept (Jack likes it).
+   If the inverted words still look outlined, the translucent disc (mix-blend-mode: normal;
+   opacity: .4) is the fallback - it is in commit 517775d. */
+.cursor-dot.big { width: 40px; height: 40px; transition-duration: .19s; }
 @media (max-width: 900px) { .cursor-dot { display: none; } }
 
 /* NAV */
@@ -3225,7 +3225,7 @@ body.is-loading { overflow: hidden; }
   .project-detail:not(.is-case) .project-video-frame { order: 6; margin-top: 40px; }
   .project-detail:not(.is-case) .project-body-copy { order: 7; margin: 40px 0 0; }
   .project-detail:not(.is-case) .project-mixed-aside { order: 8; margin-top: 40px; }
-  .project-detail.has-stack .project-mixed-stack { order: 8; margin-top: 40px; align-items: stretch; }
+  .project-detail.has-stack .project-mixed-stack { order: 8; margin-top: 40px; display: flex; flex-direction: column; gap: 24px; align-items: stretch; }  /* the two photographs were touching: this stack has no flex of its own below 901 */
   .project-detail.has-stack .project-mixed-stack > div.is-bookmark,
   .project-detail.has-stack .project-mixed-stack > div.is-stage { width: 100%; }
   .project-detail:not(.is-case) .project-mixed-details,
