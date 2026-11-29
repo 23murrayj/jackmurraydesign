@@ -1988,7 +1988,6 @@ body.is-loading { overflow: hidden; }
      in that hard; a hair of negative keeps the two lines reading as one
      object without closing the counters up. */
   letter-spacing: -0.012em;
-  text-transform: uppercase;
   /* the widest gap in the column: nothing comes between saying and doing,
      so this is the whole separation between them. See the rhythm note on
      .badge-available for where 1.3 comes from. No !important - the only

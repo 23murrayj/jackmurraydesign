@@ -52,7 +52,7 @@
 
       'hero.badge': "LET'S MAKE SOMETHING",
       'hero.cta': 'VIEW PROJECTS',
-      'hero.role': 'UX DESIGNER &<br>DIGITAL CREATIVE',
+      'hero.role': 'UX &<br>Visual Designer',
 
       'work.title': 'SELECTED PROJECTS',
       'filter.ALL': 'ALL',
@@ -338,7 +338,7 @@
 
       'hero.badge': 'HAGAMOS ALGO JUNTOS',
       'hero.cta': 'VER PROYECTOS',
-      'hero.role': 'DISEÑADOR UX &<br>CREATIVO DIGITAL',
+      'hero.role': 'Diseñador UX &<br>visual',
 
       'work.title': 'PROYECTOS SELECCIONADOS',
       'filter.ALL': 'TODOS',
@@ -622,7 +622,7 @@
 
       'hero.badge': 'なにかつくろう',
       'hero.cta': 'プロジェクトを見る',
-      'hero.role': 'UXデザイナー &<br>デジタルクリエイティブ',
+      'hero.role': 'UX &<br>ビジュアルデザイナー',
 
       'work.title': '選りすぐりのプロジェクト',
       'filter.ALL': 'すべて',
@@ -906,7 +906,7 @@
 
       'hero.badge': 'CREIAMO QUALCOSA',
       'hero.cta': 'GUARDA I PROGETTI',
-      'hero.role': 'DESIGNER UX &<br>CREATIVO DIGITALE',
+      'hero.role': 'Designer UX &<br>visual',
 
       'work.title': 'PROGETTI SELEZIONATI',
       'filter.ALL': 'TUTTI',
