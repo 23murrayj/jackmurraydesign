@@ -95,6 +95,11 @@
   font-style: normal; font-weight: 700; font-display: swap;
   src: url(assets/fonts/satoshi-bold.woff2) format('woff2');
 }
+@font-face {
+  font-family: 'Satoshi';
+  font-style: normal; font-weight: 900; font-display: swap;
+  src: url(assets/fonts/satoshi-black.woff2) format('woff2');
+}
 
 /* ------------------------------------------------------------------------
    SECTION 02 · RESET & GLOBAL INVARIANTS
@@ -7162,3 +7167,6 @@ html { font-synthesis: none; }
 .about-page-intro h2, .about-page-subhead, .timeline-role, .stat-num,
 .contact-statement, .social-link, .chaos-stop-btn, .chaos-play-btn-large,
 .pong-end-msg, #pongRematch { font-weight: 400; }
+/* TRIAL: the headline in Satoshi Black (a real 900 face, so no synthesis).
+   Placed after the pin-to-400 list above on purpose. */
+.hero-name { font-family: 'Satoshi', var(--ff-display); font-weight: 900; }
