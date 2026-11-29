@@ -186,6 +186,8 @@ const projectData = {
     year: '2026',
     role: 'UX Designer',
     layout: 'case',
+    // process order: the discipline, then research, structure, screens, brand. Figma is in the Tools row, not here (skills are not software)
+    skills: ['skill.ux-design', 'skill.user-research', 'skill.wireframing', 'skill.ui-design', 'skill.brand-identity'],
     caseStudy: { bradley: true, next: 'pot-clip' },
     detailImages: []
   },
@@ -1822,7 +1824,10 @@ function renderBradleyStudy(data) {
       + '<span class="cs-eyebrow">A program page redesign for Bradley\'s Graphic and UX Design major, 2026</span>'
       + '<p class="cs-lede">Researched, rebuilt and still iterating on the page students use to choose the program.</p>'
       + '<dl class="cs-meta">' + meta.map((p) => '<div><dt class="cs-meta-k">' + p[0] + '</dt><dd class="cs-meta-v">' + bdE(p[1]) + '</dd></div>').join('') + '</dl>'
-      + '<ul class="cs-tags"><li class="cs-tags-cat"></li></ul>'
+      // the same keyword row as Pot Clip: the last two chips travel together so neither widows
+      + '<ul class="cs-tags"><li class="cs-tags-cat"></li>'
+        + data.skills.slice(0, -2).map((k) => csText('li', 'cs-tag', k)).join('')
+        + '<li class="cs-tag-pair">' + data.skills.slice(-2).map((k) => csText('span', 'cs-tag', k)).join('') + '</li></ul>'
       + '<div class="cs-brief"><h3 class="cs-brief-t">The brief</h3>'
         + '<p class="cs-brief-b">Bradley\'s UX major is becoming Graphic and UX Design. Redesign its program page so students choosing a college get a new name, a new story and a clear next step.</p></div>'
     + '</div>'
