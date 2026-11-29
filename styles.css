@@ -92,6 +92,11 @@
 }
 @font-face {
   font-family: 'Satoshi';
+  font-style: normal; font-weight: 500; font-display: swap;
+  src: url(assets/fonts/satoshi-medium.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Satoshi';
   font-style: normal; font-weight: 700; font-display: swap;
   src: url(assets/fonts/satoshi-bold.woff2) format('woff2');
 }
@@ -7157,6 +7162,15 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
    fallback is Noto Sans JP and a real 900 exists.
    ========================================================================== */
 html { font-synthesis: none; }
+/* TRIAL: Pot Clip page body face in Satoshi. Everything there that reads
+   --ff-body follows; display faces are untouched. Bradley (.is-bradley)
+   keeps Space Grotesk. To undo: delete this rule. */
+.project-detail.is-case:not(.is-bradley) {
+  --ff-body: 'Satoshi', 'Space Grotesk', 'Noto Sans JP', sans-serif;
+  /* re-declared here because body resolved var(--ff-body) once and its
+     children inherit that computed value, not the new variable */
+  font-family: var(--ff-body);
+}
 .nav-logo, .hero-name, .section-head h2, .gallery-fallback-title,
 .card-info h3, .video-caption, .project-body h2, .cs-title-slot h2,
 .cs-brief-t, .cs-h, .bd-stat-n, .bd-decision-h h4, .cs-defs dt, .cs-step-cap, .cs-next-t,
