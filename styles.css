@@ -1981,7 +1981,7 @@ body.is-loading { overflow: hidden; }
      TRIAL: Archivo (text weights, variable) on this line; the body face
      behind it is the fallback. */
   font-family: 'Archivo', var(--ff-body);
-  font-weight: 700;
+  font-weight: 400;
   /* cqw, not vw. This column is not a fraction of the viewport: .hero-name
      is sized by "MURRAY." at its min-content width, so the name track takes
      900px of a 1440px screen and leaves the side column 356. A vw-based size
