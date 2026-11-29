@@ -1940,6 +1940,10 @@ body.is-loading { overflow: hidden; }
    few px more generous than it looks. The numbers above are what you can
    actually see, which is the only version that counts. */
 .badge-available { margin-bottom: calc(var(--role-size) * 0.8); }
+/* TRIAL: the hero column wears Satoshi throughout (badge, role line, CTA).
+   The name stays Archivo Black. Scoped to .hero-side so no other badge or
+   .btn-block on the site changes. */
+.hero-side .badge-available, .hero-side .btn-block { font-family: 'Satoshi', var(--ff-body); }
 /* The standing role line. Display face at a size that can hold the column
    on its own, tracked tight so two lines stack as a block rather than a
    sentence. clamp so it never outgrows the column it sits in. */
