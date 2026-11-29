@@ -90,6 +90,11 @@
   font-style: normal; font-weight: 400; font-display: swap;
   src: url(assets/fonts/satoshi-regular.woff2) format('woff2');
 }
+@font-face {
+  font-family: 'Satoshi';
+  font-style: normal; font-weight: 700; font-display: swap;
+  src: url(assets/fonts/satoshi-bold.woff2) format('woff2');
+}
 
 /* ------------------------------------------------------------------------
    SECTION 02 · RESET & GLOBAL INVARIANTS
@@ -1969,7 +1974,7 @@ body.is-loading { overflow: hidden; }
      TRIAL: Satoshi (Fontshare, 27KB, regular only) on this line alone; the
      body face behind it is the fallback. */
   font-family: 'Satoshi', var(--ff-body);
-  font-weight: 400;
+  font-weight: 700;
   /* cqw, not vw. This column is not a fraction of the viewport: .hero-name
      is sized by "MURRAY." at its min-content width, so the name track takes
      900px of a 1440px screen and leaves the side column 356. A vw-based size
