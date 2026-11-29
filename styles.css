@@ -1079,16 +1079,16 @@ body.is-loading { overflow: hidden; }
   transform: translate(-50%, -50%);
   transition: width .25s, height .25s, background .25s, opacity .19s;
 }
-/* 30px over enlargeable pictures, 40px over anything clickable; both ease
+/* 30px over enlargeable pictures and over anything clickable; both ease
    both ways, .19s (the dot used to snap back to 18 after a picture). */
 .cursor-dot.zoom { width: 30px; height: 30px; transition-duration: .19s; }
-/* clickable things (links, buttons, cards): 40px, the inverting blend kept (Jack likes it),
+/* clickable things (links, buttons, cards): 30px (was 60 originally, 40 for a day), the inverting blend kept (Jack likes it),
    and the --highlight colour it always had. THE BLACK OUTLINE WAS MY DOING: I had dropped the
    colour change, so the dot stayed --accent, and a difference blend of coral over anything
    coral is black - the badge's coral shadow bar, the section marks, the full stop - plus a
    dark fringe on the antialiased rim over them. Stone/lime is not in the page's coral
    family, so nothing it crosses cancels to black. (Fallback: the translucent disc in 517775d.) */
-.cursor-dot.big { width: 40px; height: 40px; transition-duration: .19s; background: var(--highlight); }
+.cursor-dot.big { width: 30px; height: 30px; transition-duration: .19s; background: var(--highlight); }
 @media (max-width: 900px) { .cursor-dot { display: none; } }
 
 /* NAV */
