@@ -1924,7 +1924,12 @@ function csBarUpdate() {
   const main = projectCase.querySelector('.cs-main');
   if (!main) return;
   const top = projectOverlay.getBoundingClientRect().top;
-  projectDetailEl.classList.toggle('cs-bar-clear', main.getBoundingClientRect().top - top <= 80);
+  // hysteresis: clears at 80px, returns only past 200px, so hovering at the
+  // threshold cannot make the band flicker on and off
+  const d = main.getBoundingClientRect().top - top;
+  const clear = projectDetailEl.classList.contains('cs-bar-clear');
+  if (!clear && d <= 80) projectDetailEl.classList.add('cs-bar-clear');
+  else if (clear && d > 200) projectDetailEl.classList.remove('cs-bar-clear');
 }
 projectOverlay.addEventListener('scroll', csBarUpdate, { passive: true });
 
