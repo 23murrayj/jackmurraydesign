@@ -1354,7 +1354,7 @@ function renderCaseStudy(data) {
   if (projectStage.parentElement !== projectDetailEl) {
     projectDetailEl.insertBefore(projectStage, projectCase);
   }
-  projectDetailEl.classList.remove('bd-stuck');
+  projectDetailEl.classList.remove('bd-stuck', 'cs-bar-clear');
   if (!cs) { projectCase.innerHTML = ''; return; }
   if (cs.bradley) { renderBradleyStudy(data); return; }
 
@@ -1917,6 +1917,16 @@ function bdUpdate() {
      where you are in the sections. */
 }
 projectOverlay.addEventListener('scroll', bdUpdate, { passive: true });
+
+// Pot Clip: the solid top band is only needed until the sections start
+function csBarUpdate() {
+  if (!projectDetailEl.classList.contains('is-case') || projectDetailEl.classList.contains('is-bradley')) return;
+  const main = projectCase.querySelector('.cs-main');
+  if (!main) return;
+  const top = projectOverlay.getBoundingClientRect().top;
+  projectDetailEl.classList.toggle('cs-bar-clear', main.getBoundingClientRect().top - top <= 80);
+}
+projectOverlay.addEventListener('scroll', csBarUpdate, { passive: true });
 
 function bdCloseMenu() {
   const btn = projectCase.querySelector('[data-bd-menu-btn][aria-expanded="true"]');

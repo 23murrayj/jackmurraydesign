@@ -3064,6 +3064,11 @@ body.is-loading { overflow: hidden; }
   background: var(--white); padding: 14px 0 18px; margin-bottom: 18px;
 }
 .project-detail.is-case:not(.is-bradley) .project-back { position: static; margin-bottom: 0; }
+/* once the sections begin (research onward) the band has nothing to cover: the
+   white fades out and the button floats alone, no layout change */
+.project-detail.is-case:not(.is-bradley) .project-bar { transition: background-color .3s ease; }
+.project-detail.is-case.cs-bar-clear .project-bar { background: transparent; pointer-events: none; }
+.project-detail.is-case.cs-bar-clear .project-back { pointer-events: auto; }
 .project-detail:not(.is-case) { padding-top: 50px; }   /* 68 less the bar's own 18 */
 .project-detail:not(.is-case) .project-bar {
   position: sticky; top: 0; z-index: 5;
@@ -5045,18 +5050,18 @@ body.is-loading { overflow: hidden; }
   transition: background .25s, color .25s, transform .25s, box-shadow .25s;
 }
 @media (hover: hover) {
+  /* the house button: no colour change, a 3px lift into a 6px block 3px past
+     the resting silhouette (.form-submit, .project-back, .btn-block). The fill
+     is --accent so the block is --black, which flips with the theme. */
   .cv-btn:hover {
-    background: transparent; color: var(--accent-ink);
     transform: translate(calc(-1 * var(--lift-x)), calc(-1 * var(--lift-y)));
-    box-shadow: 5px 5px 0 var(--highlight);
+    box-shadow: 6px 6px 0 var(--black);
   }
 }
-.about-page-intro .about-actions { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 14px; }
-/* the resume is the second action, so it is the quiet one: same box, outline only */
-.cv-btn.is-quiet { background: transparent; color: var(--black); border-color: var(--black); }
-@media (hover: hover) {
-  .cv-btn.is-quiet:hover { color: var(--black); }
-}
+.cv-btn:active { transform: translate(0, 0); box-shadow: 0 0 0 var(--black); }
+.about-page-intro .cv-btn { margin-top: 8px; }
+/* the closing action, under the skills: a rule above it ends the page */
+.about-end { margin-top: 56px; padding-top: 36px; border-top: 3px solid var(--black); }
 
 /* dark-mode-only static texture inside the about slab */
 :root[data-theme="dark"] .about::before {
@@ -5738,6 +5743,7 @@ body.is-loading { overflow: hidden; }
   text-align: left;
   text-wrap: balance;
   line-height: 1.9;
+  font-weight: 400; /* the footer is 700; this credit line is meant to be quiet */
   color: color-mix(in srgb, var(--paper) 70%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--paper) 16%, transparent);
   /* the text is centred BETWEEN the footer's top edge and this rule: the
