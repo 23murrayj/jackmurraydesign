@@ -7240,3 +7240,8 @@ html { font-synthesis: none; }
 }
 .project-detail.is-case:not(.is-bradley) :is(.cs-title-slot h2, .project-body h2, .cs-brief-t, .cs-h,
   .cs-defs dt, .cs-step-cap, .cs-step-cap::before, .cs-next-t) { font-weight: 800; }
+
+/* TRIAL: the section headings (SELECTED PROJECTS, ABOUT, contact) in
+   Bricolage Grotesque ExtraBold too. The loading skeleton's heading bar is
+   still sized for Archivo Black and is not re-measured. To undo: delete this rule. */
+.section-head h2 { font-family: 'Bricolage Grotesque', var(--ff-display); font-weight: 800; }
