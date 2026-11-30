@@ -1177,8 +1177,7 @@ body.is-loading { overflow: hidden; }
 }
 .nav-links { display: flex; gap: 36px; }
 .nav-links a {
-  font-family: 'Archivo', var(--ff-body); /* TRIAL */
-  font-stretch: 85%;
+  font-family: 'IBM Plex Sans', var(--ff-body); /* TRIAL */
   font-weight: 700; font-size: 0.85rem; letter-spacing: 1.5px;
   position: relative; padding-bottom: 4px;
 }
@@ -1961,7 +1960,7 @@ body.is-loading { overflow: hidden; }
 /* TRIAL: the hero column wears Archivo throughout (badge, role line, CTA).
    The name stays Archivo Black. Scoped to .hero-side so no other badge or
    .btn-block on the site changes. */
-.hero-side .badge-available, .hero-side .btn-block { font-family: 'Archivo', var(--ff-body); font-stretch: 85%; }
+.hero-side .badge-available, .hero-side .btn-block { font-family: 'IBM Plex Sans', var(--ff-body); }
 /* The standing role line. Display face at a size that can hold the column
    on its own, tracked tight so two lines stack as a block rather than a
    sentence. clamp so it never outgrows the column it sits in. */
@@ -1995,7 +1994,7 @@ body.is-loading { overflow: hidden; }
      Noto still backs it per glyph, so "UXデザイナー" resolves unchanged.
      TRIAL: Archivo (variable) on this line; the body face
      behind it is the fallback. */
-  font-family: 'Archivo', var(--ff-body);
+  font-family: 'IBM Plex Sans', var(--ff-body);
   font-weight: 400;
   /* cqw, not vw. This column is not a fraction of the viewport: .hero-name
      is sized by "MURRAY." at its min-content width, so the name track takes
@@ -7219,9 +7218,15 @@ html { font-synthesis: none; }
 }
 .cs-fonts button[aria-pressed="true"] { background: var(--black); color: var(--white); }
 .project-detail.is-case.cs-bar-clear .cs-fonts { pointer-events: auto; }
-.nav-logo, .hero-name, .section-head h2, .gallery-fallback-title,
+.nav-logo, .section-head h2, .gallery-fallback-title,
 .card-info h3, .video-caption, .project-body h2, .cs-title-slot h2,
 .cs-brief-t, .cs-h, .bd-stat-n, .bd-decision-h h4, .cs-defs dt, .cs-step-cap, .cs-next-t,
 .about-page-intro h2, .about-page-subhead, .timeline-role, .stat-num,
 .contact-statement, .social-link, .chaos-stop-btn, .chaos-play-btn-large,
 .pong-end-msg, #pongRematch { font-weight: 400; }
+
+/* TRIAL: hero name in Bricolage Grotesque ExtraBold instead of Archivo Black
+   (the secondary hero text is IBM Plex Sans, set above). Weight 800 is the
+   heaviest the file has. To undo: delete this rule and put .hero-name back in
+   the weight-400 pin list above. */
+.hero-name { font-family: 'Bricolage Grotesque', var(--ff-display); font-weight: 800; }
