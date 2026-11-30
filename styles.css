@@ -7230,3 +7230,13 @@ html { font-synthesis: none; }
    heaviest the file has. To undo: delete this rule and put .hero-name back in
    the weight-400 pin list above. */
 .hero-name { font-family: 'Bricolage Grotesque', var(--ff-display); font-weight: 800; }
+
+/* TRIAL: Pot Clip display type in Bricolage Grotesque ExtraBold instead of
+   Archivo Black. --ff-display is redefined on the panel so everything that
+   reads it follows; the weight pin (400, right for Archivo Black's single
+   face) is overridden to 800 on the same elements. To undo: delete this block. */
+.project-detail.is-case:not(.is-bradley) {
+  --ff-display: 'Bricolage Grotesque', 'Noto Sans JP', sans-serif;
+}
+.project-detail.is-case:not(.is-bradley) :is(.cs-title-slot h2, .project-body h2, .cs-brief-t, .cs-h,
+  .cs-defs dt, .cs-step-cap, .cs-step-cap::before, .cs-next-t) { font-weight: 800; }
