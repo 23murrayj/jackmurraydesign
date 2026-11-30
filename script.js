@@ -1941,8 +1941,8 @@ projectOverlay.addEventListener('scroll', csBarUpdate, { passive: true });
 (function csFontTrial() {
   const box = document.getElementById('csFonts');
   if (!box) return;
-  const FONTS = [['archivo', 'Archivo'], ['satoshi', 'Satoshi'], ['sf', 'SF Pro'],
-                 ['plex', 'IBM Plex'], ['mona', 'Mona Sans'], ['grotesk', 'Space Grotesk']];
+  const FONTS = [['archivo', 'Archivo'], ['satoshi', 'Satoshi'], 
+                 ['plex', 'IBM Plex'], ['mona', 'Mona Sans'], ['grotesk', 'Space Grotesk'], ['bricolage', 'Bricolage'], ['spline', 'Spline Sans']];
   let cur = 'archivo';
   try { cur = sessionStorage.getItem('csFont') || cur; } catch (e) {}
   const apply = (k) => {
