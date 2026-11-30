@@ -7175,6 +7175,17 @@ html { font-synthesis: none; }
 .project-detail.is-case:not(.is-bradley) .cs-prose,
 .project-detail.is-case:not(.is-bradley) .cs-prose-p,
 .project-detail.is-case:not(.is-bradley) .cs-defs dd { font-size: 18px; }
+/* The tiers under the paragraphs follow it up one notch so the steps stay
+   visible: 15.2 -> 16px for card, step and facts text; the 11.5px tracked
+   labels -> 12px. */
+.project-detail.is-case:not(.is-bradley) .cs-card-b,
+.project-detail.is-case:not(.is-bradley) .cs-step-txt,
+.project-detail.is-case:not(.is-bradley) .cs-meta-v { font-size: 1rem; }
+.project-detail.is-case:not(.is-bradley) .cs-eyebrow,
+.project-detail.is-case:not(.is-bradley) .cs-meta-k,
+.project-detail.is-case:not(.is-bradley) .cs-card-t,
+.project-detail.is-case:not(.is-bradley) .cs-toc-label,
+.project-detail.is-case:not(.is-bradley) .cs-stage-hint { font-size: 0.75rem; }
 .nav-logo, .hero-name, .section-head h2, .gallery-fallback-title,
 .card-info h3, .video-caption, .project-body h2, .cs-title-slot h2,
 .cs-brief-t, .cs-h, .bd-stat-n, .bd-decision-h h4, .cs-defs dt, .cs-step-cap, .cs-next-t,
