@@ -1943,11 +1943,11 @@ projectOverlay.addEventListener('scroll', csBarUpdate, { passive: true });
   if (!box) return;
   const FONTS = [['archivo', 'Archivo'], ['satoshi', 'Satoshi'], 
                  ['plex', 'IBM Plex'], ['mona', 'Mona Sans'], ['grotesk', 'Space Grotesk'], ['bricolage', 'Bricolage'], ['spline', 'Spline Sans']];
-  let cur = 'archivo';
+  let cur = 'plex';
   try { cur = sessionStorage.getItem('csFont') || cur; } catch (e) {}
   const apply = (k) => {
     cur = k;
-    if (k === 'archivo') projectDetailEl.removeAttribute('data-font');
+    if (k === 'plex') projectDetailEl.removeAttribute('data-font');
     else projectDetailEl.setAttribute('data-font', k);
     box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.font === k)));
     try { sessionStorage.setItem('csFont', k); } catch (e) {}

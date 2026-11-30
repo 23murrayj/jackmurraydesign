@@ -1957,7 +1957,7 @@ body.is-loading { overflow: hidden; }
    few px more generous than it looks. The numbers above are what you can
    actually see, which is the only version that counts. */
 .badge-available { margin-bottom: calc(var(--role-size) * 0.8); }
-/* TRIAL: the hero column wears Archivo throughout (badge, role line, CTA).
+/* TRIAL: the hero column wears IBM Plex Sans throughout (badge, role line, CTA).
    The name stays Archivo Black. Scoped to .hero-side so no other badge or
    .btn-block on the site changes. */
 .hero-side .badge-available, .hero-side .btn-block { font-family: 'IBM Plex Sans', var(--ff-body); }
@@ -1992,7 +1992,7 @@ body.is-loading { overflow: hidden; }
      it holds two lines in all four languages at 1440 and at 375 either
      way, on 29px of slack in Italian.
      Noto still backs it per glyph, so "UXデザイナー" resolves unchanged.
-     TRIAL: Archivo (variable) on this line; the body face
+     TRIAL: IBM Plex Sans on this line; the body face
      behind it is the fallback. */
   font-family: 'IBM Plex Sans', var(--ff-body);
   font-weight: 400;
@@ -7173,11 +7173,13 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
    fallback is Noto Sans JP and a real 900 exists.
    ========================================================================== */
 html { font-synthesis: none; }
-/* TRIAL: Pot Clip page body face in Archivo. Everything there that reads
-   --ff-body follows; display faces are untouched. Bradley (.is-bradley)
-   keeps Space Grotesk. To undo: delete this rule. */
+/* Pot Clip page body face: IBM Plex Sans (chosen from the font trials).
+   Everything there that reads --ff-body follows; display faces are untouched.
+   Bradley (.is-bradley) keeps Space Grotesk. --fs scales every size tier
+   below (0.94 = 17px paragraphs, set by eye: Plex's lowercase is large). */
 .project-detail.is-case:not(.is-bradley) {
-  --ff-body: 'Archivo', 'Space Grotesk', 'Noto Sans JP', sans-serif;
+  --ff-body: 'IBM Plex Sans', 'Noto Sans JP', sans-serif;
+  --fs: 0.94;
   /* re-declared here because body resolved var(--ff-body) once and its
      children inherit that computed value, not the new variable */
   font-family: var(--ff-body);
@@ -7198,13 +7200,16 @@ html { font-synthesis: none; }
 .project-detail.is-case:not(.is-bradley) .cs-meta-k,
 .project-detail.is-case:not(.is-bradley) .cs-card-t,
 .project-detail.is-case:not(.is-bradley) .cs-toc-label,
-.project-detail.is-case:not(.is-bradley) .cs-stage-hint { font-size: calc(0.75rem * var(--fs, 1)); }
+.project-detail.is-case:not(.is-bradley) .cs-stage-hint { font-size: max(0.75rem, calc(0.75rem * var(--fs, 1))); }
+/* lede and brief follow the face too, so Plex does not set them oversized */
+.project-detail.is-case:not(.is-bradley) .cs-lede,
+.project-detail.is-case:not(.is-bradley) .cs-brief-b { font-size: calc(clamp(1.1rem, 1.5vw, 1.3rem) * var(--fs, 1)); }
 /* TRIAL: font switcher variants. --fs scales every size tier above so the
    x-height matches Archivo at 18px (measured, not guessed). */
 .project-detail.is-case:not(.is-bradley)[data-font="satoshi"] { --ff-body: 'Satoshi', 'Noto Sans JP', sans-serif; --fs: 1.09; }
 .project-detail.is-case:not(.is-bradley)[data-font="bricolage"] { --ff-body: 'Bricolage Grotesque', 'Noto Sans JP', sans-serif; --fs: 1.02; }
 .project-detail.is-case:not(.is-bradley)[data-font="spline"] { --ff-body: 'Spline Sans', 'Noto Sans JP', sans-serif; --fs: 0.97; }
-.project-detail.is-case:not(.is-bradley)[data-font="plex"] { --ff-body: 'IBM Plex Sans', 'Noto Sans JP', sans-serif; --fs: 1.02; }
+.project-detail.is-case:not(.is-bradley)[data-font="archivo"] { --ff-body: 'Archivo', 'Noto Sans JP', sans-serif; --fs: 1; }
 .project-detail.is-case:not(.is-bradley)[data-font="mona"] { --ff-body: 'Mona Sans', 'Noto Sans JP', sans-serif; --fs: 1; }
 .project-detail.is-case:not(.is-bradley)[data-font="grotesk"] { --ff-body: 'Space Grotesk', 'Noto Sans JP', sans-serif; --fs: 1.07; }
 /* the switcher sits top right in the same band as the back button */
@@ -7218,30 +7223,13 @@ html { font-synthesis: none; }
 }
 .cs-fonts button[aria-pressed="true"] { background: var(--black); color: var(--white); }
 .project-detail.is-case.cs-bar-clear .cs-fonts { pointer-events: auto; }
-.nav-logo, .section-head h2, .gallery-fallback-title,
+.nav-logo, .hero-name, .section-head h2, .gallery-fallback-title,
 .card-info h3, .video-caption, .project-body h2, .cs-title-slot h2,
 .cs-brief-t, .cs-h, .bd-stat-n, .bd-decision-h h4, .cs-defs dt, .cs-step-cap, .cs-next-t,
 .about-page-intro h2, .about-page-subhead, .timeline-role, .stat-num,
 .contact-statement, .social-link, .chaos-stop-btn, .chaos-play-btn-large,
 .pong-end-msg, #pongRematch { font-weight: 400; }
 
-/* TRIAL: hero name in Bricolage Grotesque ExtraBold instead of Archivo Black
-   (the secondary hero text is IBM Plex Sans, set above). Weight 800 is the
-   heaviest the file has. To undo: delete this rule and put .hero-name back in
-   the weight-400 pin list above. */
-.hero-name { font-family: 'Bricolage Grotesque', var(--ff-display); font-weight: 800; }
-
-/* TRIAL: Pot Clip display type in Bricolage Grotesque ExtraBold instead of
-   Archivo Black. --ff-display is redefined on the panel so everything that
-   reads it follows; the weight pin (400, right for Archivo Black's single
-   face) is overridden to 800 on the same elements. To undo: delete this block. */
-.project-detail.is-case:not(.is-bradley) {
-  --ff-display: 'Bricolage Grotesque', 'Noto Sans JP', sans-serif;
-}
-.project-detail.is-case:not(.is-bradley) :is(.cs-title-slot h2, .project-body h2, .cs-brief-t, .cs-h,
-  .cs-defs dt, .cs-step-cap, .cs-step-cap::before, .cs-next-t) { font-weight: 800; }
-
-/* TRIAL: the section headings (SELECTED PROJECTS, ABOUT, contact) in
-   Bricolage Grotesque ExtraBold too. The loading skeleton's heading bar is
-   still sized for Archivo Black and is not re-measured. To undo: delete this rule. */
-.section-head h2 { font-family: 'Bricolage Grotesque', var(--ff-display); font-weight: 800; }
+/* Pot Clip body text: no one-word last lines at any width. The strings carry
+   a few non-breaking spaces tuned for one face; this covers the rest. */
+.project-detail.is-case:not(.is-bradley) :is(.cs-prose, .cs-prose-p, .cs-defs dd, .cs-card-b, .cs-step-txt, .cs-meta-v, .cs-lede) { text-wrap: pretty; }
