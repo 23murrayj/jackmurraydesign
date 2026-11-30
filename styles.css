@@ -98,6 +98,15 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* TRIAL: faces for the Pot Clip font switcher. Only fetched when a variant is picked. */
+@font-face { font-family: 'Satoshi'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/satoshi-regular.woff2) format('woff2'); }
+@font-face { font-family: 'Satoshi'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/satoshi-medium.woff2) format('woff2'); }
+@font-face { font-family: 'Satoshi'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/satoshi-bold.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 100 700; font-display: swap; src: url(assets/fonts/ibm-plex-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 100 700; font-display: swap; src: url(assets/fonts/ibm-plex-sans-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F; }
+@font-face { font-family: 'Mona Sans'; font-style: normal; font-weight: 200 900; font-display: swap; src: url(assets/fonts/mona-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Mona Sans'; font-style: normal; font-weight: 200 900; font-display: swap; src: url(assets/fonts/mona-sans-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F; }
+
 /* ------------------------------------------------------------------------
    SECTION 02 · RESET & GLOBAL INVARIANTS
    <picture> sizing and .sr-only live here. Both are load-bearing.
@@ -7174,18 +7183,36 @@ html { font-synthesis: none; }
    keep their sizes. */
 .project-detail.is-case:not(.is-bradley) .cs-prose,
 .project-detail.is-case:not(.is-bradley) .cs-prose-p,
-.project-detail.is-case:not(.is-bradley) .cs-defs dd { font-size: 18px; }
+.project-detail.is-case:not(.is-bradley) .cs-defs dd { font-size: calc(18px * var(--fs, 1)); }
 /* The tiers under the paragraphs follow it up one notch so the steps stay
    visible: 15.2 -> 16px for card, step and facts text; the 11.5px tracked
    labels -> 12px. */
 .project-detail.is-case:not(.is-bradley) .cs-card-b,
 .project-detail.is-case:not(.is-bradley) .cs-step-txt,
-.project-detail.is-case:not(.is-bradley) .cs-meta-v { font-size: 1rem; }
+.project-detail.is-case:not(.is-bradley) .cs-meta-v { font-size: calc(1rem * var(--fs, 1)); }
 .project-detail.is-case:not(.is-bradley) .cs-eyebrow,
 .project-detail.is-case:not(.is-bradley) .cs-meta-k,
 .project-detail.is-case:not(.is-bradley) .cs-card-t,
 .project-detail.is-case:not(.is-bradley) .cs-toc-label,
-.project-detail.is-case:not(.is-bradley) .cs-stage-hint { font-size: 0.75rem; }
+.project-detail.is-case:not(.is-bradley) .cs-stage-hint { font-size: calc(0.75rem * var(--fs, 1)); }
+/* TRIAL: font switcher variants. --fs scales every size tier above so the
+   x-height matches Archivo at 18px (measured, not guessed). */
+.project-detail.is-case:not(.is-bradley)[data-font="satoshi"] { --ff-body: 'Satoshi', 'Noto Sans JP', sans-serif; --fs: 1.09; }
+.project-detail.is-case:not(.is-bradley)[data-font="sf"] { --ff-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Noto Sans JP', sans-serif; --fs: 1.04; }
+.project-detail.is-case:not(.is-bradley)[data-font="plex"] { --ff-body: 'IBM Plex Sans', 'Noto Sans JP', sans-serif; --fs: 1.02; }
+.project-detail.is-case:not(.is-bradley)[data-font="mona"] { --ff-body: 'Mona Sans', 'Noto Sans JP', sans-serif; --fs: 1; }
+.project-detail.is-case:not(.is-bradley)[data-font="grotesk"] { --ff-body: 'Space Grotesk', 'Noto Sans JP', sans-serif; --fs: 1.07; }
+/* the switcher sits top right in the same band as the back button */
+.cs-fonts { display: none; }
+.project-detail.is-case:not(.is-bradley) .project-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.project-detail.is-case:not(.is-bradley) .cs-fonts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.cs-fonts button {
+  font-family: system-ui, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .3px;
+  background: var(--white); color: var(--black); border: 2px solid var(--black);
+  padding: 8px 11px; cursor: pointer; white-space: nowrap;
+}
+.cs-fonts button[aria-pressed="true"] { background: var(--black); color: var(--white); }
+.project-detail.is-case.cs-bar-clear .cs-fonts { pointer-events: auto; }
 .nav-logo, .hero-name, .section-head h2, .gallery-fallback-title,
 .card-info h3, .video-caption, .project-body h2, .cs-title-slot h2,
 .cs-brief-t, .cs-h, .bd-stat-n, .bd-decision-h h4, .cs-defs dt, .cs-step-cap, .cs-next-t,

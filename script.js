@@ -1933,6 +1933,34 @@ function csBarUpdate() {
 }
 projectOverlay.addEventListener('scroll', csBarUpdate, { passive: true });
 
+/* TRIAL: font switcher on the Pot Clip page. One page, six faces: the
+   buttons set data-font on the panel and the CSS variants do the rest, so
+   scroll position and every image stay put between comparisons. The choice
+   survives closing and reopening within the visit. Delete this block, the
+   #csFonts div and the data-font rules in styles.css to remove it. */
+(function csFontTrial() {
+  const box = document.getElementById('csFonts');
+  if (!box) return;
+  const FONTS = [['archivo', 'Archivo'], ['satoshi', 'Satoshi'], ['sf', 'SF Pro'],
+                 ['plex', 'IBM Plex'], ['mona', 'Mona Sans'], ['grotesk', 'Space Grotesk']];
+  let cur = 'archivo';
+  try { cur = sessionStorage.getItem('csFont') || cur; } catch (e) {}
+  const apply = (k) => {
+    cur = k;
+    if (k === 'archivo') projectDetailEl.removeAttribute('data-font');
+    else projectDetailEl.setAttribute('data-font', k);
+    box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.font === k)));
+    try { sessionStorage.setItem('csFont', k); } catch (e) {}
+  };
+  FONTS.forEach(([k, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.font = k; b.textContent = label;
+    b.addEventListener('click', () => apply(k));
+    box.appendChild(b);
+  });
+  apply(cur);
+})();
+
 function bdCloseMenu() {
   const btn = projectCase.querySelector('[data-bd-menu-btn][aria-expanded="true"]');
   if (!btn) return false;
