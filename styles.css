@@ -7169,6 +7169,12 @@ html { font-synthesis: none; }
      children inherit that computed value, not the new variable */
   font-family: var(--ff-body);
 }
+/* Paragraph tier raised 16 -> 17px for Archivo, whose lowercase sits a little
+   smaller than Space Grotesk's. Only the 1rem text; cards, steps and labels
+   keep their sizes. */
+.project-detail.is-case:not(.is-bradley) .cs-prose,
+.project-detail.is-case:not(.is-bradley) .cs-prose-p,
+.project-detail.is-case:not(.is-bradley) .cs-defs dd { font-size: 17px; }
 .nav-logo, .hero-name, .section-head h2, .gallery-fallback-title,
 .card-info h3, .video-caption, .project-body h2, .cs-title-slot h2,
 .cs-brief-t, .cs-h, .bd-stat-n, .bd-decision-h h4, .cs-defs dt, .cs-step-cap, .cs-next-t,
