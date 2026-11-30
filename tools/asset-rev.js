@@ -19,7 +19,7 @@
  * pre-commit hook calls it so the hash cannot be forgotten - a hash somebody
  * has to remember to update is a hash that will be wrong.
  *
- * OPT-IN BY MARKER. It only touches paths that ALREADY carry a ?v=, so
+ * OPT-IN BY MARKER. It only touches paths (under /assets/, plus the three site files /styles.css, /script.js, /i18n.js - a stale stylesheet is how a font trial looked broken) that ALREADY carry a ?v=, so
  * adding one to a path is how you enrol it and there is no sweeping change
  * to the other ~90 assets. `?v=0` is the convenient way to enrol a new one:
  * it is stale by definition, so the first run fills it in.
@@ -42,7 +42,7 @@ const hashOf = (rel) =>
 /* The path, then the marker. Anchored on /assets/ and stopped at the quote
    so it cannot run past the end of one string literal into the next - the
    tempered-lazy bug this repo has shipped three times. */
-const RE = /(\/assets\/[^'"?\s]+)\?v=([0-9a-f]+)/g;
+const RE = /(\/(?:assets\/[^'"?\s]+|styles\.css|script\.js|i18n\.js))\?v=([0-9a-f]+)/g;
 
 const stale = [];
 const missing = [];
@@ -80,3 +80,8 @@ if (CHECK) {
 
 for (const [file, text] of outs) fs.writeFileSync(file, text);
 console.log('asset-rev: updated ' + stale.length + ' hash(es)');
+/* index.html hashes script.js, and this run may just have rewritten script.js:
+   one more pass settles it (the second finds nothing stale and stops). */
+if (!process.env.ASSET_REV_PASS2) {
+  require('child_process').execFileSync(process.argv[0], [__filename], { env: { ...process.env, ASSET_REV_PASS2: '1' }, stdio: 'inherit' });
+}
