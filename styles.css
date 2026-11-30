@@ -87,8 +87,8 @@
 
 @font-face {
   font-family: 'Archivo';
-  font-style: normal; font-weight: 400 700; font-display: swap;
-  src: url(assets/fonts/archivo-latin.woff2?v=2) format('woff2');
+  font-style: normal; font-weight: 400 700; font-stretch: 62% 125%; font-display: swap;
+  src: url(assets/fonts/archivo-latin-wdth.woff2?v=2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -1164,6 +1164,7 @@ body.is-loading { overflow: hidden; }
 .nav-links { display: flex; gap: 36px; }
 .nav-links a {
   font-family: 'Archivo', var(--ff-body); /* TRIAL */
+  font-stretch: 85%;
   font-weight: 700; font-size: 0.85rem; letter-spacing: 1.5px;
   position: relative; padding-bottom: 4px;
 }
@@ -1946,7 +1947,7 @@ body.is-loading { overflow: hidden; }
 /* TRIAL: the hero column wears Archivo throughout (badge, role line, CTA).
    The name stays Archivo Black. Scoped to .hero-side so no other badge or
    .btn-block on the site changes. */
-.hero-side .badge-available, .hero-side .btn-block { font-family: 'Archivo', var(--ff-body); }
+.hero-side .badge-available, .hero-side .btn-block { font-family: 'Archivo', var(--ff-body); font-stretch: 85%; }
 /* The standing role line. Display face at a size that can hold the column
    on its own, tracked tight so two lines stack as a block rather than a
    sentence. clamp so it never outgrows the column it sits in. */
