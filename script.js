@@ -180,7 +180,7 @@ const projectData = {
     hero: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=9b2b6ebd', w: 1400, h: 1050 },
     category: 'UX/UI',
     title: 'BRADLEY REDESIGN',
-    desc: "I redesigned the program page for Bradley's Graphic and UX Design major.",
+    desc: "I redesigned the program page for Bradley’s Graphic and UX Design major.",
     type: 'Case Study',
     year: '2026',
     role: 'UX Designer',
@@ -780,7 +780,7 @@ const projectData = {
     category: 'PHOTOGRAPHY',
     skills: ['skill.color-grading'],
     title: 'MONMOUTH RETREAT',
-    desc: "Candid photography from a worship team's retreat in Monmouth.",
+    desc: "Candid photography from a worship team’s retreat in Monmouth.",
     type: 'Photography Collection',
     // every frame is EXIF-dated 2025-02-20; this said 2024
     year: '2025',
