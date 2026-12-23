@@ -1234,7 +1234,7 @@
       if (jpFontLink) return;
       jpFontLink = document.createElement('link');
       jpFontLink.rel = 'stylesheet';
-      jpFontLink.href = 'assets/fonts/noto-sans-jp.css';
+      jpFontLink.href = '/assets/fonts/noto-sans-jp.css';
       document.head.appendChild(jpFontLink);
       return;
     }

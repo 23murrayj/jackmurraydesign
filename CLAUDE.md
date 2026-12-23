@@ -437,7 +437,9 @@ will not do it for you.
 ## Typography
 
 - `--ff-display` Archivo Black — headline, section heads, card titles
-- `--ff-body` Space Grotesk — everything else
+- `--ff-body` IBM Plex Sans — everything else (since 2026-12-23). Every project
+  page shares `--body-size` (17px, paragraphs) and `--lede-size`; facts values
+  are 0.94rem and tracked labels 0.75rem. Use those, not new numbers.
 - `--ff-condensed` Anton
 - `'Noto Sans JP'` is appended to **every** stack (per-glyph fallback), so
   mixed strings like "UXデザイン" resolve correctly with no language rules.
@@ -3678,7 +3680,7 @@ JavaScript actually sees.
   `.hero-side` must never read it.
   The multipliers are 0.8 and 1.3 rather than the 0.7 and 1.22 the cap
   heights alone would suggest, because `line-height: 1.1` is tighter than
-  Space Grotesk's content box — the ink runs 3.5px above the element's top
+  the body face's content box — the ink runs 3.5px above the element's top
   edge and 3.1px below its bottom, so a box gap always reads a few px more
   generous than it measures. Tune on the optical numbers, not the declared
   ones.
@@ -4843,6 +4845,14 @@ fonts about 45KB.
   thumbnail is still the flat stone panel.
 - `23jmurr@gmail.com` identifies the user; never send it to an unrelated
   service. Ask before sending a test contact-form submission.
+
+## Body face: IBM Plex Sans (2026-12-23)
+
+Space Grotesk and the font switcher are gone. Skeleton widths re-measured in
+Plex and superseding the older figures in *The loading skeleton*: badge 228,
+CTA 237 (their wrap queries match), chip multiples of 0.8rem 5.105 / 6.470 /
+8.333 / 8.916 / 11.434 / 10.172. `i18n.js` must link the Japanese stylesheet
+root-relative: it did not until now, so `/work/` links never got Noto Sans JP.
 
 ## Skill chips and the filters (2026-11-24)
 

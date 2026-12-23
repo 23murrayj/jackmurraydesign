@@ -38,28 +38,14 @@
    Sans JP pulls 496 @font-face declarations into a render-blocking file
    that every visitor downloads whatever language they read.
 
-   Space Grotesk is ONE variable file per subset, declared 400-700. Google
-   serves 400, 500 and 700 as three separate URLs holding byte-identical
-   files (verified: same md5), so a page using all three weights downloaded
-   the same 21 KB three times.
+   IBM Plex Sans, the body face, is ONE variable file per subset, declared
+   100-700, so every weight on the page comes out of the same download.
 
    The vietnamese subsets are not shipped - there is no Vietnamese content
    in any of the four languages. Noto Sans JP is not here either; it loads
    from assets/fonts/noto-sans-jp.css only when Japanese is chosen.
    Regenerating: docs/fonts.md.
    ========================================================================== */
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal; font-weight: 400 700; font-display: swap;
-  src: url(assets/fonts/space-grotesk-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal; font-weight: 400 700; font-display: swap;
-  src: url(assets/fonts/space-grotesk-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
 @font-face {
   font-family: 'Archivo Black';
   font-style: normal; font-weight: 400; font-display: swap;
@@ -98,19 +84,9 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* TRIAL: faces for the Pot Clip font switcher. Only fetched when a variant is picked. */
-@font-face { font-family: 'Satoshi'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/satoshi-regular.woff2) format('woff2'); }
-@font-face { font-family: 'Satoshi'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/satoshi-medium.woff2) format('woff2'); }
-@font-face { font-family: 'Satoshi'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/satoshi-bold.woff2) format('woff2'); }
 @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 100 700; font-display: swap; src: url(assets/fonts/ibm-plex-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 100 700; font-display: swap; src: url(assets/fonts/ibm-plex-sans-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F; }
-@font-face { font-family: 'Mona Sans'; font-style: normal; font-weight: 200 900; font-display: swap; src: url(assets/fonts/mona-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Mona Sans'; font-style: normal; font-weight: 200 900; font-display: swap; src: url(assets/fonts/mona-sans-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F; }
 
-@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(assets/fonts/bricolage-grotesque-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(assets/fonts/bricolage-grotesque-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F; }
-@font-face { font-family: 'Spline Sans'; font-style: normal; font-weight: 300 700; font-display: swap; src: url(assets/fonts/spline-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Spline Sans'; font-style: normal; font-weight: 300 700; font-display: swap; src: url(assets/fonts/spline-sans-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F; }
 
 /* ------------------------------------------------------------------------
    SECTION 02 · RESET & GLOBAL INVARIANTS
@@ -434,7 +410,7 @@ picture { display: contents; }
   --warn-ink: #932D25;
   /* 'Noto Sans JP' is appended to every stack rather than swapped in for
      Japanese: CSS font fallback resolves per glyph, so Latin characters
-     still render in Archivo Black / Anton / Space Grotesk and only the
+     still render in Archivo Black / Anton / IBM Plex Sans and only the
      CJK characters — which those three faces simply do not contain —
      fall through to Noto. That keeps mixed strings like "UXデザイン"
      correct without a single language-conditional font rule. */
@@ -460,7 +436,11 @@ picture { display: contents; }
   --knob-ease: cubic-bezier(.34, 1.42, .64, 1);
   --ico-dur: .3s;
   --ff-display: 'Archivo Black', 'Noto Sans JP', sans-serif;
-  --ff-body: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+  --ff-body: 'IBM Plex Sans', 'Noto Sans JP', sans-serif;
+  /* The two text tiers every project page shares. 17px and not 18: Plex's
+     lowercase is large. */
+  --body-size: 1.0625rem;
+  --lede-size: clamp(1.03rem, 1.41vw, 1.22rem);
   --ff-condensed: 'Anton', 'Noto Sans JP', sans-serif;
   /* THE PROJECT TITLE'S SIZE, as a token because three rules need it: the
      <h2> itself (one rule, shared by the case study and the six write-up
@@ -806,7 +786,7 @@ a { color: inherit; text-decoration: none; }
    column narrower than the badge, and everything narrower than the badge is
    already handled by the container query, so 96 was buying nothing and
    breaking the one width where the two rules meet. */
-.sk-badge { height: 36px; width: min(100%, 222px); margin-bottom: calc(var(--sk-role) * 0.8); }
+.sk-badge { height: 36px; width: min(100%, 228px); margin-bottom: calc(var(--sk-role) * 0.8); }
 /* Two lines at line-height 1.1, so the height is exactly 2.2 x --role-size -
    not the 83 / 79 pair this used to carry, which were the same number
    measured twice. The width is the role line's ink, 7.94x the size, the same
@@ -814,7 +794,7 @@ a { color: inherit; text-decoration: none; }
    It was a flat 336, which is not any language's ink - English runs 298.6
    and Italian, the widest, 323.7. */
 .sk-line  { height: calc(var(--sk-role) * 2.2); width: min(96%, calc(var(--sk-role) * 7.94)); margin-bottom: calc(var(--sk-role) * 1.3); }
-.sk-cta   { height: 62px; width: 226px; }
+.sk-cta   { height: 62px; width: 237px; }
 /* THE BAND BETWEEN THE BREAKPOINT AND A USABLE COLUMN, where the hero is two
    columns but the side one is narrower than the controls in it, so they WRAP
    and the skeleton has to wrap with them.
@@ -835,8 +815,8 @@ a { color: inherit; text-decoration: none; }
    The badge band is now 1281 to ~1291 and the button's 1281 to ~1296.
    English, like the rest of these. A skeleton is drawn before i18n has run
    and can only be one language. */
-@container (max-width: 222px) { .sk-badge { height: 51px; width: 100%; } }
-@container (max-width: 226px) { .sk-cta   { height: 81px; width: 100%; } }
+@container (max-width: 228px) { .sk-badge { height: 51px; width: 100%; } }
+@container (max-width: 237px) { .sk-cta   { height: 82px; width: 100%; } }
 
 /* THE WORK BAND. Everything that positions it - the head's padding, the
    filter row's padding and gap, the card grid's columns - is shared with the
@@ -882,12 +862,12 @@ a { color: inherit; text-decoration: none; }
    reads discipline-first; the other five multiples were re-measured at the
    same time and are unchanged, which is the check that the insert did not
    disturb them. A copy change is a skeleton change here. */
-.sk-chip:nth-child(1) { width: calc(var(--sk-chip) * 5.077); }
-.sk-chip:nth-child(2) { width: calc(var(--sk-chip) * 6.156); }
-.sk-chip:nth-child(3) { width: calc(var(--sk-chip) * 8.118); }
-.sk-chip:nth-child(4) { width: calc(var(--sk-chip) * 8.452); }
-.sk-chip:nth-child(5) { width: calc(var(--sk-chip) * 10.941); }
-.sk-chip:nth-child(6) { width: calc(var(--sk-chip) * 9.883); }
+.sk-chip:nth-child(1) { width: calc(var(--sk-chip) * 5.105); }
+.sk-chip:nth-child(2) { width: calc(var(--sk-chip) * 6.470); }
+.sk-chip:nth-child(3) { width: calc(var(--sk-chip) * 8.333); }
+.sk-chip:nth-child(4) { width: calc(var(--sk-chip) * 8.916); }
+.sk-chip:nth-child(5) { width: calc(var(--sk-chip) * 11.434); }
+.sk-chip:nth-child(6) { width: calc(var(--sk-chip) * 10.172); }
 /* The cards take whatever is left of the viewport. No aspect ratio to track:
    the loader is a fixed full-viewport box with overflow: hidden, and only
    the top ~60px of the first row is ever on screen. */
@@ -1176,7 +1156,7 @@ body.is-loading { overflow: hidden; }
 }
 .nav-links { display: flex; gap: 36px; }
 .nav-links a {
-  font-family: 'IBM Plex Sans', var(--ff-body); /* TRIAL */
+  font-family: var(--ff-body);
   font-weight: 700; font-size: 0.85rem; letter-spacing: 1.5px;
   position: relative; padding-bottom: 4px;
 }
@@ -1951,15 +1931,11 @@ body.is-loading { overflow: hidden; }
 
    Optical, not box. The margins are 0.8 and 1.3 rather than the 0.7 and
    1.22 the cap heights alone would ask for, because line-height 1.1 is
-   tighter than Space Grotesk's content box: the ink runs 3.5px above the
+   tighter than the body face's content box: the ink runs 3.5px above the
    element's top edge and 3.1px below its bottom, so a box gap is always a
    few px more generous than it looks. The numbers above are what you can
    actually see, which is the only version that counts. */
 .badge-available { margin-bottom: calc(var(--role-size) * 0.8); }
-/* TRIAL: the hero column wears IBM Plex Sans throughout (badge, role line, CTA).
-   The name stays Archivo Black. Scoped to .hero-side so no other badge or
-   .btn-block on the site changes. */
-.hero-side .badge-available, .hero-side .btn-block { font-family: 'IBM Plex Sans', var(--ff-body); }
 /* The standing role line. Display face at a size that can hold the column
    on its own, tracked tight so two lines stack as a block rather than a
    sentence. clamp so it never outgrows the column it sits in. */
@@ -1967,10 +1943,9 @@ body.is-loading { overflow: hidden; }
   /* BODY face at 400, not the display face at 900. Archivo Black is a
      single-weight (400) file that paints like a 900, so this line used to be
      a second black headline standing next to the first one - two maximum
-     weights competing, and the name is meant to win that outright. Space
-     Grotesk is the one variable file already loaded (400-700 in a single
-     21 KB woff2), so the weight on this line is free to move without a
-     second download. It has now been 600, then 500, now 400.
+     weights competing, and the name is meant to win that outright. The body
+     face is one variable file (100-700), so the weight on this line is free
+     to move without a second download. It has been 600, then 500, now 400.
      400 rather than 500: the brief asks for bold statements against
      LIGHTER supporting text, and each step down has made this line read
      less like a second statement standing beside the name. At 400 it is
@@ -1981,19 +1956,10 @@ body.is-loading { overflow: hidden; }
      right one for a line whose job is to sit under a 12rem name without
      arguing with it. It is a real instance of the variable font, not a
      synthesised one, so the strokes thin evenly instead of being smeared.
-     Fit barely moves with weight here, which is worth knowing rather
-     than assuming: Space Grotesk is close to constant width across its
-     axis, so "CREATIVO DIGITALE" - the Italian line, the longest of the
-     four and the one the size was tuned on - measures 323.7px at 400
-     against 325.3 at 500 and 326.8 at 700, at the 37.6px this sets at
-     1440. 1.5px out of 324. So moving this weight is a decision about
-     the colour of the line on the page, not about whether it still fits;
-     it holds two lines in all four languages at 1440 and at 375 either
-     way, on 29px of slack in Italian.
-     Noto still backs it per glyph, so "UXデザイナー" resolves unchanged.
-     TRIAL: IBM Plex Sans on this line; the body face
-     behind it is the fallback. */
-  font-family: 'IBM Plex Sans', var(--ff-body);
+     It holds two lines in all four languages at 1440 and at 390. Re-measure
+     that if the face, weight or copy changes.
+     Noto still backs it per glyph, so "UXデザイナー" resolves unchanged. */
+  font-family: var(--ff-body);
   font-weight: 400;
   /* cqw, not vw. This column is not a fraction of the viewport: .hero-name
      is sized by "MURRAY." at its min-content width, so the name track takes
@@ -2003,21 +1969,15 @@ body.is-loading { overflow: hidden; }
      line inside the column at every width, because the column is what it
      measures. The rem floor and ceiling stop it collapsing on a phone or
      ballooning on an ultrawide.
-     Raised from 8.6cqw with the face change: Space Grotesk 600 sets the same
-     string about 18% narrower than Archivo Black does at the same size, so
-     the old value left the column visibly slack.
-     Sized on ITALIAN, not English. "CREATIVO DIGITALE." is the longest line
-     of the four at 8.95em against English's 8.30, so a size picked to fit
-     English puts it 13px past the column edge. Measured at 1440 (356px
-     column, type capped at 37.6px): Italian 336, Spanish 316, English 312 -
-     the tightest language keeps 20px. */
+     The size was set so the longest of the four languages clears the column
+     with room to spare; check all four before raising it. */
   font-size: var(--role-size);
   /* a lighter face needs more leading, not less: at 1.02 the two uppercase
      lines locked into a solid block, which is the look the 900 weight was
      being dropped to get away from */
   line-height: 1.1;
   /* -0.025em was tightening Archivo Black's already-tight sidebearings.
-     Space Grotesk's caps are wider apart by design and go slack if pulled
+     The body face's caps are wider apart by design and go slack if pulled
      in that hard; a hair of negative keeps the two lines reading as one
      object without closing the counters up. */
   letter-spacing: -0.012em;
@@ -2497,12 +2457,12 @@ body.is-loading { overflow: hidden; }
      becomes 10px, which is 16px off every chip. Without this the loader
      draws six chips wider than the six it hands over to, and on the width
      where the row wraps that is a different number of rows. */
-  .sk-chip:nth-child(1) { width: calc(var(--sk-chip) * 5.077 - 16px); }
-  .sk-chip:nth-child(2) { width: calc(var(--sk-chip) * 6.156 - 16px); }
-  .sk-chip:nth-child(3) { width: calc(var(--sk-chip) * 8.118 - 16px); }
-  .sk-chip:nth-child(4) { width: calc(var(--sk-chip) * 8.452 - 16px); }
-  .sk-chip:nth-child(5) { width: calc(var(--sk-chip) * 10.941 - 16px); }
-  .sk-chip:nth-child(6) { width: calc(var(--sk-chip) * 9.883 - 16px); }
+  .sk-chip:nth-child(1) { width: calc(var(--sk-chip) * 5.105 - 16px); }
+  .sk-chip:nth-child(2) { width: calc(var(--sk-chip) * 6.470 - 16px); }
+  .sk-chip:nth-child(3) { width: calc(var(--sk-chip) * 8.333 - 16px); }
+  .sk-chip:nth-child(4) { width: calc(var(--sk-chip) * 8.916 - 16px); }
+  .sk-chip:nth-child(5) { width: calc(var(--sk-chip) * 11.434 - 16px); }
+  .sk-chip:nth-child(6) { width: calc(var(--sk-chip) * 10.172 - 16px); }
 }
 
 .card.hidden-card { display: none; }
@@ -3137,7 +3097,7 @@ body.is-loading { overflow: hidden; }
 }
 .project-video-lead img { display: block; }
 .masonry-label {
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
   color: var(--muted); border-top: 3px solid var(--black); padding: 14px 0 16px;
 }
 
@@ -3379,8 +3339,8 @@ body.is-loading { overflow: hidden; }
   letter-spacing: -0.02em; margin-bottom: 22px;
 }
 .project-desc {
-  /* the lede: the case study's own size, so the two read as one hand */
-  font-size: clamp(1.1rem, 1.5vw, 1.3rem); font-weight: 400; line-height: 1.5;
+  /* the lede: the case study's own size (--lede-size), so the two read as one hand */
+  font-size: var(--lede-size); font-weight: 400; line-height: 1.5;
   max-width: 640px; margin-bottom: 36px;
 }
 /* The facts, as Pot Clip draws them: the heavy 3px rule says where the block
@@ -3394,10 +3354,10 @@ body.is-loading { overflow: hidden; }
 .project-meta > div { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .project-meta > div:first-child { grid-column: 1 / -1; }
 .meta-label {
-  display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.4px;
+  display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 1.4px;
   color: var(--muted); margin-bottom: 6px;
 }
-.project-meta span:last-child { font-weight: 500; font-size: 0.95rem; line-height: 1.45; }
+.project-meta span:last-child { font-weight: 500; font-size: 0.94rem; line-height: 1.45; }
 /* The title: the full-measure size for stack and film, and a size set for a
    5-column measure for split, where the longest title word is 7.5em wide and has to fit
    496px. Balanced, so a long title breaks into even lines instead of leaving
@@ -3525,7 +3485,7 @@ body.is-loading { overflow: hidden; }
    and above 1101 every language is one line so there is nothing to do. */
 .cs-eyebrow {
   display: block;
-  font-size: 0.72rem; font-weight: 700;
+  font-size: 0.75rem; font-weight: 700;
   color: var(--accent-ink);
   margin-bottom: 36px;
   text-wrap: pretty;
@@ -3556,7 +3516,7 @@ body.is-loading { overflow: hidden; }
    46ch at 1101 and 48-49ch above 1387 - inside the 45-75 a measure is for,
    so the failure mode is a long second line and not a bad one. */
 .cs-lede {
-  font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5;
+  font-size: var(--lede-size); line-height: 1.5;
   margin-bottom: 36px;
 }
 /* A 3px rule above and 1px between: the heavy one says where the block
@@ -3570,10 +3530,10 @@ body.is-loading { overflow: hidden; }
 .cs-meta > div { padding: 14px 18px 14px 0; border-bottom: 1px solid var(--line); }
 .cs-meta > div:nth-child(2n) { padding-right: 0; }
 .cs-meta-k {
-  display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.4px;
+  display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 1.4px;
   text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
 }
-.cs-meta-v { font-size: 0.95rem; font-weight: 500; line-height: 1.45; margin: 0; }
+.cs-meta-v { font-size: 0.94rem; font-weight: 500; line-height: 1.45; margin: 0; }
 
 /* ---- the keyword row ---------------------------------------------------
    The category chip and the five skills the project took, in one row under
@@ -3637,7 +3597,7 @@ body.is-loading { overflow: hidden; }
 .cs-card { border: 3px solid var(--black); display: flex; flex-direction: column; }
 .cs-card-t {
   background: var(--black); color: var(--white);
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 1.6px;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 1.6px;
   text-transform: uppercase; padding: 9px 14px;
 }
 /* THE CARD IS SIZED SO ITS LONGEST SENTENCE HOLDS TWO LINES, and that is
@@ -3669,7 +3629,7 @@ body.is-loading { overflow: hidden; }
    keeps `pretty` for its own reason - one wide paragraph at display size
    where only the last line was ever wrong. */
 .cs-card-b {
-  font-size: 0.95rem; line-height: 1.55; padding: 18px 14px 20px; margin: 0;
+  font-size: 0.94rem; line-height: 1.55; padding: 18px 14px 20px; margin: 0;
   text-wrap: pretty;
 }
 
@@ -3732,7 +3692,7 @@ body.is-loading { overflow: hidden; }
    Where it is unsupported the paragraph wraps exactly as it does today, so
    there is nothing to fall back to. */
 .cs-brief-b {
-  font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5;
+  font-size: var(--lede-size); line-height: 1.5;
   max-width: 54ch; margin: 0;
   text-wrap: pretty;
 }
@@ -3744,7 +3704,7 @@ body.is-loading { overflow: hidden; }
    that button: it sits at top:14 and stands about 45px tall. */
 .cs-toc { position: sticky; top: 76px; }
 .cs-toc-label {
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 1.6px;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 1.6px;
   text-transform: uppercase; color: var(--muted);
   padding-bottom: 12px; border-bottom: 3px solid var(--black); margin-bottom: 4px;
 }
@@ -3801,7 +3761,7 @@ body.is-loading { overflow: hidden; }
    1fr column, which is 548px at 1440 - narrower than either cap, so the
    column binds and their heights, which two photographs are sized from,
    do not move. Measured before and after: identical. */
-.cs-prose, .cs-prose-p { font-size: 1rem; line-height: 1.7; max-width: 66ch; }
+.cs-prose, .cs-prose-p { font-size: var(--body-size); line-height: 1.7; max-width: 66ch; }
 /* `textBelow` puts the prose after the pictures, and then it needs the gap
    the pictures normally get above them — the same 26px, so the rhythm does
    not depend on which way round the section is. */
@@ -4007,7 +3967,7 @@ body.is-loading { overflow: hidden; }
    So the glue is a non-breaking space in the three strings that need one,
    written as a \u00A0 escape so it is visible in the source. The note in
    CLAUDE.md has the per-width numbers. */
-.cs-defs dd { font-size: 1rem; line-height: 1.6; margin-bottom: 18px; }
+.cs-defs dd { font-size: var(--body-size); line-height: 1.6; margin-bottom: 18px; }
 /* The term column is fixed, not 1fr: at 1fr a two-word term took 450px
    and left the sentence beside it 180px to wrap in, which is a column of
    six-word lines next to a column of white. */
@@ -4146,7 +4106,7 @@ body.is-loading { overflow: hidden; }
 .cs-stage-hint {
   position: absolute; top: 14px; left: 14px; z-index: 2;
   margin: 0;
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 1.6px;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 1.6px;
   text-transform: uppercase;
   /* the page's coral, as --accent-ink because this is 11.5px text: 4.71:1 light and 5.16 dark (--accent itself is 3.21 on the light ground). Was --muted. */
   color: var(--accent-ink);
@@ -4347,7 +4307,7 @@ body.is-loading { overflow: hidden; }
   margin-top: 14px; margin-bottom: 7px;
   font-family: var(--ff-display); font-size: 0.95rem; line-height: 1.3;
 }
-.cs-step-txt { font-size: 0.95rem; line-height: 1.6; max-width: 46ch; }
+.cs-step-txt { font-size: 0.94rem; line-height: 1.6; max-width: 46ch; }
 /* The number is drawn, not written: a counter cannot fall out of step with
    the order and there is nothing to translate four times.
    NO font-weight HERE. It carried 700 for one commit and that was the
@@ -4941,7 +4901,7 @@ body.is-loading { overflow: hidden; }
   border: 0;
   background: var(--chip);
   color: var(--black);
-  /* 500, not 600: Space Grotesk is loaded at 400/500/700 only, so 600 fell
+  /* 500, not 600: the face then in use shipped 400/500/700 only, so 600 fell
      through to the 700 file and these rendered identically to .lead below -
      the weight half of that distinction did nothing. */
   padding: 9px 15px; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.5px; /* Title Case in the markup; group labels stay caps */
@@ -5328,7 +5288,7 @@ body.is-loading { overflow: hidden; }
 }
 .about-statement {
   font-size: clamp(1.4rem, 2.6vw, 2.1rem);
-  /* 400, not 500. Space Grotesk tops out at 700, so the bold clauses cannot
+  /* 400, not 500. The body face tops out at 700, so the bold clauses cannot
      get heavier - the only way to make them read heavier is to lighten what
      they sit against. Measured in ink coverage: 500 vs 700 was 4570 vs 5367
      (+17%), 400 vs 700 is 3775 vs 5367 (+42%). At 1.4-2.1rem the regular
@@ -6613,7 +6573,7 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
   margin-bottom: 40px;
 }
 .project-body-copy p {
-  font-size: 1rem;
+  font-size: var(--body-size);
   line-height: 1.7;
   color: var(--body-copy);
 }
@@ -7197,56 +7157,6 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
    fallback is Noto Sans JP and a real 900 exists.
    ========================================================================== */
 html { font-synthesis: none; }
-/* Pot Clip page body face: IBM Plex Sans (chosen from the font trials).
-   Everything there that reads --ff-body follows; display faces are untouched.
-   Bradley wears it too, so the two case studies open alike. --fs scales every size tier
-   below (0.94 = 17px paragraphs, set by eye: Plex's lowercase is large). */
-.project-detail.is-case {
-  --ff-body: 'IBM Plex Sans', 'Noto Sans JP', sans-serif;
-  --fs: 0.94;
-  /* re-declared here because body resolved var(--ff-body) once and its
-     children inherit that computed value, not the new variable */
-  font-family: var(--ff-body);
-}
-/* Paragraph tier raised 16 -> 18px for Archivo, whose lowercase sits a little
-   smaller than Space Grotesk's. Only the 1rem text; cards, steps and labels
-   keep their sizes. */
-.project-detail.is-case .cs-prose,
-.project-detail.is-case .cs-prose-p,
-.project-detail.is-case .cs-defs dd { font-size: calc(18px * var(--fs, 1)); }
-/* The tiers under the paragraphs follow it up one notch so the steps stay
-   visible: 15.2 -> 16px for card, step and facts text; the 11.5px tracked
-   labels -> 12px. */
-.project-detail.is-case .cs-card-b,
-.project-detail.is-case .cs-step-txt,
-.project-detail.is-case .cs-meta-v { font-size: calc(1rem * var(--fs, 1)); }
-.project-detail.is-case .cs-eyebrow,
-.project-detail.is-case .cs-meta-k,
-.project-detail.is-case .cs-card-t,
-.project-detail.is-case .cs-toc-label,
-.project-detail.is-case .cs-stage-hint { font-size: max(0.75rem, calc(0.75rem * var(--fs, 1))); }
-/* lede and brief follow the face too, so Plex does not set them oversized */
-.project-detail.is-case .cs-lede,
-.project-detail.is-case .cs-brief-b { font-size: calc(clamp(1.1rem, 1.5vw, 1.3rem) * var(--fs, 1)); }
-/* TRIAL: font switcher variants. --fs scales every size tier above so the
-   x-height matches Archivo at 18px (measured, not guessed). */
-.project-detail.is-case:not(.is-bradley)[data-font="satoshi"] { --ff-body: 'Satoshi', 'Noto Sans JP', sans-serif; --fs: 1.09; }
-.project-detail.is-case:not(.is-bradley)[data-font="bricolage"] { --ff-body: 'Bricolage Grotesque', 'Noto Sans JP', sans-serif; --fs: 1.02; }
-.project-detail.is-case:not(.is-bradley)[data-font="spline"] { --ff-body: 'Spline Sans', 'Noto Sans JP', sans-serif; --fs: 0.97; }
-.project-detail.is-case:not(.is-bradley)[data-font="archivo"] { --ff-body: 'Archivo', 'Noto Sans JP', sans-serif; --fs: 1; }
-.project-detail.is-case:not(.is-bradley)[data-font="mona"] { --ff-body: 'Mona Sans', 'Noto Sans JP', sans-serif; --fs: 1; }
-.project-detail.is-case:not(.is-bradley)[data-font="grotesk"] { --ff-body: 'Space Grotesk', 'Noto Sans JP', sans-serif; --fs: 1.07; }
-/* the switcher sits top right in the same band as the back button */
-.cs-fonts { display: none; }
-.project-detail.is-case:not(.is-bradley) .project-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.project-detail.is-case:not(.is-bradley) .cs-fonts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
-.cs-fonts button {
-  font-family: system-ui, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .3px;
-  background: var(--white); color: var(--black); border: 2px solid var(--black);
-  padding: 8px 11px; cursor: pointer; white-space: nowrap;
-}
-.cs-fonts button[aria-pressed="true"] { background: var(--black); color: var(--white); }
-.project-detail.is-case.cs-bar-clear .cs-fonts { pointer-events: auto; }
 .nav-logo, .hero-name, .section-head h2, .gallery-fallback-title,
 .card-info h3, .video-caption, .project-body h2, .cs-title-slot h2,
 .cs-brief-t, .cs-h, .cs-defs dt, .cs-step-cap, .cs-next-t,
@@ -7254,6 +7164,6 @@ html { font-synthesis: none; }
 .contact-statement, .social-link, .chaos-stop-btn, .chaos-play-btn-large,
 .pong-end-msg, #pongRematch { font-weight: 400; }
 
-/* Pot Clip body text: no one-word last lines at any width. The strings carry
+/* Case-study body text: no one-word last lines at any width. The strings carry
    a few non-breaking spaces tuned for one face; this covers the rest. */
 .project-detail.is-case :is(.cs-prose, .cs-prose-p, .cs-defs dd, .cs-card-b, .cs-step-txt, .cs-meta-v, .cs-lede) { text-wrap: pretty; }

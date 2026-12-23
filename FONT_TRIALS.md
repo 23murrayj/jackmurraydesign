@@ -4,10 +4,7 @@ Why: Space Grotesk reads as "AI-generated / vibe coded", so we tried replacement
 
 ## Where it stands
 
-- **Display (name, section headings, case-study headings): Archivo Black.** Kept.
-- **Secondary text: IBM Plex Sans.** Jack's pick so far. Live on the hero role line, badge, "View projects" button and nav links, and now the Pot Clip page body.
-- **Rest of the site's body text: still Space Grotesk.** Move it to Plex once Jack likes the Pot Clip page.
-- **Bradley page: untouched** (Space Grotesk) until that redesign is finished.
+Decided and done (2026-12-23). **Display: Archivo Black. Body: IBM Plex Sans, site-wide.** The font switcher and the Space Grotesk files are removed.
 
 ## Everything we tried
 
@@ -28,7 +25,5 @@ Why: Space Grotesk reads as "AI-generated / vibe coded", so we tried replacement
 
 ## Where the work lives
 
-- The Pot Clip page has a font switcher (top right) to compare faces. Delete the `csFontTrial` block in `script.js`, `#csFonts` in `index.html` and the `data-font` rules in `styles.css` when done.
-- Font files for every face tried are in `assets/fonts/`. Delete the unused ones at the end.
+- The unused trial font files are still in `assets/fonts/` (Satoshi, Archivo, Mona Sans, Bricolage, Spline Sans). Their `@font-face` rules are gone; restore from git history to try one again.
 - Bricolage hero / heading versions are in git history (commits "Hero trial" and "section headings").
-- Not re-measured for the new faces: the loading skeleton bars for the hero.

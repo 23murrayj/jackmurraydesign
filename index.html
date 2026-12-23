@@ -233,9 +233,9 @@
      three display faces contain, but i18n.js now attaches its stylesheet only
      when Japanese is chosen - it was 119 KB of render-blocking CSS on every
      visit otherwise. -->
-<link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/archivo-black-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=83a67c3d">
+<link rel="stylesheet" href="/styles.css?v=0c327892">
 
 <!-- Fourteen blocks on this page carry .reveal, which starts them at
      opacity: 0 and waits for JavaScript to add .in-view as they scroll into
@@ -648,7 +648,6 @@
          study it is display: contents and the button sticks by itself. -->
     <div class="project-bar">
       <button class="project-back" id="projectBack" data-i18n="project.back">← ALL PROJECTS</button>
-      <div class="cs-fonts" id="csFonts" role="group" aria-label="Font trial"></div>
     </div>
     <!-- Empty slot. A project carrying a `model` in projectData gets a
          turntable here, above the photographs and in no frame at all.
@@ -1175,7 +1174,7 @@
 
 <!-- i18n.js must load first: script.js reads window.I18N when it builds
      the typewriter and the magnetic headline -->
-<script src="/i18n.js?v=f8c0e33c"></script>
-<script src="/script.js?v=b06ed29c"></script>
+<script src="/i18n.js?v=a3ce43e4"></script>
+<script src="/script.js?v=4dd17cb7"></script>
 </body>
 </html>
