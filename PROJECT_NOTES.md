@@ -51,16 +51,15 @@ in one of them rather than in a scratch file.
 
 ## Open — content (the real gap)
 
-1. **The two Caterpillar sentences.** What the research found, and what round
+1. **The two coaching-project sentences.** What the research found, and what round
    two changed. Only Jack has these.
 2. **The Bradley redesign.** The only thing that would give him a second real
    UX case study. Not started.
-3. **Caterpillar confidentiality** — professor emailed ~2026-10-22, no reply.
-   Worth a nudge. Until it lands, CAT Figma frames and research artifacts
-   stay out.
+3. **Coaching project NDA** — the client stays unnamed and unbranded, and
+   its Figma frames and research artifacts stay out.
 4. **`cs-store.jpg` needs clearing.** The Alessi shopfront photograph in the
    pot-clip case study has identifiable bystanders. Live now; same question
-   as the Easter team, the CAT team and the Milan courtyard.
+   as the Easter team, the coaching team and the Milan courtyard.
 5. **Two numbers in the pot-clip masthead came from the wireframe, not from
    Jack's copy**, which left them as placeholders: Duration "8 weeks" and
    Tools "Blender, Illustrator, Canva". They are his own wireframe's words,

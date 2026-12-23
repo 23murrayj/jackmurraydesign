@@ -192,7 +192,7 @@ picture { display: contents; }
   --lift-x: 3px; --lift-y: 3px;
 }
 .btn-block { --lift-x: 4px; --lift-y: 4px; }
-.cs-next, .bd-figma { --lift-x: 3px; --lift-y: 3px; }
+.cs-next { --lift-x: 3px; --lift-y: 3px; }
 /* the card is the one that also ROTATES, -0.4deg about its centre, which
    swings a corner of a 643x671 card about 2.3px out of true. The pad rotates
    with the card, so the resting box's far corners can fall outside it - hence
@@ -208,7 +208,7 @@ picture { display: contents; }
    LOST. Every one of these has a 2px border; the card has 3. */
 .theme-switch, .lang-toggle, .badge-available, .btn-block, .filter-btn,
 .project-back, .about-back, .about-readmore-btn, .cv-btn, .copy-email-btn,
-.form-submit, .lightbox-close, .bd-figma { --lift-edge: 2px; }
+.form-submit, .lightbox-close { --lift-edge: 2px; }
 /* three, like the card and the case study's own frames */
 .card, .cs-next { --lift-edge: 3px; }
 
@@ -218,7 +218,7 @@ picture { display: contents; }
    here would unpin it from the top of the overlay. */
 .badge-available, .btn-block, .filter-btn,
 .about-readmore-btn, .cv-btn, .copy-email-btn, .form-submit,
-.cs-next { position: relative; }   /* .bd-figma sets its own in its rule */
+.cs-next { position: relative; }
 
 @media (hover: hover) {
   .theme-switch:hover::before,
@@ -234,7 +234,6 @@ picture { display: contents; }
   .copy-email-btn:hover::before,
   .form-submit:hover::before,
   .cs-next:hover::before,
-  .bd-figma:hover::before,
   .lightbox-close:hover::before {
     content: '';
     position: absolute;
@@ -3084,7 +3083,7 @@ body.is-loading { overflow: hidden; }
                               fuse (landscape lead), oasis (portrait lead)
      columns  two independent stacks, text 6 | media 6: the second photograph
               follows the hero in its own column and never waits for the
-              text to finish                                  caterpillar
+              text to finish                                  operator-coaching
    A portrait lead (.is-lead-tall) takes 4 columns and hands the text 7.
    Gaps are margins, not row-gap, so a span is not stretched by them, and a
    1fr row absorbs whatever height the frame has over the text, so the chip,
@@ -3387,7 +3386,7 @@ body.is-loading { overflow: hidden; }
 /* The facts, as Pot Clip draws them: the heavy 3px rule says where the block
    starts, the 1px ones only separate rows, the label is the tracked small
    cap and the value is plain. Two columns with the first fact (the longest,
-   "Bradley University x Caterpillar") across both. */
+   the project type) across both. */
 .project-meta {
   display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px;
   border-top: 3px solid var(--black);
@@ -3400,7 +3399,7 @@ body.is-loading { overflow: hidden; }
 }
 .project-meta span:last-child { font-weight: 500; font-size: 0.95rem; line-height: 1.45; }
 /* The title: the full-measure size for stack and film, and a size set for a
-   5-column measure for split, where CATERPILLAR is 7.5em wide and has to fit
+   5-column measure for split, where the longest title word is 7.5em wide and has to fit
    496px. Balanced, so a long title breaks into even lines instead of leaving
    one word alone. */
 .project-body h2 { text-wrap: balance; }
@@ -3438,7 +3437,7 @@ body.is-loading { overflow: hidden; }
 /* AND THE SLOT ITSELF IS display:none WHEN NOTHING IS IN IT. An empty div
    is still a grid item: .has-sidebar is a two-column grid, so an empty
    .project-case took the first cell and swapped the photographs with the
-   write-up on cat-coaching and monmouth-retreat, and cost oasis-journey a
+   write-up on operator-coaching and monmouth-retreat, and cost oasis-journey a
    40px row. Caught by diffing every landmark against the committed build;
    nothing about the markup looks wrong, and the old .project-head rule
    carried this same note for this same reason. */
@@ -6902,266 +6901,291 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 
 /* ==========================================================================
    THE BRADLEY REDESIGN CASE STUDY (renderBradleyStudy)
-   Reuses the Pot Clip case study's masthead, facts table, brief, summary
-   cards, section heads, disclaimer and next-project card (.cs-*). Everything
-   here is the part that page does not have. No sidebar: the visuals want the
-   full measure. Every colour is a token, so both themes come for free; the
-   dark slabs use --ink with --paper type and a --black frame, which is the
-   brief box's own recipe (the frame is what shows in dark, where --ink and
-   the ground are the same colour).
+   Laid out from Jack's wireframe, drawn with the site's own parts: the shared
+   shell, the case study's .cs-fig frames, disclaimer and next-project card,
+   and tokens for every colour, so both themes come for free. Nothing on this
+   page sets a label in capitals above a heading.
    ========================================================================== */
-.bd-k {
-  display: block; font-family: var(--ff-body); font-size: 0.72rem; font-weight: 700;
-  letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); margin: 0 0 10px;
-}
-.bd-lede { font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.6; max-width: 62ch; margin: 0 0 8px; }
-.bd-prose { font-size: 1rem; line-height: 1.7; max-width: 66ch; margin: 0 0 22px; color: var(--body-copy); }
-.bd-prose strong { color: var(--black); }
-.bd-sub { font-family: var(--ff-body); font-size: 1.15rem; font-weight: 700; line-height: 1.3; margin: 44px 0 12px; }
-.bd-cap { font-size: 0.85rem; line-height: 1.5; color: var(--muted); margin: 10px 0 0; max-width: 62ch; }
-.bd-note { font-size: 0.9rem; color: var(--muted); margin: 14px 0 0; }
-/* a placeholder Jack still has to write: kept loud on purpose so none is missed */
-.bd-todo { background: var(--highlight); color: var(--ink); padding: 0 4px; outline: 1px dashed var(--ink); outline-offset: -1px; }
 .bd { overflow-wrap: break-word; }
-/* a subtitle, not a credit line: the shared .cs-eyebrow is 11.5px, which is right for Pot Clip's one-liner and small for this longer descriptive one */
-.bd .cs-eyebrow { font-size: 0.95rem; line-height: 1.4; font-weight: 500; margin-bottom: 22px; }
-/* macOS hides overlay scrollbars until you scroll, which would leave a table that scrolls sideways looking cropped: these keep a thin visible track */
-.bd-scroll, .bd-lineup, .bd-frame { scrollbar-width: thin; scrollbar-color: var(--black) var(--line); }
-.bd-scroll::-webkit-scrollbar, .bd-lineup::-webkit-scrollbar { height: 10px; }
-.bd-frame::-webkit-scrollbar { width: 12px; }
-.bd-scroll::-webkit-scrollbar-track, .bd-lineup::-webkit-scrollbar-track, .bd-frame::-webkit-scrollbar-track { background: var(--line); }
-.bd-scroll::-webkit-scrollbar-thumb, .bd-lineup::-webkit-scrollbar-thumb, .bd-frame::-webkit-scrollbar-thumb { background: var(--black); }
+.bd p:not(.cs-lede) { margin: 0; text-wrap: pretty; }  /* the lede keeps its shared 36px */
+.bd-flow { display: flex; flex-direction: column; gap: 72px; margin-top: 56px; }
+.bd-section { display: flex; flex-direction: column; gap: 32px; min-width: 0; scroll-margin-top: 48px; border-top: 3px solid var(--black); padding-top: 40px; }
+.bd-section:first-child { border-top: 0; padding-top: 20px; }
+.bd-section > .cs-h { margin: 0; }
+.bd-section:focus { outline: none; }
+.bd-h4 { text-wrap: balance; font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.25; font-weight: 700; margin: 0; }
+.bd-h5 { text-wrap: balance; font-size: 1.2rem; line-height: 1.3; font-weight: 700; margin: 0; }
+.bd .bd-lede { max-width: 680px; font-size: 1.0625rem; line-height: 1.6; color: var(--body-copy); }
+.bd-meta { display: block; font-size: 0.875rem; color: var(--muted); }
+.bd-meta.is-mine { color: var(--accent-ink); }
+.bd-changed { font-weight: 700; }
 
-/* ---- the one image component: a labelled box at the file's own ratio, and
-   the picture on top of it once the file exists ---- */
-.bd-img {
-  position: relative; margin: 0; aspect-ratio: var(--ar); line-height: 0; overflow: hidden;
-  border: 3px solid var(--black);
-  background: color-mix(in srgb, var(--black) 5%, var(--white));
+/* ---- the opening is the shared .cs-mast; only its picture is this page's:
+   the whole redesigned page, cropped to the Pot Clip poster's shape ---- */
+.project-detail.is-bradley .project-back { position: static; }  /* the section bar is what sticks here */
+/* THE MASTHEAD PICTURE IS A WINDOW, not a poster: it takes the height of the
+   words beside it, so the two columns end on one line, and the cut at its
+   foot reads as a page that carries on. Pointing at it scrolls the page. */
+.project-detail.is-bradley .cs-mast-media { align-self: stretch; display: flex; }
+.bd-window { flex: 1; display: flex; flex-direction: column; margin: 0; }
+.bd-chrome { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 14px; min-height: 36px; background: var(--ink); color: var(--paper); border-bottom: 3px solid var(--black); }
+.bd-chrome span { display: flex; gap: 6px; }
+.bd-chrome i { width: 9px; height: 8.5px; background: var(--muted-ink); }
+.bd-chrome i:first-child { background: var(--accent); }
+.bd-chrome b { font-size: 0.75rem; font-weight: 500; }
+.bd-view { position: relative; flex: 1; min-height: 0; }
+.project-detail .bd-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform: none; transition: object-position 0.9s ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-detail .bd-window:hover .bd-view img { transform: none; object-position: 50% 100%; transition: object-position 11s linear; }
 }
-.bd-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; -webkit-user-drag: none; }
-.bd-img.is-loaded img { opacity: 1; }
-.bd-img.is-loaded .bd-ph { display: none; }
-.bd-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 14px; text-align: center; line-height: 1.4; }
-.bd-ph-l b { display: block; font-size: 0.8rem; font-weight: 700; color: var(--black); overflow-wrap: anywhere; }
-.bd-ph-l i { display: block; font-style: normal; font-size: 0.78rem; color: var(--body-copy); margin-top: 4px; }
-/* a full-length page is thousands of px tall: its label rides along near the top */
-.bd-img.is-tall .bd-ph { align-items: flex-start; }
-.bd-img.is-tall .bd-ph-l { position: sticky; top: 84px; padding-top: 24px; }
-/* fills a window (the hero crop, the slider) and shows the TOP of the picture */
-.bd-img.is-fill { position: absolute; inset: 0; aspect-ratio: auto; border: 0; }
-.bd-img.is-fill.is-loaded img { position: static; height: auto; }
-/* a pair's shared frame: the picture is contained inside it with a margin,
-   so two screenshots of different shapes read as two equal frames */
-.bd-img.is-framed img { inset: 16px; width: calc(100% - 32px); height: calc(100% - 32px); object-fit: contain; object-position: center; }
-.bd-img.at-l .bd-ph { right: 50%; }
-.bd-img.at-r .bd-ph { left: 50%; }
-.bd-hero { position: relative; aspect-ratio: 5 / 6; border: 3px solid var(--black); overflow: hidden; }
+/* the hint says what this device can do */
+.bd-hint-touch { display: none; }
+@media not all and (hover: hover) { .bd-hint-hover { display: none; } .bd-chrome .bd-hint-touch { display: inline; } }
+@media (prefers-reduced-motion: reduce) { .bd-hint-hover { display: none; } }
+@media (max-width: 1100px) {
+  .bd-window { flex: 0 1 440px; margin: 0 auto; }
+  .bd-view { flex: none; aspect-ratio: 1440 / 1885; }  /* ends where the second section does */
+}
 
-/* a heading with a control on its own line (Final design's Open in Figma) */
-.bd-h-row { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 26px; }
-.bd-h-row .cs-h { margin: 0; }
-
-/* ---- the before/after slider ---- */
-.bd-compare { margin: 0 0 72px; }
+/* ---- before and after ---- */
+.bd-compare { margin-top: 0; }
+/* a short laptop window: keep the picture and its control on one screen */
+@media (min-width: 1001px) and (max-height: 859px) {
+  .bd-compare { width: 100%; max-width: calc((100vh - 90px) * 1.4545); margin-inline: auto; }
+}
 .bd-compare-win {
-  position: relative; height: 600px; border: 3px solid var(--black); overflow: hidden;
+  position: relative; width: 100%; aspect-ratio: 1440 / 990; overflow: hidden;
+  border: 3px solid var(--black); background: var(--white); line-height: 0;
   cursor: ew-resize; touch-action: pan-y; user-select: none; --split: 50;
 }
-.bd-layer { position: absolute; inset: 0; }
-.bd-layer-top { clip-path: inset(0 calc((100 - var(--split)) * 1%) 0 0); }
-.bd-line { position: absolute; top: 0; bottom: 0; left: calc(var(--split) * 1%); width: 3px; margin-left: -1.5px; background: var(--accent); pointer-events: none; }
-.bd-tag {
-  position: absolute; bottom: 14px; padding: 6px 10px; pointer-events: none;
-  background: var(--ink); color: var(--paper); border: 2px solid var(--black);
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 1.6px;
+.bd-compare-win img { position: absolute; top: 0; left: 0; width: 100%; height: auto; -webkit-user-drag: none; }
+.bd-layer-top { position: absolute; inset: 0; clip-path: inset(0 calc((100 - var(--split)) * 1%) 0 0); }
+.bd-line { position: absolute; top: 0; bottom: 0; left: calc(var(--split) * 1%); width: 4px; margin-left: -2px; background: var(--accent); pointer-events: none; }
+/* a handle, so the line says it can be dragged */
+.bd-line::after {
+  content: '‹ ›'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  display: flex; align-items: center; justify-content: center; width: 48px; height: 48px;
+  background: var(--accent); color: var(--accent-on); border: 3px solid var(--ink);
+  font-family: var(--ff-body); font-size: 1.5rem; font-weight: 700; line-height: 1; white-space: nowrap;
 }
-.bd-tag-l { left: 14px; }
-.bd-tag-r { right: 14px; }
-.bd-range { display: flex; align-items: center; gap: 18px; margin-top: 12px; min-height: 44px; }
-.bd-range .bd-k { margin: 0; flex: none; }
-.bd-range input { flex: 1; accent-color: var(--accent); min-height: 44px; cursor: pointer; }
+.bd-tag { position: absolute; bottom: 16px; padding: 6px 12px; background: var(--ink); color: var(--paper); border: 2px solid var(--black); font-size: 0.875rem; font-weight: 700; line-height: 1.4; pointer-events: none; }
+.bd-tag-l { left: 16px; }
+.bd-tag-r { right: 16px; }
+@media (max-width: 600px) {
+  .bd-tag { bottom: 8px; padding: 2px 8px; font-size: 0.75rem; }
+  .bd-tag-l { left: 8px; }
+  .bd-tag-r { right: 8px; }
+  .bd-line::after { width: 40px; height: 40px; font-size: 1.25rem; }
+}
+.bd-range { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 12px; font-size: 0.95rem; font-weight: 700; }
+.bd-range input { flex: 1 1 240px; min-width: 0; min-height: 44px; accent-color: var(--accent); cursor: pointer; }
 .bd-range input:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 
-/* ---- the slim bar: in flow just below the hero (so out of sight until the
-   hero has scrolled past), then it sticks. Sticky inside a plain block, never
-   a grid item, which Safari and Firefox pin to the item's own area. ---- */
+/* ---- the section bar: a full-bleed slab that sticks. The shadow and clip
+   paint it to the window's edges without adding any width to the page. ---- */
 .bd-bar {
-  position: sticky; top: 0; z-index: 6; height: 48px; box-sizing: border-box;
-  background: var(--ink); color: var(--paper); border: 3px solid var(--black);
-  margin: 0 0 56px;
+  position: sticky; top: 0; z-index: 6; background: var(--ink); margin-top: clamp(56px, 7vw, 72px);
+  /* the second shadow is a hairline under the slab: in dark --ink IS the
+     ground, so without it the bar has no edge */
+  box-shadow: 0 0 0 100vmax var(--ink), 0 1px 0 100vmax var(--line); clip-path: inset(0 -100vmax -1px);
 }
-.bd-bar-in { display: flex; align-items: center; gap: 18px; height: 100%; padding: 0 12px 0 14px; }
-.bd-bar-now { flex: 1; min-width: 0; margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bd-bar-now b { font-weight: 700; margin-left: 6px; }
-.bd-bar-back, .bd-bar-menu {
-  position: relative; flex: none; font-family: var(--ff-body); font-size: 0.72rem; font-weight: 700; letter-spacing: 1.2px;
-  text-transform: uppercase; color: var(--paper); background: transparent; cursor: pointer;
-  border: 2px solid var(--paper); padding: 5px 10px; min-height: 30px;
-}
-.bd-bar-back:focus-visible, .bd-bar-menu:focus-visible, .bd-menu a:focus-visible, .bd-index a:focus-visible, .bd-figma:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
-.bd-bar-back:focus-visible, .bd-bar-menu:focus-visible { outline-color: var(--accent); }
-@media (hover: hover) { .bd-bar-back:hover, .bd-bar-menu:hover { background: var(--paper); color: var(--ink); } }
-@media (hover: none) { .bd-bar-back::after, .bd-bar-menu::after { content: ''; position: absolute; inset: -9px -4px; } }
-.bd-stuck .project-back { visibility: hidden; }
-/* the bar's own back button only exists once the bar has stuck and the page's
-   one is hidden: in flow under the hero the two were on screen together */
-.project-detail:not(.bd-stuck) .bd-bar-back { display: none; }
-
-.bd-menu {
-  position: absolute; top: 100%; right: 0; width: 340px; max-height: 70vh; overflow: auto; z-index: 7;
-  list-style: none; margin: 3px -3px 0 0; background: var(--white); color: var(--black); border: 3px solid var(--black);
-}
-.bd-menu[hidden] { display: none; }
-.bd-menu a { display: flex; gap: 12px; align-items: center; min-height: 44px; padding: 8px 16px; text-decoration: none; color: var(--black); font-weight: 700; font-size: 0.92rem; border-bottom: 1px solid var(--line); }
-.bd-menu li:last-child a { border-bottom: 0; }
-.bd-menu a span { color: var(--muted); font-weight: 400; min-width: 1.2em; }
-.bd-menu a[aria-current="true"] { border-left: 4px solid var(--accent); padding-left: 12px; }
-@media (hover: hover) { .bd-menu a:hover { background: color-mix(in srgb, var(--accent) 12%, var(--white)); } }
+.bd-menu { list-style: none; display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 2.4vw, 32px); margin: 0; }
+.bd-menu a { display: inline-flex; align-items: center; min-height: 48px; color: var(--muted-ink); font-size: 0.875rem; font-weight: 500; text-decoration: none; }
+.bd-menu a[aria-current="true"] { color: var(--paper); font-weight: 700; box-shadow: inset 0 -4px 0 var(--accent); }
+.bd-menu a:focus-visible, .bd-bar-menu:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.bd-bar-menu { display: none; }
+@media (hover: hover) { .bd-menu a:hover { color: var(--paper); } }
 
 /* ---- research ---- */
-.bd-intro-row { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 56px; align-items: start; }
-.bd-index ol { list-style: none; counter-reset: bdi; }
-.bd-index li { counter-increment: bdi; border-bottom: 1px solid var(--line); }
-.bd-index li:first-child { border-top: 3px solid var(--black); }
-.bd-index a { display: flex; align-items: center; min-height: 44px; padding: 6px 0 6px 14px; text-decoration: none; color: var(--black); font-size: 0.85rem; font-weight: 700; border-left: 3px solid transparent; transition: border-color .2s, color .2s; }
-.bd-index a::before { content: counter(bdi) " "; color: var(--muted); font-weight: 400; margin-right: 6px; }
-@media (hover: hover) { .bd-index a:hover { border-left-color: var(--accent); color: var(--accent-ink); } }
-.bd-two { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; margin-top: 8px; }
-.bd-two .bd-sub:first-child { margin-top: 44px; }
-.bd-stats { list-style: none; border-top: 3px solid var(--black); }
-.bd-stat { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.bd-stat-n { font-family: var(--ff-display); font-size: 1.5rem; line-height: 1; color: var(--accent-ink); }
-.bd-stat-t { font-size: 0.95rem; line-height: 1.45; }
-.bd-insight { background: var(--ink); color: var(--paper); border: 3px solid var(--black); padding: 36px 40px; margin-top: 56px; }
-.bd-insight p { margin: 0; max-width: 46ch; font-size: clamp(1.1rem, 1.8vw, 1.5rem); line-height: 1.45; text-wrap: pretty; }
+.bd-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
+.bd-stats li { display: flex; flex-direction: column; gap: 8px; border-top: 3px solid var(--black); padding-top: 16px; }
+.bd .bd-stat { font-size: 1.25rem; font-weight: 700; line-height: 1; }
+.bd-stat strong { font-family: var(--ff-display); font-weight: 400; font-size: 4.5rem; color: var(--accent); margin-right: 4px; }
+.bd-said { line-height: 1.5; color: var(--body-copy); }
+.bd-did { font-weight: 700; line-height: 1.45; }
+.bd-group { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+.bd-wins { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px; }
+.bd-wins > div { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; }
+.bd-wins p { color: var(--body-copy); line-height: 1.6; }
 
-/* ---- tables: they scroll sideways inside their own box, never the page ---- */
-.bd-scroll { overflow-x: auto; margin: 26px 0 30px; border-top: 3px solid var(--black); }
-.bd-scroll:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
-.bd-table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.95rem; line-height: 1.5; text-align: left; }
-.bd-table th, .bd-table td { padding: 14px 18px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 500; }
-.bd-table thead th { font-size: 0.72rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); vertical-align: bottom; }
-.bd-table tbody th { font-weight: 700; }
-.bd-table-journey { min-width: 920px; }
-.bd-table-journey thead th { background: var(--ink); color: var(--paper); padding: 12px 14px; }
-.bd-table-journey th, .bd-table-journey td { padding-left: 14px; padding-right: 14px; }
-.bd-table-journey tbody th { font-size: 0.72rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); width: 120px; }
+/* ---- the page map ---- */
+.bd-map { flex: none; display: flex; flex-direction: column; border: 2px solid var(--black); overflow: hidden; }
+.bd-map.is-small { width: 44px; height: 150px; }
+.bd-map.is-big { width: 56px; height: 256px; }
+.bd-map span { flex-basis: 0; min-height: 0; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; line-height: 1; }
+.bd-map span + span { border-top: 1px solid var(--black); }
+.bd-map .is-on { background: var(--accent); color: var(--accent-on); }
+.bd-t0 { background: var(--white); }
+.bd-t1 { background: color-mix(in srgb, var(--black) 9%, var(--white)); }
+.bd-t2 { background: color-mix(in srgb, var(--black) 17%, var(--white)); }
+.bd-t3 { background: color-mix(in srgb, var(--black) 33%, var(--white)); }
 
-/* ---- the problem ---- */
-.bd-problem { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 56px; align-items: start; margin-top: 32px; }
-.bd-pinned { position: relative; }
-.bd-pin, .bd-pin-n {
-  display: grid; place-items: center; width: 26px; height: 26px; flex: none;
-  background: var(--accent); color: var(--accent-on); border: 2px solid var(--black);
-  font-size: 0.8rem; font-weight: 700; line-height: 1;
+/* ---- the problem: the old page with its trouble spots outlined. The frame
+   stops where that page's footer starts. ---- */
+.bd-audit { display: grid; grid-template-columns: minmax(0, 500px) minmax(0, 1fr); gap: 32px 56px; align-items: start; }
+.bd-shot { position: relative; }
+.bd-shot .cs-fig { margin: 0; }
+.bd-shot img { aspect-ratio: 1440 / 2010; object-fit: cover; object-position: top; }
+.bd-mark { position: absolute; border: 3px solid var(--accent); pointer-events: none; }
+.bd-mark b, .bd-num { display: flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; background: var(--accent); color: var(--accent-on); font-size: 0.9rem; font-weight: 700; line-height: 1; }
+.bd-mark b { position: absolute; top: -3px; right: -3px; }
+.bd-audit-side { position: sticky; top: 80px; display: flex; flex-direction: column; gap: 16px; }
+.bd-audit-side .cs-quote { margin: 16px 0 0; }
+.bd-issues { list-style: none; margin: 0; padding: 0; }
+.bd-issues li { display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid var(--line); }
+.bd-issues li > div { display: flex; flex-direction: column; gap: 6px; }
+.bd-issues p { line-height: 1.55; color: var(--body-copy); }
+.bd-mark { transition: opacity 0.2s ease; }
+@media (hover: hover) {
+  .bd-audit:has(.bd-issues li:nth-child(1):hover) .bd-mark:not(:nth-of-type(1)),
+  .bd-audit:has(.bd-issues li:nth-child(2):hover) .bd-mark:not(:nth-of-type(2)),
+  .bd-audit:has(.bd-issues li:nth-child(3):hover) .bd-mark:not(:nth-of-type(3)) { opacity: 0.15; }
 }
-.bd-pin { position: absolute; transition: transform .2s, box-shadow .2s; }
-.bd-pin.is-on { transform: scale(1.3); box-shadow: 3px 3px 0 var(--black); z-index: 2; }
-.bd-pinlist { list-style: none; display: grid; gap: 8px; }
-.bd-pinlist li { display: grid; grid-template-columns: 26px 1fr; gap: 16px; padding: 14px 14px 14px 12px; border-left: 3px solid transparent; transition: background .2s, border-color .2s; }
-.bd-pinlist li:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
-.bd-pinlist li:hover, .bd-pinlist li:focus-visible { background: color-mix(in srgb, var(--accent) 10%, var(--white)); border-left-color: var(--accent); }
-.bd-pinlist p { margin: 0; font-size: 0.98rem; line-height: 1.6; color: var(--body-copy); }
-.bd-pinlist strong { color: var(--black); }
-.bd-hmw { margin: 56px 0 0; border-left: 6px solid var(--accent); padding: 6px 0 6px 24px; max-width: 46ch; font-size: clamp(1.15rem, 1.7vw, 1.45rem); font-weight: 700; line-height: 1.4; }
 
-/* ---- the journey diagrams ---- */
-.bd-diagrams { grid-template-columns: 1fr 1fr; margin-top: 40px; }
-.bd-order { list-style: none; display: grid; gap: 10px; }
-.bd-order li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 2px solid var(--black); background: var(--white); font-size: 0.92rem; line-height: 1.4; }
-.bd-stage { display: grid; place-items: center; flex: none; width: 24px; height: 24px; background: var(--accent); color: var(--accent-on); font-size: 0.78rem; font-weight: 700; }
+/* ---- the journey: five columns read left to right, and the red block in the
+   strip walks down the page as they go. Subgrid keeps the rows level. ---- */
+.bd-journey { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 20px; }
+.bd-stage { display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 16px; align-content: start; border-top: 3px solid var(--black); padding: 16px 0 24px; }
+.bd-stage-top { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 12px; }  /* the name reads above its strip */
+.bd-stage-n { font-weight: 700; font-size: 0.95rem; }
+.bd-q { font-size: 1.3rem; line-height: 1.25; font-weight: 700; text-wrap: balance; }
+.bd-stage p:not(.bd-q) { font-size: 0.95rem; line-height: 1.45; }
+.bd-meta { color: var(--muted); margin-bottom: 4px !important; }
+.bd-meta.is-mine { color: var(--accent-ink); }
+.bd-changed { font-weight: 700; }
+.bd-details { border: 3px solid var(--black); padding: 0 20px; }
+.bd-details summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 700; cursor: pointer; }
+.bd-details summary::after { content: '+'; font-size: 1.5rem; line-height: 1; }
+.bd-details[open] summary::after { content: '−'; }
+.bd-details summary::-webkit-details-marker { display: none; }
+.bd-details summary:focus-visible, .bd-scroll:focus-visible, .bd-link:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+/* the table scrolls sideways in its own box, never the page; a visible thin
+   track, since macOS hides overlay scrollbars until you scroll */
+.bd-scroll { overflow-x: auto; padding-bottom: 20px; scrollbar-width: thin; scrollbar-color: var(--black) var(--line); }
+.bd-table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; text-align: left; }
+.bd-table th, .bd-table td { padding: 12px 12px 12px 0; vertical-align: top; text-align: left; }
+.bd-table tbody th, .bd-table tbody td { border-top: 1px solid var(--line); }
 
-/* ---- what I built ---- */
-.bd-tile h4 { font-family: var(--ff-body); font-size: 1.05rem; font-weight: 700; margin: 18px 0 6px; }
-.bd-tile .bd-prose { margin: 0; font-size: 0.95rem; line-height: 1.6; }
-.bd-tile.is-wide { margin-top: 40px; }
-.bd-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 32px; margin-top: 44px; align-items: start; }
+/* ---- the team: my part first and large, the others quiet beneath ---- */
+.bd-team { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
+.bd-team .cs-fig { margin: 0; }
+.bd-team-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+/* a marked list and not chips: a box with a rule round it reads as a button here */
+.bd-mine { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px 24px; }
+.bd-mine li { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.bd-mine li::before { content: ""; flex: none; width: 10px; height: 9.4px; background: var(--accent); }
+.bd-people { margin: 8px 0 0; font-size: 0.95rem; }
+.bd-people > div { display: flex; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.bd-people dt { flex: 0 0 64px; font-weight: 700; }
+.bd-people dd { margin: 0; color: var(--body-copy); }
 
-/* ---- design decisions ---- */
-.bd-decision { margin-top: 64px; }
-.bd-decision-h { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; border-bottom: 3px solid var(--black); padding-bottom: 12px; }
-.bd-decision-h h4 { font-family: var(--ff-display); font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.2; margin: 0; }
-.bd-decision-n { color: var(--accent-ink); margin-right: 8px; }
-/* who owned it, as a label: "Mine" is filled so a reader scanning for what
-   Jack did himself finds it without reading the line */
-.bd-owner { margin: 0; flex: none; padding: 4px 10px; border: 2px solid var(--black); font-size: 0.78rem; font-weight: 700; line-height: 1.3; color: var(--black); }
-.bd-owner.is-mine { background: var(--accent); color: var(--accent-on); }
-.bd-fdt { list-style: none; margin: 20px 0 28px; max-width: 84ch; }
-.bd-fdt li { position: relative; padding-left: 20px; margin-bottom: 12px; line-height: 1.6; color: var(--body-copy); }
-.bd-fdt li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 7.5px; background: var(--accent); }
-.bd-fdt strong { color: var(--black); }
-.bd-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.bd-parts { display: flex; flex-direction: column; }
+.bd-part { display: flex; gap: 32px; align-items: flex-start; padding: 40px 0; border-top: 1px solid var(--line); }
+.bd-part:first-child { border-top: 0; padding-top: 8px; }
+.bd-part:last-child { padding-bottom: 0; }
+.bd-part-body { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 24px 40px; align-items: start; }
+.bd-part-body .cs-fig { margin: 0; }
+.bd-words { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.bd-words .bd-h4 { text-wrap: balance; line-height: 1.2; }
+.bd .bd-words p { font-size: 1.0625rem; line-height: 1.6; color: var(--body-copy); }
+.bd-why { margin: 0; }
+.bd-why > div { display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 0.95rem; line-height: 1.5; }
+.bd-why dt { flex: 0 0 52px; font-weight: 700; }
+.bd-why > div:first-child dt { color: var(--accent-ink); }
+.bd-why dd { flex: 1; min-width: 0; margin: 0; color: var(--body-copy); }
+/* content-box, or the border skews the cut: every offset is a share of this box */
+.bd-crop { box-sizing: content-box; display: block; position: relative; overflow: hidden; margin-top: 12px; border: 2px solid var(--black); background: var(--paper); line-height: 0; }
+.project-detail .bd-crop img { position: absolute; width: var(--cw); max-width: none; height: auto; left: var(--cx); top: var(--cy); }
+.bd-crop i { position: absolute; border: 3px solid var(--ink); }
+.bd-tried { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.bd-tries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.bd-tries > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.bd-tries .cs-fig { margin: 0; }
+.bd-tries p { font-size: 0.95rem; line-height: 1.45; color: var(--body-copy); }
+.bd-others { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 40px; align-items: start; }
+.bd-others > li { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 2; gap: 12px 16px; min-width: 0; }
+.bd-others > li > .bd-map { grid-row: 1 / span 2; align-self: start; }
+.bd-others .cs-fig { margin: 0; align-self: start; }
+.bd-cap { grid-column: 2; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.bd-others p { line-height: 1.55; color: var(--body-copy); }
+.bd-map.is-mini { width: 24px; height: 132px; }
+.bd-map.is-mini span { font-size: 0.66rem; }  /* a block here is about 9px tall */
 
-/* ---- the version lineup: every image 100% of a 170px column, so the heights
-   are the true relative lengths ---- */
-.bd-lineup { list-style: none; display: flex; gap: 28px; align-items: flex-start; margin: 32px 0 36px; overflow-x: auto; padding-bottom: 6px; }
-.bd-version { flex: none; width: 170px; }
-.bd-version-n { margin: 0; font-weight: 700; }
-.bd-version-s { margin: 2px 0 12px; min-height: 2.9em; font-size: 0.82rem; line-height: 1.45; color: var(--muted); }
-.bd-version.is-mine .bd-img { border-color: var(--accent); }
-/* the lineup's right half was empty: the reading goes beside it, sticky, so
-   the why stays next to the four lengths while you scroll past them */
-.bd-versions-row { margin: 32px 0 36px; }
-.bd-versions-row .bd-lineup { margin: 0; }
-.bd-versions-aside { margin-top: 24px; }
-@media (min-width: 1101px) {
-  .bd-versions-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 64px; align-items: start; }
-  .bd-versions-aside { position: sticky; top: 96px; margin-top: 52px; }
-}
-.bd-lineup .bd-ph-l b { font-size: 0.68rem; }
-.bd-lineup .bd-ph-l i { display: none; }
+/* ---- the three full-length pages. Equal columns and no crop, so their
+   heights are their true relative lengths at every width. Subgrid keeps the
+   three pictures starting on one line however the captions wrap. ---- */
+.bd-side { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.25fr); gap: 40px 48px; align-items: start; }
+.bd-side-words { position: sticky; top: 80px; display: flex; flex-direction: column; gap: 14px; }
+.bd-hint { font-size: 0.95rem; color: var(--muted); }
+.bd-vers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 12px 28px; }
+.bd-ver { display: grid; grid-template-rows: subgrid; grid-row: span 2; align-items: start; margin: 0; min-width: 0; }
+.bd-ver figcaption { display: flex; flex-direction: column; font-size: 0.95rem; color: var(--muted); }
+.bd-ver figcaption strong { font-size: 1.25rem; color: var(--black); }
+.bd-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: var(--black); text-underline-offset: 4px; }
+@media (hover: hover) { .bd-link:hover { color: var(--accent-ink); } }
 
-/* ---- final design ---- */
-.bd-figma {
-  position: relative; display: inline-flex; gap: 8px; align-items: center; min-height: 44px;
-  padding: 10px 18px; border: 2px solid var(--black); background: var(--white); color: var(--black);
-  font-size: 0.8rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none;
-  transition: transform .25s, box-shadow .25s;
-}
-@media (hover: hover) { .bd-figma:hover { transform: translate(calc(-1 * var(--lift-x)), calc(-1 * var(--lift-y))); box-shadow: 6px 6px 0 var(--accent); } }
-.bd-figma:active { transform: translate(0, 0); box-shadow: 0 0 0 var(--accent); }
-/* never taller than the screen under the bar, or scrolling inside it and scrolling the page fight */
-.bd-frame { height: min(900px, calc(100vh - 150px)); overflow: auto; border: 3px solid var(--black); background: var(--white); }
-.bd-frame:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
-.bd-frame .bd-img { border: 0; }
+/* ---- what's next ---- */
+.bd-next { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
+.bd-next > div { display: flex; flex-direction: column; gap: 8px; border-top: 3px solid var(--black); padding-top: 16px; }
+.bd-next dt { font-size: 1.25rem; font-weight: 700; }
+.bd-next dd { margin: 0; color: var(--body-copy); line-height: 1.6; }
 
-/* ---- limitations ---- */
-.bd-kvs { margin: 28px 0 32px; border-top: 3px solid var(--black); }
-.bd-kv { display: grid; grid-template-columns: 190px 1fr; gap: 0 36px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.bd-kv dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
-.bd-kv dd { margin: 0; line-height: 1.6; max-width: 72ch; }
-
-@media (max-width: 900px) {
-  .bd-version { width: auto; flex: 1 1 0; min-width: 0; }
-  .bd-lineup { gap: 16px; }
-  .bd-intro-row, .bd-two, .bd-problem, .bd-diagrams { grid-template-columns: 1fr; gap: 36px; }
-  .bd-index { order: 2; }
+@media (max-width: 1000px) {
+  /* one button, naming the current section, that opens the list */
+  .bd-bar-menu {
+    display: flex; align-items: center; justify-content: space-between; width: calc(100% + 16px); margin: 0 -8px; min-height: 48px; padding: 0 8px;
+    background: transparent; border: 0; color: var(--paper); font-family: var(--ff-body); font-size: 0.95rem; font-weight: 700; cursor: pointer;
+  }
+  .bd-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; max-height: 70vh; overflow: auto; background: var(--ink); border: 3px solid var(--black); }
+  .bd-bar-menu[aria-expanded="true"] + .bd-menu { display: flex; }
+  .bd-menu a { display: flex; padding: 0 16px; }
+  .bd-menu a[aria-current="true"] { box-shadow: inset 4px 0 0 var(--accent); }
+  /* the bar's clip would cut the open list off */
+  .bd-bar:has([aria-expanded="true"]) { clip-path: none; box-shadow: none; }
+  /* five columns become five rows */
+  .bd-journey { grid-template-columns: minmax(0, 1fr); }
+  .bd-stage { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: none; grid-row: auto; column-gap: 16px; row-gap: 10px; align-content: start; }
+  .bd-stage-top { display: contents; }
+  .bd-stage .bd-map { grid-column: 1; grid-row: 1 / span 4; align-self: start; }
+  .bd-stage > :not(.bd-stage-top), .bd-stage-n { grid-column: 2; }
+  .bd-audit { grid-template-columns: minmax(0, 1fr); }
+  .bd-audit-side { position: static; }
+  .bd-part-body, .bd-team, .bd-side { grid-template-columns: minmax(0, 1fr); }
+  .bd-side-words { position: static; order: -1; }
+  /* stacked, the picture comes straight after its heading */
+  .bd-part-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .bd-words { display: contents; }
+  .bd-part-body .bd-h4 { order: -2; }
+  .bd-part-body .cs-fig { order: -1; }
+  .bd-tried .cs-fig { order: 0; }
 }
 @media (max-width: 760px) {
-  .bd-compare-win { height: 480px; }
-  .bd-tiles, .bd-ba { grid-template-columns: 1fr; gap: 32px; }
-  .bd-insight { padding: 26px 22px; }
-  .bd-menu { left: -3px; right: -3px; width: auto; margin-right: 0; }
-  /* the arrow alone on a phone, still named for a screen reader */
-  .bd-bar-back-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .bd-bar-back { padding: 5px 12px; }
-  .bd-bar-in { gap: 10px; }
-  .bd-decision-h { flex-direction: column; gap: 6px; }
-  .bd-owner { text-align: left; }
-  /* four across, not two by two: the lengths only mean something side by side,
-     and two rows of two put master 1 and 2 a screen and a half apart. Subgrid
-     keeps every picture starting on one line however the labels wrap. */
-  .bd-lineup { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 0 10px; overflow: visible; }
-  .bd-version { width: auto; display: grid; grid-template-rows: subgrid; grid-row: span 3; }
-  .bd-version-n { font-size: 0.85rem; }
-  .bd-version-s { min-height: 0; font-size: 0.72rem; }
-  .bd-kv { grid-template-columns: 1fr; gap: 4px; }
-  .bd-frame { height: min(640px, calc(100vh - 130px)); }
+  .bd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .bd-stat strong { font-size: 3rem; }
+  .bd-others, .bd-next { grid-template-columns: minmax(0, 1fr); }
+  .bd-others > li { grid-template-rows: none; grid-row: auto; }
+  .bd-tries { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .bd-pin, .bd-figma, .bd-index a { transition: none; }
+@media (max-width: 340px) {
+  .bd-stats { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 760px) {
+  .bd-q { font-size: 1.2rem; }
+  /* still beside its section, only narrower, so the picture keeps its width */
+  .bd-part, .bd-others > li { column-gap: 12px; }
+  .bd-map.is-big { width: 24px; height: 200px; }
+  .bd-vers { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 10px; }
+  .bd-ver figcaption { font-size: 0.75rem; line-height: 1.4; }
+  .bd-ver figcaption strong { font-size: 0.9rem; }
+}
+
+/* ---- a full-length page in the lightbox: fitted to the screen's height it
+   would be an unreadable sliver, so it takes a readable width and scrolls ---- */
+.lightbox.is-long { justify-content: flex-start; overflow-y: auto; padding-top: 84px; }
+.lightbox.is-long .lightbox-img { flex: none; max-height: none; width: min(100%, 1000px); }
+.lightbox.is-long .lightbox-close, .lightbox.is-long .lightbox-nav { position: fixed; }
+.lightbox.is-long .lightbox-close { background: var(--ink); }
+.lightbox.is-long .lightbox-nav { background: rgba(10, 10, 10, 0.72); }
 
 /* ==========================================================================
    DISPLAY WEIGHT: Archivo Black ships ONE face, at 400
@@ -7175,9 +7199,9 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 html { font-synthesis: none; }
 /* Pot Clip page body face: IBM Plex Sans (chosen from the font trials).
    Everything there that reads --ff-body follows; display faces are untouched.
-   Bradley (.is-bradley) keeps Space Grotesk. --fs scales every size tier
+   Bradley wears it too, so the two case studies open alike. --fs scales every size tier
    below (0.94 = 17px paragraphs, set by eye: Plex's lowercase is large). */
-.project-detail.is-case:not(.is-bradley) {
+.project-detail.is-case {
   --ff-body: 'IBM Plex Sans', 'Noto Sans JP', sans-serif;
   --fs: 0.94;
   /* re-declared here because body resolved var(--ff-body) once and its
@@ -7187,23 +7211,23 @@ html { font-synthesis: none; }
 /* Paragraph tier raised 16 -> 18px for Archivo, whose lowercase sits a little
    smaller than Space Grotesk's. Only the 1rem text; cards, steps and labels
    keep their sizes. */
-.project-detail.is-case:not(.is-bradley) .cs-prose,
-.project-detail.is-case:not(.is-bradley) .cs-prose-p,
-.project-detail.is-case:not(.is-bradley) .cs-defs dd { font-size: calc(18px * var(--fs, 1)); }
+.project-detail.is-case .cs-prose,
+.project-detail.is-case .cs-prose-p,
+.project-detail.is-case .cs-defs dd { font-size: calc(18px * var(--fs, 1)); }
 /* The tiers under the paragraphs follow it up one notch so the steps stay
    visible: 15.2 -> 16px for card, step and facts text; the 11.5px tracked
    labels -> 12px. */
-.project-detail.is-case:not(.is-bradley) .cs-card-b,
-.project-detail.is-case:not(.is-bradley) .cs-step-txt,
-.project-detail.is-case:not(.is-bradley) .cs-meta-v { font-size: calc(1rem * var(--fs, 1)); }
-.project-detail.is-case:not(.is-bradley) .cs-eyebrow,
-.project-detail.is-case:not(.is-bradley) .cs-meta-k,
-.project-detail.is-case:not(.is-bradley) .cs-card-t,
-.project-detail.is-case:not(.is-bradley) .cs-toc-label,
-.project-detail.is-case:not(.is-bradley) .cs-stage-hint { font-size: max(0.75rem, calc(0.75rem * var(--fs, 1))); }
+.project-detail.is-case .cs-card-b,
+.project-detail.is-case .cs-step-txt,
+.project-detail.is-case .cs-meta-v { font-size: calc(1rem * var(--fs, 1)); }
+.project-detail.is-case .cs-eyebrow,
+.project-detail.is-case .cs-meta-k,
+.project-detail.is-case .cs-card-t,
+.project-detail.is-case .cs-toc-label,
+.project-detail.is-case .cs-stage-hint { font-size: max(0.75rem, calc(0.75rem * var(--fs, 1))); }
 /* lede and brief follow the face too, so Plex does not set them oversized */
-.project-detail.is-case:not(.is-bradley) .cs-lede,
-.project-detail.is-case:not(.is-bradley) .cs-brief-b { font-size: calc(clamp(1.1rem, 1.5vw, 1.3rem) * var(--fs, 1)); }
+.project-detail.is-case .cs-lede,
+.project-detail.is-case .cs-brief-b { font-size: calc(clamp(1.1rem, 1.5vw, 1.3rem) * var(--fs, 1)); }
 /* TRIAL: font switcher variants. --fs scales every size tier above so the
    x-height matches Archivo at 18px (measured, not guessed). */
 .project-detail.is-case:not(.is-bradley)[data-font="satoshi"] { --ff-body: 'Satoshi', 'Noto Sans JP', sans-serif; --fs: 1.09; }
@@ -7225,11 +7249,11 @@ html { font-synthesis: none; }
 .project-detail.is-case.cs-bar-clear .cs-fonts { pointer-events: auto; }
 .nav-logo, .hero-name, .section-head h2, .gallery-fallback-title,
 .card-info h3, .video-caption, .project-body h2, .cs-title-slot h2,
-.cs-brief-t, .cs-h, .bd-stat-n, .bd-decision-h h4, .cs-defs dt, .cs-step-cap, .cs-next-t,
+.cs-brief-t, .cs-h, .cs-defs dt, .cs-step-cap, .cs-next-t,
 .about-page-intro h2, .about-page-subhead, .timeline-role, .stat-num,
 .contact-statement, .social-link, .chaos-stop-btn, .chaos-play-btn-large,
 .pong-end-msg, #pongRematch { font-weight: 400; }
 
 /* Pot Clip body text: no one-word last lines at any width. The strings carry
    a few non-breaking spaces tuned for one face; this covers the rest. */
-.project-detail.is-case:not(.is-bradley) :is(.cs-prose, .cs-prose-p, .cs-defs dd, .cs-card-b, .cs-step-txt, .cs-meta-v, .cs-lede) { text-wrap: pretty; }
+.project-detail.is-case :is(.cs-prose, .cs-prose-p, .cs-defs dd, .cs-card-b, .cs-step-txt, .cs-meta-v, .cs-lede) { text-wrap: pretty; }

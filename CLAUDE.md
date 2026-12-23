@@ -458,7 +458,7 @@ contains in Japanese** — if the answer is digits or Latin, it does not belong.
 **Small caps were thinned on 2026-11-24:** contents links sentence case at 0.2px, about skill chips Title Case at 0.5px (group labels stay caps), card CTA "View case study" at 0.9px, filters 1px, footer line sentence case at 0.4px. **The filters' tracking sets the loading skeleton's chip widths.** Uppercase stays on nav, major buttons, form labels, Pot Clip metadata keys and PROBLEM/SOLUTION/OUTCOME.
 **Archivo Black is pinned to 400 everywhere (2026-11-24).** `html { font-synthesis: none }` plus a closing block in styles.css setting `font-weight: 400` on every display element, because h2/h3 inherit the browser's 700 and the engine smeared the single face. Measured: no visible Archivo Black element computes anything but 400. The Japanese 900 block still wins by specificity where the content is Japanese. **A new display selector joins that closing list.**
 **Long-form project prose uses `--body-copy`** (#4F4E49 light, #BDBBC4 dark: 7.9 and 10.2:1), on `.project-body-copy p` only; `--muted` stays for labels, dates and captions, and the Pot Clip page keeps its own treatment.
-**Card text:** description 0.9rem / 1.5 (14.4px), category tag 0.78rem at 1.2px tracking (12.5px). **Sidebar-layout titles** (`has-sidebar`, `is-video-aside`) are `clamp(2.5rem, 4vw, 3rem)` at line-height 1: 48px and three lines for CATERPILLAR UX CHALLENGE at 1440 with 2px to spare in the 362px column, 44 at 1100, 40 at 390, no overflow at any of them.
+**Card text:** description 0.9rem / 1.5 (14.4px), category tag 0.78rem at 1.2px tracking (12.5px). **Sidebar-layout titles** (`has-sidebar`, `is-video-aside`) are `clamp(2.5rem, 4vw, 3rem)` at line-height 1: 48px and three lines for the longest project title at 1440 with 2px to spare in the 362px column, 44 at 1100, 40 at 390, no overflow at any of them.
 
 **CJK sizing is a real constraint.** Full-width glyphs are ~1em each, so a size
 that leaves English 40px of slack in a 356px column leaves Japanese 7px.
@@ -1599,7 +1599,7 @@ being left idle.
 
 - **An empty `<div>` is still a grid item.** `.has-sidebar` is a
   two-column grid, so an empty `#projectCase` took the first cell and
-  **swapped the photographs with the write-up** on cat-coaching and
+  **swapped the photographs with the write-up** on operator-coaching and
   monmouth-retreat, and cost oasis-journey a 40px row. Hence
   `.project-detail:not(.is-case) .project-case { display: none; }`. The old
   `.project-head` rule carried this same note for this same reason, which
@@ -1620,7 +1620,7 @@ being left idle.
 
 **THE ENLARGEMENT IS THE CASE STUDY'S OWN, AND ONLY THE CASE STUDY'S.**
 Jack asked for it refined *"only inside the Pot Clip case-study page… do not
-change image behavior on Easter, Caterpillar or any other project"*, so the
+change image behavior on Easter, the coaching project or any other project"*, so the
 scoping is the first thing to keep: every rule here is keyed on `.cs-fig` or
 on `.project-detail.is-case`, which is pot-clip alone today, and the other
 six keep what they had — native `title`, no tooltip, no sets, the caption's
@@ -1906,11 +1906,11 @@ write-up layouts and must not move); the contents links 0.85; small body (`cs-ca
 **The short projects' composition (2026-11-24, second pass the same day).** One 12-column grid, three openings chosen by `intro` in `projectData`. Every page opens on its identity AND its picture; a film is the next section down, never the masthead.
 - `split` (Easter, Sandcastles, Monmouth): text 5 | frame 7, the write-up beneath, then the remaining images. Sandcastles' frame is 4:3 (`heroRatio`) because its artwork is a centred composition on a wide field of paper; Easter's stays 16:9.
 - `film` (Partners in Crime, Oasis): the same masthead, whose frame is the `lead: true` still in `detailImages`, **lifted out of the strip** so it is shown once, then the film at full measure, then the write-up and any remaining stills. A portrait lead (`.is-lead-tall`, Oasis's poster) takes 4 columns and hands the text 7. Fuse's lead is `03-museum-room`: one VR player and one PC player at the same table, in a room of onlookers.
-- `columns` (Caterpillar): text 6 | media 6 as two independent stacks, so the second photograph follows the hero at a 24px gap and never waits for the text. The left stack is flex so the facts can come before the write-up (the markup has the write-up first).
+- `columns` (operator-coaching): text 6 | media 6 as two independent stacks, so the second photograph follows the hero at a 24px gap and never waits for the text. The left stack is flex so the facts can come before the write-up (the markup has the write-up first).
 `index.html` has `.project-body` BEFORE `.project-media`; both are `display: contents` so their children are placed by line (7 columns is 708px, the prose measure); below 901 it is a flex column ordered per piece. **Facts sit under the title in Pot Clip's table.** Each page ends in the case study's `.cs-next` (`#projectFoot`). **Monmouth's wall** is lifted so its opening feature is the masthead frame, and a rule plus a "Selected photographs" label (`project.selected`, four languages) marks where it begins.
 **THE TOP BAR.** `.project-bar` wraps the Back button and is a solid sticky band on the short pages, so scrolling prose passes under a clean edge instead of running behind a floating button (`display: contents` on the case study, where the button sticks by itself and Pot Clip is byte-identical: scrollHeight 6064, foot 5856, back at 68 at 1440). The bar is 18px above the button and 22 below, so the page's top padding is 50 there (68 less the 18) and `--pd-back-room` is 108; the button is `flex: none; white-space: nowrap; min-width: max-content` so no grid or flex parent can shrink it.
 **Third pass (2026-11-24): the category chip sits UNDER the facts** on all six, as Pot Clip's tag row does, in the same chip size and type (0.78rem / 500 / 1.2px, 9px 15px) with the black fill kept for the category. **Sandcastles' frame is 16:9 again** (Jack: do not change the ratio of the main piece), so `heroRatio` and `--hero-ratio` remain only as an unused option. **Fuse's remaining stills (the girl at the laptop, the standup banner) sit beside the write-up from 1101 up**, sized by height (`--strip-h`, clamp(200px, 34vw, 512px); enlarged a second time on 2026-11-24 from 405 / 27.5vw), in columns 6-12 flush right with the text narrowed to columns 1-5 (496px at the full shell). The strip is height x 1.296 + 12px wide, so 512 fills the seven columns less a 32px gap; measured 490 tall at 1440 (89px of clear space to the text), 374 at 1101 (96px), no overflow, tops level with the text, and under it below that. A lead file under 1400px wide gets `.is-lead-small` (5 columns, 496px) so it is not scaled up: Fuse's is 1013px.
-**IMAGE SHARPNESS IS MEASURED, NOT ASSUMED.** The probe: for every visible image, source pixels per CSS pixel (`naturalWidth` over rendered width, using the cover or contain scale), against the 2x a retina Mac wants. Before: Caterpillar's team photo was 700px shown at 602 (1.16x), Sandcastles' stage 1200px in a 612x494 cover tile (1.36x), and Monmouth's landscapes 1200px in 802-wide cells (1.5x). After: all of them 1.8x or better except the **seven Monmouth full-width features at 1.64x (the 2000px originals are the ceiling here)** and the two film posters at **1.55x**, which are frame zero of 1920px videos (Fuse's is 1920x540, the video itself). Re-exports are sharp from the `-full` files, jpeg q82-84 mozjpeg / webp q85, in place with `?v=` markers: Caterpillar's team 1400, Sandcastles' stage 1800, Monmouth's landscapes 1800 (2000 for the seven features). Portraits stay at 800 because a one-column cell is 401px. **Re-run the probe after any layout change that resizes a frame.**
+**IMAGE SHARPNESS IS MEASURED, NOT ASSUMED.** The probe: for every visible image, source pixels per CSS pixel (`naturalWidth` over rendered width, using the cover or contain scale), against the 2x a retina Mac wants. Before: the coaching project's team photo was 700px shown at 602 (1.16x), Sandcastles' stage 1200px in a 612x494 cover tile (1.36x), and Monmouth's landscapes 1200px in 802-wide cells (1.5x). After: all of them 1.8x or better except the **seven Monmouth full-width features at 1.64x (the 2000px originals are the ceiling here)** and the two film posters at **1.55x**, which are frame zero of 1920px videos (Fuse's is 1920x540, the video itself). Re-exports are sharp from the `-full` files, jpeg q82-84 mozjpeg / webp q85, in place with `?v=` markers: the coaching team photo 1400, Sandcastles' stage 1800, Monmouth's landscapes 1800 (2000 for the seven features). Portraits stay at 800 because a one-column cell is 401px. **Re-run the probe after any layout change that resizes a frame.**
 **Traps recorded:** (1) a sticky grid item sticks inside its own AREA, so the bar spans every row and `--pd-back-room` reserves the row it would have filled; (2) the split row's slack goes to a `1fr` filler row, or a tall frame pulls the chip, title and facts apart; (3) the masonry wall's row unit was 60px for a 543px wall, so at full measure every portrait became a landscape: it is `(100cqw - 32px) * 0.1173` off a size container, 141px at 1236; (4) **`'is-intro-' + v` reads as dead CSS to `audit.js`**, so the class names are a lookup of literals; (5) **reload the page after editing styles.css when measuring in the pane** - a probe run before the edit reported a cap that was not there yet. **Monmouth's wall is about twice as tall as it was (8159px at 1512)**, the price of photographs at the shell's width; four columns would take it back down but needs the packer in `renderProjectMedia` re-done.
 
 **The measure was wider HERE AND ONLY HERE (historical).** Jack: *"you probably have to
@@ -3272,7 +3272,7 @@ layout, so they travelled with the photographs and are still true.
 
 The case studies and the about page are overlays, but they are **real URLs**:
 `/work/<id>` and `/about`. They were not, and that cost more than it looked:
-nobody could send a colleague "look at the Caterpillar one", no case study
+nobody could send a colleague "look at the coaching one", no case study
 could be linked from an application, Google had one page to index instead of
 eight, and Back left the site instead of closing the panel.
 
@@ -4180,8 +4180,8 @@ Rules for both:
   aimed at crawlers, and deliberately **no `sr-only` block** — a pitch written
   for machines has no business being read aloud to a screen-reader user.
 - **AGREE ON WHAT EACH PROJECT IS CALLED, not just on which projects exist.**
-  For months the JSON-LD and `llms.txt` called `cat-coaching` "Adaptive
-  Coaching Interface" while the site called it CATERPILLAR UX CHALLENGE — so
+  For months the JSON-LD and `llms.txt` called one project "Adaptive
+  Coaching Interface" while the site called it something else — so
   anything reading this site was handed two names for its strongest project
   and nothing saying they were one thing. Every id check passed the whole
   time, because ids were all anyone was checking.
@@ -4197,7 +4197,7 @@ Rules for both:
 - **Keep them in step with the page.** Adding, cutting or renaming a project
   means editing `llms.txt` and the JSON-LD too. Note what they must NOT be
   kept in step with: the easter eggs, which neither mentions any more. Six live projects:
-  cat-coaching, fuse-partners-in-crime, easter-riverside, sandcastles,
+  operator-coaching, fuse-partners-in-crime, easter-riverside, sandcastles,
   monmouth-retreat, oasis-journey.
 - The llms.txt deliberately **omits the email** and points at the contact
   section instead. The address is already on the page; there is no reason to
@@ -4257,12 +4257,12 @@ was describing something larger than he thought. `renderGallery` built all
 six cards from `projectData`, so SELECTED PROJECTS was an EMPTY DIV in the
 document — not the write-ups missing, the project NAMES missing. Measured,
 the visible text of the served page was 3,187 characters containing no
-mention of Caterpillar or of any other project. The JSON-LD named all six
+mention of any project. The JSON-LD named all six
 and `llms.txt` described them, so the two files written FOR machines were
 the only places on the site that said what the work is, which is the same
 inversion the easter-egg note records.
 **It is worse on a deep link.** `vercel.json` rewrites `/work/<id>` to
-`index.html`, so `/work/cat-coaching` returned bytes identical to `/` —
+`index.html`, so `/work/operator-coaching` returned bytes identical to `/` —
 right down to the generic `<title>` and a canonical pointing at `/`, both
 of which `applyRouteMeta` sets at runtime. Anything that fetched a case
 study URL without running scripts got the home page and could not tell.
@@ -4348,8 +4348,8 @@ had his project text still reporting it could not get into the projects, and
 read it correctly: *"it thinks that since it can't get into the projects,
 that it can't read certain parts as well, even though it can."* The markup
 says WHAT the work is; it does not say WHICH PROJECT any of it belongs to.
-A reader that fetches `/work/cat-coaching` gets the home document, finds the
-Caterpillar text inside it, and has nothing binding that text to the url it
+A reader that fetches `/work/operator-coaching` gets the home document, finds the
+coaching text inside it, and has nothing binding that text to the url it
 asked for — so it concludes it failed while holding the answer.
 The six `CreativeWork` entries already bind a name to a `/work/<id>`, so
 giving each one a `description` completes the mapping for anything that
@@ -4363,7 +4363,7 @@ generator**, and that distinction is the point: `--check` proves
 `index.html` matches what the generator PRODUCES, not that the generator is
 right. When this was first written, a lazy run in its entry regex started at
 the first `CreativeWork` and ran forward to whichever url it was asked for,
-so the Oasis write-up landed on the Caterpillar card — and `--check` would
+so the Oasis write-up landed on the coaching card — and `--check` would
 have called that current, because it was exactly what the generator wrote.
 Comparing two independently written places in the file is what gives a
 generator bug somewhere to surface. **It is the same tempered-lazy bug as
@@ -4371,7 +4371,7 @@ the `</li>` one above, written into new code two days after documenting
 it**; if you are matching one record out of many, forbid the record's own
 start token inside the run.
 **What is still not fixed:** a deep link still serves the home document, so
-`/work/cat-coaching` is the home page's markup — which now contains that
+`/work/operator-coaching` is the home page's markup — which now contains that
 case study, but not as its own document, and the per-route `<title>` and
 canonical are still set at runtime. Prerendering is the real answer and it
 needs a build step this project does not have.
@@ -4797,11 +4797,14 @@ fonts about 45KB.
   home address and phone number. The current
   `assets/docs/jack-murray-resume.pdf` is verified clean. **Read any file fully
   before publishing it.**
-- Identifiable people appear in several photos (Easter team ×12, CAT team ×3,
+- Identifiable people appear in several photos (Easter team ×12, coaching team ×3,
   Milan courtyard bystanders, a child in a FUSE photo, 16 names on a credits
   banner). Jack has cleared the ones currently live.
-- **Caterpillar material is blocked** pending the professor's confidentiality
-  reply. Do not add CAT Figma frames or research artifacts.
+- **The `operator-coaching` project is under an NDA.** Never name the client,
+  its city or its brand anywhere in this repository (copy, comments, notes,
+  file names, images or their metadata), and never show its logos, screens,
+  whiteboards or notes. Do not add its Figma frames or research artifacts.
+  Call it "a Fortune 500 heavy equipment manufacturer".
 - **`pot-clip` carries a real trademark and is NOT a client project.** It was
   a student brief at NABA in Milan that referenced Alessi; Jack confirmed it
   is "not at all related to Alessi… not affiliated with Alessi at all", and
@@ -4843,7 +4846,7 @@ fonts about 45KB.
 
 ## Skill chips and the filters (2026-11-24)
 
-**Two kinds of chip, two purposes.** The BLACK chips are EVERY filter the project belongs to (`data.category` plus `alsoIn`, labels `cat.*`, uppercase, first in the row): Pot Clip wears PRODUCT and MOTION / 3D, Partners in Crime UX/UI and MOTION / 3D, so the chips always match the homepage filter memberships; the extras are `.project-cat-extra`, made in `fillProjectDetail`. Never replaced by a skill. The LIGHT chips after it are `data.skills` in `projectData` (full `skill.*` keys, four languages): specific skills, Title Case, no `text-transform`, 0.5px tracking. They sit in `#projectTags` on the six short pages and in `.cs-tags` on Pot Clip; the last two travel as a `.cs-tag-pair` so neither widows. Not software (that is project metadata). Bradley Redesign carries UX Design, User Research, Wireframing, UI Design, Brand Identity (2026-11-29, Jack's list in process order; `skill.ux-design` is new, four languages). Figma was on his list and is left out: it is software, already in the Tools row. The About SKILLS groups are EXPERIENCE DESIGN, VISUAL DESIGN, MOTION & 3D, RESEARCH, BUILD, TOOLS (English chips, translated group labels); Web Design, Print Design, Visual Effects and User Flows were removed from the About page and from the matching project chips, and Wireframing replaced User Flows on Caterpillar.
+**Two kinds of chip, two purposes.** The BLACK chips are EVERY filter the project belongs to (`data.category` plus `alsoIn`, labels `cat.*`, uppercase, first in the row): Pot Clip wears PRODUCT and MOTION / 3D, Partners in Crime UX/UI and MOTION / 3D, so the chips always match the homepage filter memberships; the extras are `.project-cat-extra`, made in `fillProjectDetail`. Never replaced by a skill. The LIGHT chips after it are `data.skills` in `projectData` (full `skill.*` keys, four languages): specific skills, Title Case, no `text-transform`, 0.5px tracking. They sit in `#projectTags` on the six short pages and in `.cs-tags` on Pot Clip; the last two travel as a `.cs-tag-pair` so neither widows. Not software (that is project metadata). Bradley Redesign carries UX Design, User Research, Wireframing, UI Design, Brand Identity (2026-11-29, Jack's list in process order; `skill.ux-design` is new, four languages). Figma was on his list and is left out: it is software, already in the Tools row. The About SKILLS groups are EXPERIENCE DESIGN, VISUAL DESIGN, MOTION & 3D, RESEARCH, BUILD, TOOLS (English chips, translated group labels); Web Design, Print Design, Visual Effects and User Flows were removed from the About page and from the matching project chips, and Wireframing replaced User Flows on the coaching project.
 **Filters:** the MOTION filter reads "MOTION / 3D" (key still `MOTION`, and Oasis's black chip reads the same). Pot Clip is PRODUCT + `alsoIn: ['MOTION']` and Partners in Crime UX/UI + MOTION, and the page's black chips mirror them. No RESEARCH filter, deliberately. The skeleton's sixth filter chip is 9.883 x 0.8rem; at 390 the row is still two rows and the first card still peeks (+28.4).
 
 ## Project page changes, 2026-11-24 (second batch)
@@ -4857,7 +4860,7 @@ fonts about 45KB.
 
 **Third batch, 2026-11-24:** Fuse's strip puts the standup banner on the LEFT and the laptop photo on the right (`.project-video-details > div:last-child { order: -1 }`, so the data order and alt-text positions are untouched). Oasis's film is 8 columns (813 x 457 at 1440) with the write-up in the 4 columns beside it (391px); that rule is `.is-intro-film.is-film-side` because Fuse's own `.is-intro-film .project-body-copy` is later in the file at the same weight. Easter's cards photo is a 1500px square taken from the full original, native pixels (3x at 496px). **Sandcastles (`stack` on its two detail entries -> `.has-stack`):** text in columns 1-5 split into seven paragraphs (all four languages) and spread with `justify-content: space-between` so it ends level with the last photo (both bottoms at 1377 at 1440); the bookmark whole and uncropped (1146 x 1192, 70% of the 708 column) and the stage photo at the same 70% width, so the two match (495px each at 1440; the stage is 277 tall and the text still ends level with it at 1436) stack on the right under the hero. The base `.project-body-copy` has a 40px bottom margin, so a stretched copy needs `margin-bottom: 0` or it ends 40px short.
 
-**One enlargement behaviour on every project (2026-11-24), no longer Pot Clip's alone.** Jack: the other pages' photographs should behave like Pot Clip's. So the 1% hover lift (`#projectMedia img[data-full]:hover`, every frame clips), the 30px cursor dot (`zoomDotHit`, and `#projectMedia img[data-full]` came out of `CURSOR_TARGETS`, which had been giving the other projects the 60px `.big` dot), the delayed `.zoom-tip` (`zoomTipTarget`) and no native `title` now apply to every `.project-detail img[data-full]`. **Grouping:** on every project except the Pot Clip sections that carry `data-lb-group`, all of the page's photographs are ONE run in reading order (`openLightbox` falls back to `#projectMedia`): counter, previous/next, arrow keys, no wrap, with a photograph's `exif` as its caption where it has one. DOM order is the lightbox order, so Fuse's strip is rendered banner-first rather than reordered with CSS. A photograph only zooms if its entry carries `full` (Fuse's laptop photo points at its own file). Verified on all seven photographed pages: no titles, counters 01/02 (Caterpillar, Fuse), 01/03 (Sandcastles), 01/04 (Easter), 01/18 (Monmouth); Oasis's single poster opens alone with no arrows.
+**One enlargement behaviour on every project (2026-11-24), no longer Pot Clip's alone.** Jack: the other pages' photographs should behave like Pot Clip's. So the 1% hover lift (`#projectMedia img[data-full]:hover`, every frame clips), the 30px cursor dot (`zoomDotHit`, and `#projectMedia img[data-full]` came out of `CURSOR_TARGETS`, which had been giving the other projects the 60px `.big` dot), the delayed `.zoom-tip` (`zoomTipTarget`) and no native `title` now apply to every `.project-detail img[data-full]`. **Grouping:** on every project except the Pot Clip sections that carry `data-lb-group`, all of the page's photographs are ONE run in reading order (`openLightbox` falls back to `#projectMedia`): counter, previous/next, arrow keys, no wrap, with a photograph's `exif` as its caption where it has one. DOM order is the lightbox order, so Fuse's strip is rendered banner-first rather than reordered with CSS. A photograph only zooms if its entry carries `full` (Fuse's laptop photo points at its own file). Verified on all seven photographed pages: no titles, counters 01/02 (operator-coaching, Fuse), 01/03 (Sandcastles), 01/04 (Easter), 01/18 (Monmouth); Oasis's single poster opens alone with no arrows.
 
 **The About page's BACK button is the project pages' button (2026-11-24).** Same fill, no resting shadow, no inversion, a 3px lift into a 6px `--accent` block on hover, `:active` drops both; and it sits in a solid sticky `.about-bar` (18px above, 22 below, page top padding 50 = 68 less the bar) so scrolling text passes under a clean edge. The label stays "← BACK". Measured: the heading and the portrait still start on the same line (160), the bar sticks at 0 after scrolling, resting shadow `none`. Below 760 the page is a grid and the bar sticks only within its own row, exactly as the bare button did.
 
@@ -4870,11 +4873,23 @@ fonts about 45KB.
 **The resume was replaced on 2026-11-24** (Jack's updated one-page PDF, read in full first: city, email, site and LinkedIn only, no street address or phone). Both links in `index.html` carry a `?v=` content hash, which `tools/asset-rev.js` now also maintains in `index.html` (the hook runs it there too), so a future swap of the same file name reaches returning visitors instead of waiting out the week of stale-while-revalidate.
 
 
-## The Bradley Redesign case study (2026-11-24)
+## The Bradley Redesign case study (rebuilt December 2026)
 
-Built from Jack's handoff brief (`renderBradleyStudy`, SECTION 06 of script.js; styles `.bd-*` just before the DISPLAY WEIGHT block in styles.css). `caseStudy: { bradley: true, next: 'pot-clip' }` routes the shared case-study renderer to it, so `.is-case` hides the photo wall as for Pot Clip, and the masthead, facts table, brief, summary cards, section heads, disclaimer and next-project card are Pot Clip's own (`.cs-*`). **No sidebar**: the Research index is static beside its intro, and a slim sticky bar (`.bd-bar`, in flow just below the hero so it is out of sight until the hero has scrolled past, then stuck) carries "3 / 9 THE JOURNEY" and a Sections menu. The bar is a child of a plain block, never a grid item. Once stuck it covers the sticky back button, so `bd-stuck` hides that and the bar carries its own All projects button (hidden under 760, where the page's button is out of the way anyway). The active section comes from geometry on scroll plus an IntersectionObserver (the pane never delivers the page's own observers, so there are two). Escape closes the menu first, before the overlay.
-- **English only, for now**: the copy is the brief verbatim and still has placeholders, so it is NOT in i18n.js (this breaks the four-languages rule on purpose; the panel is `lang="en"`). The card desc and the markup-fallback / JSON-LD body ARE in all four languages. When the copy is final, move it into i18n.js.
-- **Every image is a placeholder until its file exists**: `bdImg()` draws a labelled box at the file's real ratio with the `<img>` on top, and the box goes away on load, so dropping a file into `assets/projects/bradley-redesign/` is the whole job. File names and sizes are the brief's table (original-full.jpg, master-1-full.jpg, master-2-full.jpg, master-3-full.jpg, header-breadcrumbs.png, journey-section.png, carousel.png, career-stats.png, style-foundations.png, d1-original-careers.png, d2-original-sidebar.png, d2-master3-hero.png, d3-original-header.png). Paths are built from `BD_IMG` because audit.js treats a literal asset path as a file that must exist. The full-length pages are big: resize them before dropping them in, and note the hero, the slider and the scroll frame all use master-3-full.jpg.
-- **Placeholders** are written `[like this]` in the copy and rendered by `bdE()` as `.bd-todo` (highlighted, so none is missed); `document.querySelectorAll('.bd-todo')` lists what is left. Master 3's length (8,158px as of Nov 24) is typed in two places (the lineup and its table) and must follow the real file.
-- **Polish pass (2026-11-25), still with placeholders, on Jack's word ("dont add photos yet")**: before/after panes and each row of What I built share ONE frame ratio (`frame` in `bdImg`: the narrower of the pair, capped at 4:1) with the picture contained inside, as in his wireframes; the owner line is a chip and "Mine" is filled `--accent`; Open in Figma sits on the Final design heading line (`bdSec`'s `tools`); from 1101 the version lineup has the why-it-got-longer note sticky beside it, and below 760 it is four across on a subgrid so every picture starts on one line; the scroll frame is never taller than the screen under the bar; the bar's back button only shows once the bar has stuck. **One progress line, the site's own at the very top (2026-11-25)**: the bar used to carry a second red line and the top one hid while it was stuck, so the line jumped place and length at the moment of sticking; the bar has none now. The real screenshots exist in Jack's wireframe export on the Desktop (`Bradley Redesign — Case Study Wireframe-project.zip`, `assets/`, hashed names, all at the sizes in the table) but are deliberately NOT in the repo yet.
-- Interactions: the slider is a real range input plus drag on the image (original on top, clipped with `clip-path: inset(0 X% 0 0)`); the pins are positioned in % exactly as briefed and a list item (hover or focus) lights its pin; the scroll frame is a focusable region; the tables scroll sideways in their own box. The Open in Figma link is built from the brief's file key and frame 297:284 and needs the file shared to open for others.
+**The card cover is a placeholder** (2026-12-23): the redesign page on a red ground, 1400×1050 plus 800, until Jack makes his own. Listed in IMAGES-TODO.md.
+
+**Second pass, 2026-12-23** (supersedes "wireframe is the spec" below): Jack asked for the page to be improved and the writing to stop sounding AI. The opening is now Pot Clip's (`.cs-mast`, facts table, category and skill chips, brief, Problem / Solution / Outcome) in the same face (IBM Plex Sans); section headings are plain names that match the section bar. **Copy voice: plain, first person, concrete, like Pot Clip's. No punchy two-part headlines or aphorisms.** Add no facts he has not given.
+
+`renderBradleyStudy` (SECTION 06 of script.js) and the `.bd-*` block just before DISPLAY WEIGHT in styles.css. **Jack's wireframe is the spec**: copy, order and layout are his word for word (the folder is `bradley-case-study/` on his Desktop, not in the repo). Do not add sections, lines or labels, and no all-caps label above a heading. That is also why this page has **no category or skill chips**, unlike every other project page.
+
+**Third pass, 2026-12-23** (built for a skimmer; this list is the current page):
+- Order: masthead, Problem / Solution / Outcome, before/after slider, section bar, then **The problem** (the old page with three outlined areas, the list, the How might we), **Research** (six numbers in a grid, then what other sites did well), **Journey map** (five columns, left to right; full table folded away), **Team version** (his part as a marked list, teammates beneath), **Key changes** (five, each with Why and Before; the cost tries sit under the cost one), **Other sections** (the remaining four, two by two), **Side by side**, **Next steps**, disclaimer and next project.
+- The problem outlines are percentages of a 1440×2010 crop of `original-full` (`issues` in `renderBradleyStudy`). **A re-captured page means re-placing them** (a sharper export of the same page does not).
+- **The masthead picture is a window** (`.bd-window`) that takes the height of the words beside it and scrolls the whole page on hover; on touch it says tap, which opens it in the lightbox.
+- **"Before" is shown, not only described**: `bdCrop` cuts details out of `original-full` with CSS, measured on a 1440 wide page. A sharper export needs nothing; a re-captured page means re-measuring these and the problem outlines.
+- **The slider narrows on a short laptop window** (under 860px tall) so the picture and its control stay on one screen.
+- **The back button is not sticky here**: the section bar is what sticks. **Under 1001px** the bar is one button naming the current section (eight names do not fit one row).
+- **The page maps** are ten flex-grow blocks (`BD_MAP`), red on the block a row is about; `aria-hidden`, since the words beside them say the same.
+- **The three full-length pages share one column width and are never cropped** in Side by side, so their heights are true to each other.
+- Pictures go through `mediaTag` with literal `?v=` paths in `BD_PIC`. Every one but the slider's two opens in the lightbox as one run; an image more than twice as tall as wide gets `.lightbox.is-long`, which scrolls.
+- **English only** (`lang="en"` on the panel). The card line and the fallback / JSON-LD write-up are in all four languages.
+.

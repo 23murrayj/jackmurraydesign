@@ -148,7 +148,7 @@ console.log('\n— i18n');
   for (const id of LIVE_IDS) {
     /* THE SAME TEMPERED-LAZY BUG THIS FILE HAS NOW SHIPPED THREE TIMES:
        a lazy run between a record's start and a field inside it does not
-       stop at the end of the record, so cat-coaching matched its own
+       stop at the end of the record, so operator-coaching matched its own
        opening brace and then pot-clip's disclaimer six projects later and
        reported four languages wrong. If you match one record out of many,
        forbid the record's own start token inside the run. */
@@ -253,8 +253,8 @@ console.log('\n— the project list agrees everywhere');
 
   // AND THAT THE FIVE AGREE ON WHAT EACH PROJECT IS CALLED, not just on which
   // projects exist. The ids matched for months while the JSON-LD and llms.txt
-  // called cat-coaching "Adaptive Coaching Interface" and the site called it
-  // "CATERPILLAR UX CHALLENGE" - so anything reading this site was handed two
+  // called one project "Adaptive Coaching Interface" and the site called it
+  // something else - so anything reading this site was handed two
   // names for its strongest project and no way to tell they were one thing.
   // Found by reading a crawler's summary of the site and noticing it would
   // not commit to a name, which is not a check anyone can run twice.
@@ -295,7 +295,7 @@ console.log('\n— the project list agrees everywhere');
     // GENERATOR produces, not that the generator is right. When the generator
     // was first taught to write these, a lazy run in its entry regex started
     // at the FIRST CreativeWork and ran forward to whichever url it was asked
-    // for - so the Oasis write-up landed on the Caterpillar card, and
+    // for - so the Oasis write-up landed on the coaching card, and
     // --check would have called that current, because it was exactly what the
     // generator wrote. This compares two independently written places in the
     // file instead, so a generator bug has somewhere to show up.

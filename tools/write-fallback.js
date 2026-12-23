@@ -110,8 +110,8 @@ const block = `    <ul class="gallery-fallback">\n${items}\n    </ul>`;
    WHAT the work is and the JSON-LD says WHICH PROJECT it belongs to. The six
    CreativeWork entries already bind a name to a /work/<id> url; without a
    description the write-ups sit in the document unattached to either, so a
-   reader that fetches /work/cat-coaching gets the home document, finds the
-   Caterpillar text in it, and has nothing telling it that THAT is what it
+   reader that fetches /work/operator-coaching gets the home document, finds the
+   coaching text in it, and has nothing telling it that THAT is what it
    asked for. Jack described the symptom from the other end: a model that had
    his project text in hand still reported it could not get into the projects.
    This is the cheap half of the fix - the real one is six documents, which
