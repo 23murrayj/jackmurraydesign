@@ -1,6 +1,6 @@
 # Bradley Redesign images
 
-All in `assets/projects/bradley-redesign/`. The redesign images are final. The
+All in `assets/projects/bradley-redesign/`. The redesign, team and original page images are final. The
 rest are 1440px stand-ins.
 
 | File | Now | Status |
@@ -8,7 +8,7 @@ rest are 1440px stand-ins.
 | `cost-try-1.jpg` | 1440 × 600 | stand-in |
 | `cost-try-2.jpg` | 1440 × 600 | stand-in |
 | `cost-try-3.jpg` | 1440 × 600 | stand-in |
-| `original-full.jpg` | 1440 × 2486 | stand-in |
+| `original-full.jpg` | 2000 × 3452 | final |
 | `redesign-full.jpg` | 2000 × 8928 | final |
 | `redesign-hero.jpg` | 2160 × 1485 | final |
 | `section-1-hero.jpg` | 2160 × 1478 | final |
@@ -20,8 +20,8 @@ rest are 1440px stand-ins.
 | `section-7-faculty.jpg` | 2160 × 1056 | final |
 | `section-8-cost.jpg` | 2160 × 950 | final |
 | `section-9-apply.jpg` | 2160 × 609 | final |
-| `team-full.jpg` | 1440 × 8516 | stand-in |
-| `team-hero.jpg` | 1440 × 1000 | stand-in |
+| `team-full.jpg` | 2000 × 11828 | final |
+| `team-hero.jpg` | 2160 × 1500 | final |
 
 ## Home page card
 
@@ -33,4 +33,3 @@ rest are 1440px stand-ins.
 
 - Remake each `.webp` copy. The page serves the webp first, so a new jpg alone changes nothing for most visitors.
 - Update `w` and `h` in `BD_PIC` in `script.js`.
-- `team-full` would be about 17,000px tall at 2880 wide. WebP stops at 16,383px, so it needs a different plan (a narrower export, or jpg only). Phones also struggle to draw an image that large, so a narrower export is the safer choice.

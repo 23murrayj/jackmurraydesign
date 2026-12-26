@@ -1578,10 +1578,10 @@ const BD_FIGMA = 'https://www.figma.com/design/zyoOLHbmvok2YIRNlfzFAB/Sprint-6?n
 
 const BD_PIC = {
   hero:     { src: '/assets/projects/bradley-redesign/redesign-hero.jpg?v=75db5a9c', w: 1440, h: 990 },
-  original: { src: '/assets/projects/bradley-redesign/original-full.jpg?v=389fb04c', w: 1440, h: 2486 },
-  team:     { src: '/assets/projects/bradley-redesign/team-full.jpg?v=9d6dccf6', w: 1440, h: 8516 },
+  original: { src: '/assets/projects/bradley-redesign/original-full.jpg?v=4900e621', w: 2000, h: 3452 },
+  team:     { src: '/assets/projects/bradley-redesign/team-full.jpg?v=8d77419d', w: 2000, h: 11828 },
   redesign: { src: '/assets/projects/bradley-redesign/redesign-full.jpg?v=01e9ecdb', w: 2000, h: 8928 },
-  teamHero: { src: '/assets/projects/bradley-redesign/team-hero.jpg?v=c0e85312', w: 1440, h: 1000 },
+  teamHero: { src: '/assets/projects/bradley-redesign/team-hero.jpg?v=afe81410', w: 2160, h: 1500 },
   s1: { src: '/assets/projects/bradley-redesign/section-1-hero.jpg?v=ab2b21a0', w: 2160, h: 1478 },
   s2: { src: '/assets/projects/bradley-redesign/section-2-study.jpg?v=477dfc10', w: 2160, h: 1134 },
   s3: { src: '/assets/projects/bradley-redesign/section-3-need.jpg?v=75e570ee', w: 2160, h: 551 },
