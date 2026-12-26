@@ -176,8 +176,8 @@ const projectData = {
      Jack's wireframe. The card cover is a placeholder made from the redesign (listed in the images file at the root). */
   'bradley-redesign': {
     bg: '#BE2F3A',
-    thumb: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=9b2b6ebd', w: 1400, h: 1050, small: '/assets/projects/bradley-redesign/thumb-800.jpg?v=be8ae420' },
-    hero: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=9b2b6ebd', w: 1400, h: 1050 },
+    thumb: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=d5fc2bcd', w: 1400, h: 1050, small: '/assets/projects/bradley-redesign/thumb-800.jpg?v=dd86d788' },
+    hero: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=d5fc2bcd', w: 2160, h: 1485 },
     category: 'UX/UI',
     title: 'BRADLEY REDESIGN',
     desc: "I redesigned the program page for Bradley’s Graphic and UX Design major.",
@@ -1577,20 +1577,20 @@ function renderCaseStudy(data) {
 const BD_FIGMA = 'https://www.figma.com/design/zyoOLHbmvok2YIRNlfzFAB/Sprint-6?node-id=297-284';
 
 const BD_PIC = {
-  hero:     { src: '/assets/projects/bradley-redesign/redesign-hero.jpg?v=2a4c0d68', w: 1440, h: 990 },
+  hero:     { src: '/assets/projects/bradley-redesign/redesign-hero.jpg?v=0e5dd946', w: 1440, h: 990 },
   original: { src: '/assets/projects/bradley-redesign/original-full.jpg?v=d6946798', w: 1440, h: 2486 },
   team:     { src: '/assets/projects/bradley-redesign/team-full.jpg?v=68ccf5ee', w: 1440, h: 8516 },
-  redesign: { src: '/assets/projects/bradley-redesign/redesign-full.jpg?v=a73143b0', w: 1440, h: 6502 },
+  redesign: { src: '/assets/projects/bradley-redesign/redesign-full.jpg?v=416efec1', w: 2000, h: 8928 },
   teamHero: { src: '/assets/projects/bradley-redesign/team-hero.jpg?v=c0e85312', w: 1440, h: 1000 },
-  s1: { src: '/assets/projects/bradley-redesign/section-1-hero.jpg?v=481babfa', w: 1440, h: 893 },
-  s2: { src: '/assets/projects/bradley-redesign/section-2-study.jpg?v=e2c2973b', w: 1440, h: 895 },
-  s3: { src: '/assets/projects/bradley-redesign/section-3-need.jpg?v=617517e1', w: 1440, h: 424 },
-  s4: { src: '/assets/projects/bradley-redesign/section-4-quote.jpg?v=72cc9f89', w: 1440, h: 442 },
-  s5: { src: '/assets/projects/bradley-redesign/section-5-studios.jpg?v=8e987d42', w: 1440, h: 903 },
-  s6: { src: '/assets/projects/bradley-redesign/section-6-careers.jpg?v=d1a1913e', w: 1440, h: 843 },
-  s7: { src: '/assets/projects/bradley-redesign/section-7-faculty.jpg?v=32fd4a71', w: 1440, h: 702 },
-  s8: { src: '/assets/projects/bradley-redesign/section-8-cost.jpg?v=694105a2', w: 1440, h: 555 },
-  s9: { src: '/assets/projects/bradley-redesign/section-9-apply.jpg?v=dbf8681b', w: 1440, h: 404 },
+  s1: { src: '/assets/projects/bradley-redesign/section-1-hero.jpg?v=46bae27c', w: 2160, h: 1478 },
+  s2: { src: '/assets/projects/bradley-redesign/section-2-study.jpg?v=477dfc10', w: 2160, h: 1134 },
+  s3: { src: '/assets/projects/bradley-redesign/section-3-need.jpg?v=75e570ee', w: 2160, h: 551 },
+  s4: { src: '/assets/projects/bradley-redesign/section-4-quote.jpg?v=7b61e909', w: 2160, h: 671 },
+  s5: { src: '/assets/projects/bradley-redesign/section-5-studios.jpg?v=df12d853', w: 2160, h: 1349 },
+  s6: { src: '/assets/projects/bradley-redesign/section-6-careers.jpg?v=282e8ece', w: 2160, h: 1268 },
+  s7: { src: '/assets/projects/bradley-redesign/section-7-faculty.jpg?v=bde08548', w: 2160, h: 1056 },
+  s8: { src: '/assets/projects/bradley-redesign/section-8-cost.jpg?v=2d5d7596', w: 2160, h: 950 },
+  s9: { src: '/assets/projects/bradley-redesign/section-9-apply.jpg?v=26e9d533', w: 2160, h: 609 },
   try1: { src: '/assets/projects/bradley-redesign/cost-try-1.jpg?v=a6d57252', w: 1440, h: 600 },
   try2: { src: '/assets/projects/bradley-redesign/cost-try-2.jpg?v=766d8804', w: 1440, h: 600 },
   try3: { src: '/assets/projects/bradley-redesign/cost-try-3.jpg?v=de896409', w: 1440, h: 600 },
@@ -1630,7 +1630,7 @@ function bdCrop(box, label, max, mark) {
    proportions, with the blocks this section is about in red. The same ten
    heights draw both sizes (the small one beside a question and the taller one
    beside a section), since the blocks are flex-grow shares. */
-const BD_MAP = [38.1, 34.5, 18.3, 17.4, 35.6, 33.3, 27.7, 21.9, 16, 13.2];
+const BD_MAP = [39.4, 30.2, 14.7, 17.9, 36, 33.8, 28.2, 25.3, 16.2, 15.4];
 const BD_TONE = ['bd-t2', 'bd-t0', 'bd-t1', 'bd-t2', 'bd-t0', 'bd-t1', 'bd-t0', 'bd-t1', 'bd-t2', 'bd-t3'];
 const bdMap = (on, cls, numbered) => '<div class="bd-map ' + cls + '" aria-hidden="true">'
   + BD_MAP.map((h, i) => '<span class="' + (on.includes(i) ? 'is-on' : BD_TONE[i]) + '" style="flex-grow:' + h + '">'
@@ -1735,7 +1735,7 @@ function renderBradleyStudy(data) {
   /* [picture, place on the page (BD_MAP index), alt, title, what, why, before] */
   const keys = [
     ['s1', 0, 'Red section bar above the hero photo and program card', 'Apply and Visit are on the first screen',
-      'The program name, the three degrees and both buttons share one card. The red bar above it links to Courses, Careers, Cost and Aid, and Next Steps.',
+      'The program name, the three degrees and both buttons share one card. The red bar above it links to Courses, Careers, Cost and Aid, and How to Apply.',
       'Four of five students looked first for whether the school had their major, so the name and the next step come first.',
       'Apply was one of four matching buttons in a sidebar, above seventeen links.',
       bdCrop([1030, 735, 370, 262], 'The original sidebar buttons: Apply, Visit, Request Information and Give', 280)],
@@ -1756,7 +1756,7 @@ function renderBradleyStudy(data) {
       'A Scholarships link in the sidebar.',
       bdCrop([1037, 1214, 350, 240], 'The original sidebar links, with Scholarships outlined', 260, [8, 57, 34, 13])],
     ['s9', 8, 'Apply to GX section with three numbered steps', 'The page ends with three steps to apply',
-      'Apply by November 1, file the FAFSA, then compare your costs.',
+      'Apply early by November 1, file the FAFSA, then compare your costs.',
       'The journey map showed that application steps were unclear.',
       'An Apply button with no steps.'],
   ];
@@ -1775,8 +1775,8 @@ function renderBradleyStudy(data) {
       + bdFig(k[0], k[2]) + (k[0] === 's8' ? tried : '') + '</div></article>').join('') + '</div>');
 
   const others = [
-    ['s3', 2, 'Everything You’ll Need section with three icons', 'Everything you’ll need',
-      'Internships, small classes and software. The team version opened with these, and I moved them below the classes.'],
+    ['s3', 2, 'Everything You’ll Need section with four icons', 'Everything you’ll need',
+      'Internships, small classes, software and studio visits. The team version opened with these, and I moved them below the classes.'],
     ['s4', 3, 'Student quote on a slanted red band', 'Student quote',
       'One quote on a red band. The name and words are stand-ins until Bradley has a real one.'],
     ['s5', 4, 'Tour the Studios photo carousel', 'Studio tour',
@@ -1794,7 +1794,7 @@ function renderBradleyStudy(data) {
     '<div class="bd-side"><div class="bd-vers">'
     + ver('original', 'Original', 'The page Bradley has now', '2,486px', 'The original page, full length')
     + ver('team', 'Team version', 'What the five of us turned in', '8,516px', 'The team version, full length')
-    + ver('redesign', 'My redesign', 'My own rework', '6,502px', 'My redesign, full length')
+    + ver('redesign', 'My redesign', 'My own rework', '6,428px', 'My redesign, full length')
     + '</div><div class="bd-side-words"><p class="bd-lede">All three pages at the same scale. Mine covers classes, cost and how to apply, and is still about a quarter shorter than the team version.</p>'
     + '<p class="bd-hint">Select a page to read it up close.</p>'
     + '<a class="bd-link" href="' + BD_FIGMA + '" target="_blank" rel="noopener">Open it in Figma <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div></div>');

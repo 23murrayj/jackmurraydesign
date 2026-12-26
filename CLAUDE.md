@@ -4903,3 +4903,9 @@ root-relative: it did not until now, so `/work/` links never got Noto Sans JP.
 - Pictures go through `mediaTag` with literal `?v=` paths in `BD_PIC`. Every one but the slider's two opens in the lightbox as one run; an image more than twice as tall as wide gets `.lightbox.is-long`, which scrolls.
 - **English only** (`lang="en"` on the panel). The card line and the fallback / JSON-LD write-up are in all four languages.
 .
+**The redesign pictures come from Jack's final 3x export (2026-12-26), cleaned
+before export.** The raw export shows things the NDA bans: a fifth intern logo
+and two wall posters in the hero photo. The logo row is re-spread to four, the
+posters are painted out or blurred. **A new export needs the same cleaning, and
+look at it at full size:** a partial logo behind someone's hair passed the text
+and OCR checks last time.
