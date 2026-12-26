@@ -176,8 +176,8 @@ const projectData = {
      Jack's wireframe. The card cover is a placeholder made from the redesign (listed in the images file at the root). */
   'bradley-redesign': {
     bg: '#BE2F3A',
-    thumb: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=d5fc2bcd', w: 1400, h: 1050, small: '/assets/projects/bradley-redesign/thumb-800.jpg?v=dd86d788' },
-    hero: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=d5fc2bcd', w: 2160, h: 1485 },
+    thumb: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=2c3c26ca', w: 1400, h: 1050, small: '/assets/projects/bradley-redesign/thumb-800.jpg?v=83ef5bf1' },
+    hero: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=2c3c26ca', w: 2160, h: 1485 },
     category: 'UX/UI',
     title: 'BRADLEY REDESIGN',
     desc: "I redesigned the program page for Bradley’s Graphic and UX Design major.",
@@ -1577,17 +1577,17 @@ function renderCaseStudy(data) {
 const BD_FIGMA = 'https://www.figma.com/design/zyoOLHbmvok2YIRNlfzFAB/Sprint-6?node-id=297-284';
 
 const BD_PIC = {
-  hero:     { src: '/assets/projects/bradley-redesign/redesign-hero.jpg?v=0e5dd946', w: 1440, h: 990 },
-  original: { src: '/assets/projects/bradley-redesign/original-full.jpg?v=d6946798', w: 1440, h: 2486 },
-  team:     { src: '/assets/projects/bradley-redesign/team-full.jpg?v=68ccf5ee', w: 1440, h: 8516 },
-  redesign: { src: '/assets/projects/bradley-redesign/redesign-full.jpg?v=416efec1', w: 2000, h: 8928 },
+  hero:     { src: '/assets/projects/bradley-redesign/redesign-hero.jpg?v=75db5a9c', w: 1440, h: 990 },
+  original: { src: '/assets/projects/bradley-redesign/original-full.jpg?v=389fb04c', w: 1440, h: 2486 },
+  team:     { src: '/assets/projects/bradley-redesign/team-full.jpg?v=9d6dccf6', w: 1440, h: 8516 },
+  redesign: { src: '/assets/projects/bradley-redesign/redesign-full.jpg?v=01e9ecdb', w: 2000, h: 8928 },
   teamHero: { src: '/assets/projects/bradley-redesign/team-hero.jpg?v=c0e85312', w: 1440, h: 1000 },
-  s1: { src: '/assets/projects/bradley-redesign/section-1-hero.jpg?v=46bae27c', w: 2160, h: 1478 },
+  s1: { src: '/assets/projects/bradley-redesign/section-1-hero.jpg?v=ab2b21a0', w: 2160, h: 1478 },
   s2: { src: '/assets/projects/bradley-redesign/section-2-study.jpg?v=477dfc10', w: 2160, h: 1134 },
   s3: { src: '/assets/projects/bradley-redesign/section-3-need.jpg?v=75e570ee', w: 2160, h: 551 },
   s4: { src: '/assets/projects/bradley-redesign/section-4-quote.jpg?v=7b61e909', w: 2160, h: 671 },
   s5: { src: '/assets/projects/bradley-redesign/section-5-studios.jpg?v=df12d853', w: 2160, h: 1349 },
-  s6: { src: '/assets/projects/bradley-redesign/section-6-careers.jpg?v=282e8ece', w: 2160, h: 1268 },
+  s6: { src: '/assets/projects/bradley-redesign/section-6-careers.jpg?v=d0f32119', w: 2160, h: 1268 },
   s7: { src: '/assets/projects/bradley-redesign/section-7-faculty.jpg?v=bde08548', w: 2160, h: 1056 },
   s8: { src: '/assets/projects/bradley-redesign/section-8-cost.jpg?v=2d5d7596', w: 2160, h: 950 },
   s9: { src: '/assets/projects/bradley-redesign/section-9-apply.jpg?v=26e9d533', w: 2160, h: 609 },

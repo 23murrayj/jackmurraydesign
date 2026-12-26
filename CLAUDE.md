@@ -4806,7 +4806,7 @@ fonts about 45KB.
   its city or its brand anywhere in this repository (copy, comments, notes,
   file names, images or their metadata), and never show its logos, screens,
   whiteboards or notes. Do not add its Figma frames or research artifacts.
-  Call it "a Fortune 500 heavy equipment manufacturer".
+  Call it "a Fortune 500 heavy equipment manufacturer". **The one exception is the Bradley Redesign project**, where the company's name and logo are fine and Jack's designs stay as he made them (see its section).
 - **`pot-clip` carries a real trademark and is NOT a client project.** It was
   a student brief at NABA in Milan that referenced Alessi; Jack confirmed it
   is "not at all related to Alessi… not affiliated with Alessi at all", and
@@ -4903,9 +4903,11 @@ root-relative: it did not until now, so `/work/` links never got Noto Sans JP.
 - Pictures go through `mediaTag` with literal `?v=` paths in `BD_PIC`. Every one but the slider's two opens in the lightbox as one run; an image more than twice as tall as wide gets `.lightbox.is-long`, which scrolls.
 - **English only** (`lang="en"` on the panel). The card line and the fallback / JSON-LD write-up are in all four languages.
 .
-**The redesign pictures come from Jack's final 3x export (2026-12-26), cleaned
-before export.** The raw export shows things the NDA bans: a fifth intern logo
-and two wall posters in the hero photo. The logo row is re-spread to four, the
-posters are painted out or blurred. **A new export needs the same cleaning, and
-look at it at full size:** a partial logo behind someone's hair passed the text
-and OCR checks last time.
+**NEVER ALTER JACK'S DESIGNS OR PHOTOS. CROP AND RESIZE ONLY** (his word,
+2026-12-26). No removing, covering, blurring, re-spacing or redrawing anything.
+If something in his work looks like a problem, tell him and wait for an answer.
+The redesign pictures are straight cuts of his final 3x export.
+
+**Caterpillar is allowed on THIS project.** It was a separate class project and
+the company is an official Bradley partner the class was asked to use. The NDA
+is about `operator-coaching` only, and still stands there.
