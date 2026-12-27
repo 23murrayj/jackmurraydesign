@@ -4846,6 +4846,15 @@ fonts about 45KB.
 - `23jmurr@gmail.com` identifies the user; never send it to an unrelated
   service. Ask before sending a test contact-form submission.
 
+## Home screen icons (2026-12-27)
+
+Same letter shapes as `favicon.svg`, drawn with more margin: cap height centred
+exactly, the wordmark nudged a quarter of the way from its box centre toward
+its visual weight. Width is 72% of the Apple icon, 74% of the plain Android
+ones and 64% of the maskable ones (inside Android's 80% safe circle). No
+alpha. **The SVG is the tab icon only**; it is not listed in the manifest,
+because it runs nearly edge to edge.
+
 ## Body face: IBM Plex Sans (2026-12-23)
 
 Space Grotesk and the font switcher are gone. Skeleton widths re-measured in
