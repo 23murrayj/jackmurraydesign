@@ -179,8 +179,8 @@ const projectData = {
     thumb: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=2c3c26ca', w: 1400, h: 1050, small: '/assets/projects/bradley-redesign/thumb-800.jpg?v=83ef5bf1' },
     hero: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=2c3c26ca', w: 2160, h: 1485 },
     category: 'UX/UI',
-    title: 'BRADLEY REDESIGN',
-    desc: "I redesigned the program page for Bradley’s Graphic and UX Design major.",
+    title: 'BRADLEY PROGRAM PAGE',
+    desc: "A scannable, student-first page for Bradley’s new Graphic and UX Design major.",
     type: 'Case Study',
     year: '2026',
     role: 'UX Designer',
@@ -1608,7 +1608,7 @@ const BD_SECTIONS = [
 function bdPic(key, alt, zoom, eager) {
   const p = BD_PIC[key];
   return mediaTag({ src: p.src, w: p.w, h: p.h, alt, full: zoom ? p.src : '' },
-    'bradley-redesign', 0, 'Bradley Redesign', eager);
+    'bradley-redesign', 0, 'Bradley Program Page', eager);
 }
 const bdFig = (key, alt, eager) => '<figure class="cs-fig">' + bdPic(key, alt, true, eager) + '</figure>';
 

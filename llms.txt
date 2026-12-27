@@ -60,7 +60,7 @@ with no write-up yet:
   otherwise.
 - **Journey to the Oasis** — 3D animated short from a course at Otis College,
   built across Maya, Blender and ZBrush.
-- **Bradley Redesign** — a redesign of the program page for Bradley University's
+- **Bradley Program Page** — a redesign of the program page for Bradley University's
   Graphic and UX Design major, built around the questions students ask before
   they apply. Research with a survey of five first-year students and a journey
   map, a graded team version, then Jack's own rework of the whole page. A student

@@ -4885,6 +4885,8 @@ root-relative: it did not until now, so `/work/` links never got Noto Sans JP.
 
 ## The Bradley Redesign case study (rebuilt December 2026)
 
+**Titled "Bradley Program Page" on the site since 2026-12-27.** The id and URL stay `bradley-redesign`.
+
 **The card cover is a placeholder** (2026-12-23): the redesign page on a red ground, 1400×1050 plus 800, until Jack makes his own. Listed in IMAGES-TODO.md.
 
 **Second pass, 2026-12-23** (supersedes "wireframe is the spec" below): Jack asked for the page to be improved and the writing to stop sounding AI. The opening is now Pot Clip's (`.cs-mast`, facts table, category and skill chips, brief, Problem / Solution / Outcome) in the same face (IBM Plex Sans); section headings are plain names that match the section bar. **Copy voice: plain, first person, concrete, like Pot Clip's. No punchy two-part headlines or aphorisms.** Add no facts he has not given.
