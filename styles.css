@@ -6839,7 +6839,7 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 /* a short window still gets the whole picture on one screen */
 .bd-mock-stage {
   display: block; position: relative; overflow: hidden; container-type: inline-size;
-  width: 100%; max-width: max(320px, calc((100vh - 100px) * 1.5)); margin-inline: auto; aspect-ratio: 3 / 2;
+  width: 100%; max-width: max(320px, calc((100vh - 40px) * 1.5)); margin-inline: auto; aspect-ratio: 3 / 2;
   padding: 0; background: #E5E5E7;   /* the mockup's own ground, in both themes */
   border: 3px solid var(--black); border-radius: 0;
 }
@@ -6855,7 +6855,8 @@ button.bd-mock-stage { cursor: pointer; }
 .project-detail .bd-mock-win img { left: 0; top: 0; width: 100%; will-change: transform; }
 .bd-mock-notch { position: absolute; left: 43.278%; top: 13.333%; width: 7.5%; height: 1.833%; background: #000; border-radius: 0 0 0.278cqw 0.278cqw; }
 .project-detail .bd-mock-phone { left: 74.833%; top: 36.333%; width: 20.333%; }
-.bd-mock figcaption { margin-top: 10px; font-size: 0.95rem; color: var(--muted); text-align: center; }
+.bd-mock figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 24px; margin-top: 6px; font-size: 0.95rem; color: var(--muted); }
+button.bd-link { padding: 0; background: none; border: 0; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 /* the hint says what this device can do */
 .bd-hint-touch { display: none; }
 @media not all and (hover: hover) { .bd-hint-hover { display: none; } .bd-hint-touch { display: inline; } }
@@ -6949,11 +6950,11 @@ button.bd-mock-stage { cursor: pointer; }
 .bd-mark b { position: absolute; top: -3px; right: -3px; }
 .bd-audit-side { position: sticky; top: 80px; display: flex; flex-direction: column; gap: 16px; }
 /* no paragraph ends on one word */
-.bd .bd-stage p, .bd .bd-why dd, .bd .bd-next dd, .bd-table td { text-wrap: balance; }
+.bd .bd-stage p, .bd .bd-why dd, .bd .bd-next dd, .bd-table td, .bd-heard td, .bd-people dd { text-wrap: balance; }
 .bd-table tbody th { white-space: nowrap; }
 .bd .cs-h { text-wrap: balance; }
 .bd .bd-note { margin-top: 16px; line-height: 1.6; color: var(--body-copy); }
-.bd .bd-highlight { max-width: 640px; font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.3; font-weight: 700; text-wrap: balance; }
+.bd .bd-highlight { max-width: 800px; font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.3; font-weight: 700; text-wrap: balance; }
 .bd-close { margin: 8px 0 0; text-wrap: balance; }
 .bd-heard { width: 100%; border-collapse: collapse; border-top: 3px solid var(--black); font-size: 0.95rem; line-height: 1.5; text-align: left; }
 .bd-heard th, .bd-heard td { padding: 12px 16px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }

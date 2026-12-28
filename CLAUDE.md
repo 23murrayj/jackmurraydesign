@@ -4929,6 +4929,8 @@ root-relative: it did not until now, so `/work/` links never got Noto Sans JP.
 
 **The wording was replaced on 2026-12-28 with Jack's final copy. It is word for word: add no sentences, labels or summaries of your own.** Its rules: no em dashes, middle dots or new all-caps labels; paragraphs three lines or fewer on desktop; balance a lone last word. The cost section's three tries and their pictures are gone (a "How I got here" row replaces them), and the page gained a feedback table, "What I cut", phone captions and a highlighted research line. This supersedes the older wording and "tries" notes above.
 
+Later the same day Jack asked for AI-sounding lines, widows and small UI faults to be fixed, so a few sentences differ from that copy and block headings carry no full stop. The top mockup opens the full page on a mouse click, Enter or its "View the full page" button; a finger tap still starts and stops the scroll.
+
 **NEVER ALTER JACK'S DESIGNS OR PHOTOS. CROP AND RESIZE ONLY** (his word,
 2026-12-26). No removing, covering, blurring, re-spacing or redrawing anything.
 If something in his work looks like a problem, tell him and wait for an answer.

@@ -1659,9 +1659,9 @@ function renderBradleyStudy(data) {
      frame shows the page down to where its footer starts, so the percentages
      are of that crop and not of the whole file. */
   const issues = [
-    ['It opens with a wall of text.', 'Two paragraphs about UX in general come before anything about Bradley.', [1.3, 37.8, 66, 16.8]],
-    ['Apply gets lost.', 'It’s one of four matching red buttons, above seventeen links.', [72, 37.4, 24.8, 48.4]],
-    ['The answers are a click away.', 'Classes sit behind one button, and cost is a Scholarships link in the sidebar.', [1.3, 67.8, 66, 18.8]],
+    ['It opens with a wall of text', 'Two paragraphs about UX in general come before anything about Bradley.', [1.3, 37.8, 66, 16.8]],
+    ['Apply gets lost', 'It’s one of four matching red buttons, above seventeen links.', [72, 37.4, 24.8, 48.4]],
+    ['The answers are a click away', 'Classes sit behind one button, and cost is a Scholarships link in the sidebar.', [1.3, 67.8, 66, 18.8]],
   ];
   const problem = bdSec('problem',
     '<p class="bd-lede">This is the page Bradley has now. A high school senior can’t see their classes or what they’d pay without leaving it.</p>'
@@ -1680,15 +1680,15 @@ function renderBradleyStudy(data) {
     [0, 'read about faculty', 'Turned a searchable grid into one row of four'],
   ];
   const wins = [
-    ['A next step near the top.', 'Loyola University Maryland did this best. I put Apply Today and Plan Your Visit in the hero.'],
-    ['Real photos of students.', 'Boston University did this best. I used photos from Bradley’s own shoots.'],
-    ['Stories from students.', 'Boston University again. I used one short quote.'],
+    ['A next step near the top', 'Loyola University Maryland did this best. I put Apply Today and Plan Your Visit in the hero.'],
+    ['Real photos of students', 'Boston University did this best. I used photos from Bradley’s own shoots.'],
+    ['Stories from students', 'Boston University again. I used one short quote.'],
   ];
   const research = bdSec('research',
     '<p class="bd-lede">We surveyed first-year Bradley students who had just finished their college search. Only five answered, so I used the results as a starting point.</p>'
-    + '<p class="bd-highlight">I never thought cost belonged on a program page. Then all five students told us they compared it.</p>'
+    + '<p class="bd-highlight">I didn’t expect cost to belong on a program page, but all five students said they compared it.</p>'
     + '<ul class="bd-stats">' + told.map((r) => '<li><p class="bd-stat"><strong>' + r[0] + '</strong> of 5</p>' + '<p class="bd-said">' + r[1] + '</p><p class="bd-did"><span aria-hidden="true">→ </span>' + r[2] + '</p></li>').join('') + '</ul>'
-    + '<blockquote class="cs-quote bd-close">A website probably won’t be the reason someone picks Bradley. It just can’t be what gets in their way.</blockquote>'
+    + '<blockquote class="cs-quote bd-close">A website probably won’t be why someone picks Bradley, but it shouldn’t get in their way.</blockquote>'
     + '<div class="bd-group"><h4 class="bd-h4">What other schools did well</h4>'
     + '<p class="bd-lede">We compared university websites in nine categories and voted on a winner in each. Three things stood out.</p></div>'
     + '<div class="bd-wins">' + wins.map((w) => '<div><h4 class="bd-h5">' + w[0] + '</h4><p>' + w[1] + '</p></div>').join('') + '</div>');
@@ -1735,7 +1735,7 @@ function renderBradleyStudy(data) {
   ];
   const team = bdSec('team',
     '<p class="bd-lede">Five of us split up the page and had about seven weeks. Our version was much easier to scan than the original, but you could tell different people made it. Fonts, colors and widths changed from section to section.</p>'
-    + '<p class="bd-lede">After it was graded, I still saw a lot I wanted to fix. So I kept going on my own.</p>'
+    + '<p class="bd-lede">After it was graded, I still saw a lot to fix, so I kept going on my own.</p>'
     + '<div class="bd-team"><div class="bd-team-side"><h4 class="bd-h5">My part of the team page</h4>'
       + '<ul class="bd-mine">' + mine.map((m) => '<li>' + m + '</li>').join('') + '</ul>'
       + '<dl class="bd-people">' + people.map((p) => '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>').join('') + '</dl></div>'
@@ -1754,7 +1754,7 @@ function renderBradleyStudy(data) {
       bdCrop([1030, 735, 370, 262], 'The original sidebar buttons: Apply, Visit, Request Information and Give', 280)],
     ['s2', 1, 'What You’ll Study section with three areas and their classes', 'Real classes come right after the hero',
       'Three areas of study with class names, then a short comparison of the BA or BS and the BFA.',
-      'Students want to know if a school has what they’re looking for. Class names answer that faster than a pitch.',
+      'Students want to know if a school has what they’re looking for, and class names show it quickly.',
       'One button to the course requirements.',
       bdCrop([14, 1372, 640, 128], 'The original Program Details heading with a single Course Requirements button', 420)],
     ['s6', 5, 'What Happens After Bradley section with three sourced numbers', 'Career numbers show their sources',
@@ -1768,7 +1768,7 @@ function renderBradleyStudy(data) {
       'All five students compared costs. When I showed people the career section, they liked seeing the sources, so I added them here too.',
       'A Scholarships link in the sidebar.',
       bdCrop([1037, 1214, 350, 240], 'The original sidebar links, with Scholarships outlined', 260, [8, 57, 34, 13]),
-      'I made more than a dozen versions of this section. I’d rather make a lot and let the research help me pick than make one and hope it works.'],
+      'I made more than a dozen versions of this section and used the research to choose between them.'],
     ['s9', 8, 'Apply to GX section with three numbered steps', 'It ends with what to do next',
       'Apply early by November 1, file the FAFSA, then compare your costs.',
       'The journey map showed that the application steps were unclear.',
@@ -1792,9 +1792,9 @@ function renderBradleyStudy(data) {
       'The course plan called for this section, but none of the five students read about faculty. So it’s four faces and a link to the rest.'],
   ];
   const cuts = [
-    ['The second carousel and the second quote.', 'If it takes two to make the point, the first one isn’t doing its job.'],
-    ['The journey section.', 'Everything in it was already answered somewhere else.'],
-    ['The faculty search bar.', 'Four faces and a link do the same job.'],
+    ['The second carousel and quote', 'One of each made the point, so the second ones came out.'],
+    ['The journey section', 'Everything in it was already answered somewhere else.'],
+    ['The faculty search bar', 'Four faces and a link are enough.'],
   ];
   const rest = bdSec('rest',
     '<ul class="bd-others">' + others.map((o) => '<li>' + bdMap([o[1]], 'is-mini', true)
@@ -1806,17 +1806,17 @@ function renderBradleyStudy(data) {
     + bdFig(key, alt) + '</figure>';
   const versions = bdSec('versions',
     '<div class="bd-side"><div class="bd-vers">'
-    + ver('original', 'Original', 'The page Bradley has now', '2,486px', 'The original page, full length')
-    + ver('team', 'Team version', 'What the five of us turned in', '8,516px', 'The team version, full length')
-    + ver('redesign', 'My redesign', 'My own rework', '6,428px', 'My redesign, full length')
+    + ver('original', 'Original', 'The page Bradley has now', '2,486px tall', 'The original page, full length')
+    + ver('team', 'Team version', 'What the five of us turned in', '8,516px tall', 'The team version, full length')
+    + ver('redesign', 'My redesign', 'My own rework', '6,428px tall', 'My redesign, full length')
     + '</div><div class="bd-side-words"><p class="bd-lede">All three pages at the same scale. Mine covers classes, cost and how to apply, and it’s still about a quarter shorter than the team version.</p>'
     + '<p class="bd-hint">Select a page to read it up close.</p>'
     + '<a class="bd-link" href="' + BD_FIGMA + '" target="_blank" rel="noopener">Open it in Figma <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div></div>');
 
   const nexts = [
-    ['Test it with students.', 'So far I’ve only shown it to a few people. I’d ask first-year students to find the same things on both pages, like the cost and how to apply, and see which one answers them better.'],
-    ['Use real people.', 'The student quote and faculty are made up for the design. A live page needs Bradley’s own students and professors.'],
-    ['Survey more students.', 'Five answers were enough to start, but not enough to be sure.'],
+    ['Test it with students', 'So far I’ve only shown it to a few people. I’d ask first-year students to find the same things on both pages, like the cost and how to apply, and see which one answers them better.'],
+    ['Use real people', 'The student quote and faculty are made up for the design. A live page needs Bradley’s own students and professors.'],
+    ['Survey more students', 'Five answers gave me a place to start. I’d want many more before relying on them.'],
   ];
   const next = bdSec('next',
     '<dl class="bd-next">' + nexts.map((n) => '<div><dt>' + n[0] + '</dt><dd>' + n[1] + '</dd></div>').join('') + '</dl>');
@@ -1882,27 +1882,37 @@ function renderBradleyStudy(data) {
    CSS transition with the time worked out here, so stopping is just holding
    the position it has reached. Reduced motion gets a still picture. */
 const BD_MOCK_ALT = 'My redesigned Bradley program page on a laptop and a phone.';
+const BD_MOCK = {
+  mac: '/assets/projects/bradley-redesign/mock-mac.webp?v=12d7da7b',
+  page: '/assets/projects/bradley-redesign/mock-page.webp?v=88eba2e5',
+  phone: '/assets/projects/bradley-redesign/mock-phone.webp?v=89e41819',
+};
 function bdMock() {
   const layer = (cls, file, w, h) => '<img class="' + cls + '" src="' + file + '" width="' + w + '" height="' + h + '" alt="" draggable="false" decoding="async">';
-  const inner = layer('bd-mock-mac', '/assets/projects/bradley-redesign/mock-mac.webp?v=12d7da7b', 2400, 1600)
-    + '<span class="bd-mock-win">' + layer('bd-mock-page', '/assets/projects/bradley-redesign/mock-page.webp?v=88eba2e5', 1600, 7142) + '</span>'
+  const src = (name) => BD_MOCK[name];
+  return '<figure class="bd-mock"><button type="button" class="bd-mock-stage" aria-label="' + BD_MOCK_ALT + ' Open the full page.">'
+    + layer('bd-mock-mac', src('mac'), 2400, 1600)
+    + '<span class="bd-mock-win">' + layer('bd-mock-page', src('page'), 1600, 7142) + '</span>'
     + '<span class="bd-mock-notch"></span>'
-    + layer('bd-mock-phone', '/assets/projects/bradley-redesign/mock-phone.webp?v=89e41819', 732, 1355);
-  if (prefersReducedMotion) {
-    return '<figure class="bd-mock"><div class="bd-mock-stage" role="img" aria-label="' + BD_MOCK_ALT + '">' + inner + '</div></figure>';
-  }
-  return '<figure class="bd-mock"><button type="button" class="bd-mock-stage" aria-label="' + BD_MOCK_ALT + ' Scroll through the full page.">' + inner + '</button>'
-    + '<figcaption><span class="bd-hint-hover">Hover to scroll the full page.</span><span class="bd-hint-touch">Tap to scroll the full page.</span></figcaption></figure>';
+    + layer('bd-mock-phone', src('phone'), 732, 1355)
+    + '</button><figcaption>'
+    + (prefersReducedMotion ? '' : '<span class="bd-hint-hover">Hover to scroll</span><span class="bd-hint-touch">Tap to scroll</span>')
+    + '<button type="button" class="bd-link" data-bd-open>View the full page <span aria-hidden="true">↗</span></button></figcaption></figure>';
 }
 
 function bdMockInit() {
   const stage = projectCase.querySelector('button.bd-mock-stage');
+  /* the same file Side by side shows, so the lightbox run, the scrolling long
+     view and focus return are the ones every other picture here has */
+  const open = () => openLightbox(projectCase.querySelector('.bd-ver img[data-full*="redesign-full"]'));
+  projectCase.querySelector('[data-bd-open]')?.addEventListener('click', open);
   if (!stage) return;
   const page = stage.querySelector('.bd-mock-page');
   let going = false;
   const where = () => new DOMMatrixReadOnly(getComputedStyle(page).transform).m42;
   const end = () => -page.offsetHeight * 0.8551;   // 1 - 763 / (1180 * 6428 / 1440)
   const down = () => {
+    if (prefersReducedMotion) return;
     const left = Math.max(0, 1 - where() / (end() || -1));
     page.style.transition = 'transform ' + (14 * left).toFixed(2) + 's linear';
     page.style.transform = 'translateY(-85.51%)';
@@ -1924,8 +1934,9 @@ function bdMockInit() {
   stage.addEventListener('focus', () => { if (stage.matches(':focus-visible')) down(); });
   stage.addEventListener('blur', up);
   stage.addEventListener('click', (e) => {
-    // a mouse is already driving it by hovering; this is touch and the keyboard
-    if (e.detail && window.matchMedia('(hover: hover)').matches) return;
+    /* a mouse (which has already scrolled it by hovering) and the keyboard
+       open the full page; a finger starts and stops the scroll */
+    if (prefersReducedMotion || !e.detail || window.matchMedia('(hover: hover)').matches) { open(); return; }
     if (going && where() > end() + 2) hold();
     else if (where() <= end() + 2) up();
     else down();
