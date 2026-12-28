@@ -178,8 +178,8 @@ const projectData = {
      Jack's wireframe. The card cover is a placeholder made from the redesign (listed in the images file at the root). */
   'bradley-redesign': {
     bg: '#A3BFE0',
-    thumb: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=78773cfb', w: 1400, h: 1050, small: '/assets/projects/bradley-redesign/thumb-800.jpg?v=7d9f1f10' },
-    hero: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=78773cfb', w: 1400, h: 1050 },
+    thumb: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=c8708f6c', w: 1400, h: 1050, small: '/assets/projects/bradley-redesign/thumb-800.jpg?v=c016f707' },
+    hero: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=c8708f6c', w: 1400, h: 1050 },
     category: 'UX/UI',
     title: 'BRADLEY PROGRAM PAGE',
     desc: "What students will study, what it costs and how to apply, all on one page.",
