@@ -61,12 +61,13 @@ with no write-up yet:
 - **Journey to the Oasis** — 3D animated short from a course at Otis College,
   built across Maya, Blender and ZBrush.
 - **Bradley Program Page** — a redesign of the program page for Bradley University's
-  Graphic and UX Design major, built around the questions students ask before
-  they apply. Research with a survey of five first-year students and a journey
-  map, a graded team version, then Jack's own rework of the whole page. A student
-  project, not commissioned by Bradley and not live on its website. The student
-  quote and faculty on the designed page are placeholders, and it has not been
-  tested with users yet.
+  Graphic and UX Design major, so students can see what they'll study, what it
+  costs and how to apply in one place. Research with a survey of five first-year
+  students and a journey map, a graded team version, then Jack's own rework of
+  the whole page, with three key sections designed for phones. A student project,
+  not commissioned by Bradley and not live on its website. The student quote and
+  faculty on the designed page are placeholders, and he hasn't run a full test
+  with students yet.
 
 Themes worth naming: research before interface, identity systems that have to
 survive real surfaces, and interface work for hardware and for VR — not only

@@ -4927,6 +4927,8 @@ root-relative: it did not until now, so `/work/` links never got Noto Sans JP.
 .
 **Final images, 2026-12-28** (originals in ~/Desktop/bradley-final, copies in the ignored scratchpad/bradley-final; only WebP/JPG ship). The masthead is now title and lede, a full-width layered mockup (`bdMock`, 1800 x 1200 canvas), then facts beside the brief; this replaces the two-column window described above. mac.png and phone.png did not match the brief's window numbers as exported, so they are placed to match combo.png: mac at -54,-19, phone at 1347,436, 366 wide. A Phone layout section follows Other sections, and "Design the phone layout" left Next steps. combo.png is the card (4:3 crop) and the SITE-WIDE link preview (assets/meta/og-bradley.jpg; og-card.jpg is kept to swap back).
 
+**The wording was replaced on 2026-12-28 with Jack's final copy. It is word for word: add no sentences, labels or summaries of your own.** Its rules: no em dashes, middle dots or new all-caps labels; paragraphs three lines or fewer on desktop; balance a lone last word. The cost section's three tries and their pictures are gone (a "How I got here" row replaces them), and the page gained a feedback table, "What I cut", phone captions and a highlighted research line. This supersedes the older wording and "tries" notes above.
+
 **NEVER ALTER JACK'S DESIGNS OR PHOTOS. CROP AND RESIZE ONLY** (his word,
 2026-12-26). No removing, covering, blurring, re-spacing or redrawing anything.
 If something in his work looks like a problem, tell him and wait for an answer.

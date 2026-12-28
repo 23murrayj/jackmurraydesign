@@ -6948,7 +6948,22 @@ button.bd-mock-stage { cursor: pointer; }
 .bd-mark b, .bd-num { display: flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; background: var(--accent); color: var(--accent-on); font-size: 0.9rem; font-weight: 700; line-height: 1; }
 .bd-mark b { position: absolute; top: -3px; right: -3px; }
 .bd-audit-side { position: sticky; top: 80px; display: flex; flex-direction: column; gap: 16px; }
-.bd-audit-side .cs-quote { margin: 16px 0 0; }
+/* no paragraph ends on one word */
+.bd .bd-stage p, .bd .bd-why dd, .bd .bd-next dd, .bd-table td { text-wrap: balance; }
+.bd-table tbody th { white-space: nowrap; }
+.bd .cs-h { text-wrap: balance; }
+.bd .bd-note { margin-top: 16px; line-height: 1.6; color: var(--body-copy); }
+.bd .bd-highlight { max-width: 640px; font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.3; font-weight: 700; text-wrap: balance; }
+.bd-close { margin: 8px 0 0; text-wrap: balance; }
+.bd-heard { width: 100%; border-collapse: collapse; border-top: 3px solid var(--black); font-size: 0.95rem; line-height: 1.5; text-align: left; }
+.bd-heard th, .bd-heard td { padding: 12px 16px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.bd-heard th { font-weight: 700; }
+.bd-heard th:first-child, .bd-heard td:first-child { width: 42%; }
+.bd-heard td:first-child { color: var(--body-copy); }
+/* three captions, one under each phone: the picture's phones sit at about 21, 50 and 79% */
+.bd-phone-caps { list-style: none; margin: -16px 0 0; padding: 0 6%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 32px; text-align: center; line-height: 1.5; color: var(--body-copy); text-wrap: balance; }
+.bd-phone-caps strong { color: var(--black); }
+@media (max-width: 760px) { .bd-phone-caps { grid-template-columns: minmax(0, 1fr); padding: 0; text-align: left; } }
 .bd-issues { list-style: none; margin: 0; padding: 0; }
 .bd-issues li { display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid var(--line); }
 .bd-issues li > div { display: flex; flex-direction: column; gap: 6px; }
@@ -7001,25 +7016,20 @@ button.bd-mock-stage { cursor: pointer; }
 .bd-part { display: flex; gap: 32px; align-items: flex-start; padding: 40px 0; border-top: 1px solid var(--line); }
 .bd-part:first-child { border-top: 0; padding-top: 8px; }
 .bd-part:last-child { padding-bottom: 0; }
-.bd-part-body { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 24px 40px; align-items: start; }
+.bd-part-body { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr); gap: 24px 40px; align-items: start; }
 .bd-part-body .cs-fig { margin: 0; }
 .bd-words { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .bd-words .bd-h4 { text-wrap: balance; line-height: 1.2; }
 .bd .bd-words p { font-size: 1.0625rem; line-height: 1.6; color: var(--body-copy); }
 .bd-why { margin: 0; }
 .bd-why > div { display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 0.95rem; line-height: 1.5; }
-.bd-why dt { flex: 0 0 52px; font-weight: 700; }
+.bd-why dt { flex: 0 0 64px; font-weight: 700; }
 .bd-why > div:first-child dt { color: var(--accent-ink); }
 .bd-why dd { flex: 1; min-width: 0; margin: 0; color: var(--body-copy); }
 /* content-box, or the border skews the cut: every offset is a share of this box */
 .bd-crop { box-sizing: content-box; display: block; position: relative; overflow: hidden; margin-top: 12px; border: 2px solid var(--black); background: var(--paper); line-height: 0; }
 .project-detail .bd-crop img { position: absolute; width: var(--cw); max-width: none; height: auto; left: var(--cx); top: var(--cy); }
 .bd-crop i { position: absolute; border: 3px solid var(--ink); }
-.bd-tried { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-.bd-tries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.bd-tries > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.bd-tries .cs-fig { margin: 0; }
-.bd-tries p { font-size: 0.95rem; line-height: 1.45; color: var(--body-copy); }
 .bd-others { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 40px; align-items: start; }
 .bd-others > li { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 2; gap: 12px 16px; min-width: 0; }
 .bd-others > li > .bd-map { grid-row: 1 / span 2; align-self: start; }
@@ -7032,7 +7042,7 @@ button.bd-mock-stage { cursor: pointer; }
 /* ---- the three full-length pages. Equal columns and no crop, so their
    heights are their true relative lengths at every width. Subgrid keeps the
    three pictures starting on one line however the captions wrap. ---- */
-.bd-side { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.25fr); gap: 40px 48px; align-items: start; }
+.bd-side { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.7fr); gap: 40px 48px; align-items: start; }
 .bd-side-words { position: sticky; top: 80px; display: flex; flex-direction: column; gap: 14px; }
 .bd-hint { font-size: 0.95rem; color: var(--muted); }
 .bd-vers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 12px 28px; }
@@ -7043,7 +7053,7 @@ button.bd-mock-stage { cursor: pointer; }
 @media (hover: hover) { .bd-link:hover { color: var(--accent-ink); } }
 
 /* ---- what's next ---- */
-.bd-next { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; }
+.bd-next { margin: 0; display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
 .bd-next > div { display: flex; flex-direction: column; gap: 8px; border-top: 3px solid var(--black); padding-top: 16px; }
 .bd-next dt { font-size: 1.25rem; font-weight: 700; }
 .bd-next dd { margin: 0; color: var(--body-copy); line-height: 1.6; }
@@ -7075,14 +7085,12 @@ button.bd-mock-stage { cursor: pointer; }
   .bd-words { display: contents; }
   .bd-part-body .bd-h4 { order: -2; }
   .bd-part-body .cs-fig { order: -1; }
-  .bd-tried .cs-fig { order: 0; }
 }
 @media (max-width: 760px) {
   .bd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
   .bd-stat strong { font-size: 3rem; }
   .bd-others, .bd-next { grid-template-columns: minmax(0, 1fr); }
   .bd-others > li { grid-template-rows: none; grid-row: auto; }
-  .bd-tries { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 340px) {
   .bd-stats { grid-template-columns: minmax(0, 1fr); }
