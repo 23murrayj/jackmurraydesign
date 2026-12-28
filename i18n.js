@@ -218,7 +218,7 @@
       'proj.bradley-redesign.type': "Case Study",
       'proj.bradley-redesign.role': "UX Designer",
       'proj.bradley-redesign.body': "Bradley’s UX major is being renamed Graphic and UX Design. I redesigned its program page around what students want to know before they apply.\n\nWe surveyed first-year Bradley students, and only five answered, so I used the results as a starting point. Our team version was graded, and I then reworked the whole page on my own. I haven’t tested it yet.\n\nA student project at Bradley University. Bradley didn’t commission it, and it isn’t live on its website. Team: Andrew, Jessie, Caitlin, Charlie and Jack Murray.",
-      'proj.bradley-redesign.alt.1': "Bradley’s redesigned program page.",
+      'proj.bradley-redesign.alt.1': "The redesigned Bradley program page on a laptop and a phone.",
 
       'project.back': '← ALL PROJECTS',
       'project.next': 'NEXT PROJECT',
@@ -509,7 +509,7 @@
       'proj.bradley-redesign.type': "Estudio de caso",
       'proj.bradley-redesign.role': "Diseñador UX",
       'proj.bradley-redesign.body': "El grado en UX de Bradley pasa a llamarse Diseño Gráfico y UX. Rediseñé su página en torno a lo que los estudiantes quieren saber antes de solicitar plaza.\n\nEncuestamos a estudiantes de primer año de Bradley y solo respondieron cinco, así que usé los resultados como punto de partida. La versión del equipo se calificó y después rehice toda la página por mi cuenta. Todavía no la he probado.\n\nUn proyecto de estudiantes en Bradley University. Bradley no lo encargó y no está publicado en su web. Equipo: Andrew, Jessie, Caitlin, Charlie y Jack Murray.",
-      'proj.bradley-redesign.alt.1': "La página del programa rediseñada para Bradley.",
+      'proj.bradley-redesign.alt.1': "La página del programa de Bradley rediseñada, en un portátil y un teléfono.",
 
       'project.back': '← TODOS LOS PROYECTOS',
       'project.next': 'SIGUIENTE PROYECTO',
@@ -798,7 +798,7 @@
       'proj.bradley-redesign.type': "ケーススタディ",
       'proj.bradley-redesign.role': "UXデザイナー",
       'proj.bradley-redesign.body': "ブラッドリー大学のUX専攻は「グラフィック&UXデザイン」に名称が変わります。学生が出願前に知りたいことを軸に、紹介ページを再設計しました。\n\n1年生にアンケートをとりましたが、回答は5人だけだったので、出発点として使いました。チーム版が評価されたあと、私がひとりでページ全体を作り直しました。まだテストはしていません。\n\nブラッドリー大学の学生プロジェクトです。大学の依頼によるものではなく、大学のサイトにも公開されていません。チーム:Andrew、Jessie、Caitlin、Charlie、Jack Murray。",
-      'proj.bradley-redesign.alt.1': "再設計したブラッドリー大学のプログラム紹介ページ。",
+      'proj.bradley-redesign.alt.1': "ノートパソコンとスマートフォンに表示した、再設計後のブラッドリー大学プログラム紹介ページ。",
 
       'project.back': '← すべての作品',
       'project.next': '次のプロジェクト',
@@ -1087,7 +1087,7 @@
       'proj.bradley-redesign.type': "Case study",
       'proj.bradley-redesign.role': "UX Designer",
       'proj.bradley-redesign.body': "Il corso di UX di Bradley cambia nome in Graphic and UX Design. Ho ridisegnato la sua pagina attorno a ciò che gli studenti vogliono sapere prima di iscriversi.\n\nAbbiamo fatto un sondaggio tra gli studenti del primo anno e hanno risposto solo in cinque, quindi ho usato i risultati come punto di partenza. La versione di gruppo è stata valutata, poi ho rifatto da solo l’intera pagina. Non l’ho ancora testata.\n\nUn progetto studentesco alla Bradley University. Bradley non lo ha commissionato e non è online sul suo sito. Gruppo: Andrew, Jessie, Caitlin, Charlie e Jack Murray.",
-      'proj.bradley-redesign.alt.1': "La pagina del corso di Bradley ridisegnata.",
+      'proj.bradley-redesign.alt.1': "La pagina del corso di Bradley ridisegnata, su un portatile e un telefono.",
 
       'project.back': '← TUTTI I PROGETTI',
       'project.next': 'PROSSIMO PROGETTO',

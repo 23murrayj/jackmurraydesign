@@ -6830,32 +6830,40 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .bd-meta.is-mine { color: var(--accent-ink); }
 .bd-changed { font-weight: 700; }
 
-/* ---- the opening is the shared .cs-mast; only its picture is this page's:
-   the whole redesigned page, cropped to the Pot Clip poster's shape ---- */
+/* ---- the opening: title and lede, the mockup at full width, then the facts
+   beside the brief. The mockup is 3:2 and in half a column its laptop screen
+   was about 390px wide, too small to read while it scrolled. ---- */
 .project-detail.is-bradley .project-back { position: static; }  /* the section bar is what sticks here */
-/* THE MASTHEAD PICTURE IS A WINDOW, not a poster: it takes the height of the
-   words beside it, so the two columns end on one line, and the cut at its
-   foot reads as a page that carries on. Pointing at it scrolls the page. */
-.project-detail.is-bradley .cs-mast-media { align-self: stretch; display: flex; }
-.bd-window { flex: 1; display: flex; flex-direction: column; margin: 0; }
-.bd-chrome { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 14px; min-height: 36px; background: var(--ink); color: var(--paper); border-bottom: 3px solid var(--black); }
-.bd-chrome span { display: flex; gap: 6px; }
-.bd-chrome i { width: 9px; height: 8.5px; background: var(--muted-ink); }
-.bd-chrome i:first-child { background: var(--accent); }
-.bd-chrome b { font-size: 0.75rem; font-weight: 500; }
-.bd-view { position: relative; flex: 1; min-height: 0; }
-.project-detail .bd-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform: none; transition: object-position 0.9s ease; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project-detail .bd-window:hover .bd-view img { transform: none; object-position: 50% 100%; transition: object-position 11s linear; }
+.bd-head { margin-bottom: 56px; }
+.bd-mock { margin: 0 0 40px; }
+/* a short window still gets the whole picture on one screen */
+.bd-mock-stage {
+  display: block; position: relative; overflow: hidden; container-type: inline-size;
+  width: 100%; max-width: max(320px, calc((100vh - 100px) * 1.5)); margin-inline: auto; aspect-ratio: 3 / 2;
+  padding: 0; background: #E5E5E7;   /* the mockup's own ground, in both themes */
+  border: 3px solid var(--black); border-radius: 0;
 }
+button.bd-mock-stage { cursor: pointer; }
+.bd-mock-stage:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
+/* every number is the 1800 x 1200 canvas as a percentage */
+.project-detail .bd-mock-stage img { position: absolute; display: block; max-width: none; height: auto; border: 0; }
+.project-detail .bd-mock-mac { left: -3%; top: -1.583%; width: 100%; }
+.bd-mock-win {
+  position: absolute; left: 14.222%; top: 13.333%; width: 65.556%; height: 63.583%;
+  overflow: hidden; border-radius: 0.778cqw 0.778cqw 0 0;
+}
+.project-detail .bd-mock-win img { left: 0; top: 0; width: 100%; will-change: transform; }
+.bd-mock-notch { position: absolute; left: 43.278%; top: 13.333%; width: 7.5%; height: 1.833%; background: #000; border-radius: 0 0 0.278cqw 0.278cqw; }
+.project-detail .bd-mock-phone { left: 74.833%; top: 36.333%; width: 20.333%; }
+.bd-mock figcaption { margin-top: 10px; font-size: 0.95rem; color: var(--muted); text-align: center; }
 /* the hint says what this device can do */
 .bd-hint-touch { display: none; }
-@media not all and (hover: hover) { .bd-hint-hover { display: none; } .bd-chrome .bd-hint-touch { display: inline; } }
-@media (prefers-reduced-motion: reduce) { .bd-hint-hover { display: none; } }
-@media (max-width: 1100px) {
-  .bd-window { flex: 0 1 440px; margin: 0 auto; }
-  .bd-view { flex: none; aspect-ratio: 1440 / 1885; }  /* ends where the second section does */
-}
+@media not all and (hover: hover) { .bd-hint-hover { display: none; } .bd-hint-touch { display: inline; } }
+.bd-intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.bd-intro .cs-brief { margin: 0; }
+@media (max-width: 1100px) { .bd-intro { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+.bd-phones { margin: 0; background: #E5E5E7; border: 3px solid var(--black); }
+.project-detail .bd-phones img { display: block; width: 100%; height: auto; }
 
 /* ---- before and after ---- */
 .bd-compare { margin-top: 0; }
@@ -7035,7 +7043,7 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 @media (hover: hover) { .bd-link:hover { color: var(--accent-ink); } }
 
 /* ---- what's next ---- */
-.bd-next { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
+.bd-next { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; }
 .bd-next > div { display: flex; flex-direction: column; gap: 8px; border-top: 3px solid var(--black); padding-top: 16px; }
 .bd-next dt { font-size: 1.25rem; font-weight: 700; }
 .bd-next dd { margin: 0; color: var(--body-copy); line-height: 1.6; }

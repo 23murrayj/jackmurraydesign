@@ -4925,6 +4925,8 @@ root-relative: it did not until now, so `/work/` links never got Noto Sans JP.
 - Pictures go through `mediaTag` with literal `?v=` paths in `BD_PIC`. Every one but the slider's two opens in the lightbox as one run; an image more than twice as tall as wide gets `.lightbox.is-long`, which scrolls.
 - **English only** (`lang="en"` on the panel). The card line and the fallback / JSON-LD write-up are in all four languages.
 .
+**Final images, 2026-12-28** (originals in ~/Desktop/bradley-final, copies in the ignored scratchpad/bradley-final; only WebP/JPG ship). The masthead is now title and lede, a full-width layered mockup (`bdMock`, 1800 x 1200 canvas), then facts beside the brief; this replaces the two-column window described above. mac.png and phone.png did not match the brief's window numbers as exported, so they are placed to match combo.png: mac at -54,-19, phone at 1347,436, 366 wide. A Phone layout section follows Other sections, and "Design the phone layout" left Next steps. combo.png is the card (4:3 crop) and the SITE-WIDE link preview (assets/meta/og-bradley.jpg; og-card.jpg is kept to swap back).
+
 **NEVER ALTER JACK'S DESIGNS OR PHOTOS. CROP AND RESIZE ONLY** (his word,
 2026-12-26). No removing, covering, blurring, re-spacing or redrawing anything.
 If something in his work looks like a problem, tell him and wait for an answer.

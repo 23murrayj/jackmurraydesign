@@ -178,8 +178,8 @@ const projectData = {
      Jack's wireframe. The card cover is a placeholder made from the redesign (listed in the images file at the root). */
   'bradley-redesign': {
     bg: '#BE2F3A',
-    thumb: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=2c3c26ca', w: 1400, h: 1050, small: '/assets/projects/bradley-redesign/thumb-800.jpg?v=83ef5bf1' },
-    hero: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=2c3c26ca', w: 2160, h: 1485 },
+    thumb: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=3c314b01', w: 1400, h: 1050, small: '/assets/projects/bradley-redesign/thumb-800.jpg?v=8ed7d2a3' },
+    hero: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=3c314b01', w: 1400, h: 1050 },
     category: 'UX/UI',
     title: 'BRADLEY PROGRAM PAGE',
     desc: "A scannable, student-first page for Bradley’s new Graphic and UX Design major.",
@@ -1601,6 +1601,7 @@ const BD_PIC = {
 const BD_SECTIONS = [
   ['problem', 'The problem'], ['research', 'Research'], ['journey', 'Journey map'],
   ['team', 'Team version'], ['redesign', 'Key changes'], ['rest', 'Other sections'],
+  ['phone', 'Phone layout', 'Then I made it work on a phone'],
   ['versions', 'Side by side'], ['next', 'Next steps'],
 ];
 
@@ -1642,7 +1643,7 @@ const bdMap = (on, cls, numbered) => '<div class="bd-map ' + cls + '" aria-hidde
 /* the title is the section bar's own label, so the two cannot drift */
 const bdSec = (id, body) =>
   '<section class="bd-section" id="bd-' + id + '" tabindex="-1">'
-  + '<h3 class="cs-h">' + BD_SECTIONS.find((s) => s[0] === id)[1] + '</h3>' + body + '</section>';
+  + '<h3 class="cs-h">' + BD_SECTIONS.find((s) => s[0] === id).slice(1).pop() + '</h3>' + body + '</section>';
 
 function renderBradleyStudy(data) {
   const facts = [
@@ -1803,33 +1804,34 @@ function renderBradleyStudy(data) {
 
   const nexts = [
     ['Test it', 'I haven’t tested the page with anyone. I’d give first-year students the same tasks on the original and on mine, then compare.'],
-    ['Design the phone layout', 'Four of five students used a computer, so I started there. The page still needs to work on a phone.'],
     ['Use real people', 'The student quote and faculty are made up for the design. A live page needs Bradley’s students and professors.'],
     ['Survey more students', 'Five answers gave me a direction, but they aren’t enough to confirm it.'],
   ];
   const next = bdSec('next',
     '<dl class="bd-next">' + nexts.map((n) => '<div><dt>' + n[0] + '</dt><dd>' + n[1] + '</dd></div>').join('') + '</dl>');
 
+  const phone = bdSec('phone',
+    '<p class="bd-lede">Our team only designed for desktop. For my version, I picked three key sections and worked out how each one fits on a small screen.</p>'
+    + '<figure class="bd-phones"><img src="/assets/projects/bradley-redesign/phones.webp?v=9a84fe81" width="2400" height="1600" loading="lazy" decoding="async" alt="Three phone screens from my redesign: the program header with Apply Today and Plan Your Visit, the cost section led by the $24,703 average after aid, and the three steps to apply."></figure>');
+
   projectCase.innerHTML = '<div class="bd" lang="en" data-lb-group="bradley">'
     /* THE OPENING IS POT CLIP'S: title, credit line, lede, facts, tags and
        brief on the left, the work on the right, then the three boxes. The
        picture is the whole redesigned page cropped to the poster's shape. */
-    + '<header class="cs-mast">'
-      + '<div class="cs-mast-text">'
+    + '<header class="bd-head">'
         + '<div class="cs-title-slot"></div>'   // the permanent <h2>, moved in by fillProjectDetail
         + '<span class="cs-eyebrow">A program page redesign for Bradley University, 2026</span>'
         + '<p class="cs-lede">I redesigned the page for Bradley’s Graphic and UX Design major around what students want to know before they apply.</p>'
+        + bdMock()
+        + '<div class="bd-intro"><div>'
         + '<dl class="cs-meta">' + facts.map((f) => '<div><dt class="cs-meta-k">' + f[0] + '</dt><dd class="cs-meta-v">' + f[1] + '</dd></div>').join('') + '</dl>'
         + '<ul class="cs-tags"><li class="cs-tags-cat"></li>'
           + data.skills.slice(0, -2).map((k) => csText('li', 'cs-tag', k)).join('')
           + '<li class="cs-tag-pair">' + data.skills.slice(-2).map((k) => csText('span', 'cs-tag', k)).join('') + '</li></ul>'
+        + '</div>'
         + '<div class="cs-brief"><h3 class="cs-brief-t">The brief</h3>'
           + '<p class="cs-brief-b">Bradley’s UX major is being renamed Graphic and UX Design. Redesign its program page for students who are choosing a college.</p></div>'
       + '</div>'
-      + '<div class="cs-mast-media"><figure class="cs-fig bd-window">'
-        + '<div class="bd-chrome" aria-hidden="true"><span><i></i><i></i><i></i></span><b class="bd-hint-hover">Hover to scroll the page</b><b class="bd-hint-touch">Tap to see the whole page</b></div>'
-        + '<div class="bd-view">' + bdPic('redesign', 'My redesigned program page, from the header down', true, true) + '</div>'
-      + '</figure></div>'
     + '</header>'
     + '<ul class="cs-cards">' + cards.map((c) => '<li class="cs-card"><span class="cs-card-t">' + c[0] + '</span><p class="cs-card-b">' + c[1] + '</p></li>').join('') + '</ul>'
     /* the slider: original on top, clipped from the right; the redesign under
@@ -1849,14 +1851,71 @@ function renderBradleyStudy(data) {
       + '<button type="button" class="bd-bar-menu" aria-expanded="false" aria-controls="bdMenu" data-bd-menu-btn><span data-bd-title>The problem</span><span aria-hidden="true">▾</span></button>'
       + '<ul class="bd-menu" id="bdMenu">' + BD_SECTIONS.map((s) => '<li><a href="#bd-' + s[0] + '" data-bd-go="' + s[0] + '">' + s[1] + '</a></li>').join('') + '</ul>'
     + '</nav>'
-    + '<div class="bd-flow">' + problem + research + journey + team + redesign + rest + versions + next + '</div>'
+    + '<div class="bd-flow">' + problem + research + journey + team + redesign + rest + phone + versions + next + '</div>'
     + '<div class="cs-foot">'
       + '<p class="cs-disclaimer">A student project at Bradley University. Bradley didn’t commission it, and it isn’t live on its website. Team: Andrew, Jessie, Caitlin, Charlie and Jack Murray.</p>'
       + nextProjectLink(data.id)
     + '</div></div>';
 
+  bdMockInit();
   bdObserve();
   bdUpdate();
+}
+
+/* ---- the opening mockup -----------------------------------------------------
+   Four layers on an 1800 x 1200 canvas (the CSS places them). The page layer
+   scrolls under a mouse or keyboard focus, and a tap starts and stops it. A
+   CSS transition with the time worked out here, so stopping is just holding
+   the position it has reached. Reduced motion gets a still picture. */
+const BD_MOCK_ALT = 'My redesigned Bradley program page on a laptop and a phone.';
+function bdMock() {
+  const layer = (cls, file, w, h) => '<img class="' + cls + '" src="' + file + '" width="' + w + '" height="' + h + '" alt="" draggable="false" decoding="async">';
+  const inner = layer('bd-mock-mac', '/assets/projects/bradley-redesign/mock-mac.webp?v=12d7da7b', 2400, 1600)
+    + '<span class="bd-mock-win">' + layer('bd-mock-page', '/assets/projects/bradley-redesign/mock-page.webp?v=88eba2e5', 1600, 7142) + '</span>'
+    + '<span class="bd-mock-notch"></span>'
+    + layer('bd-mock-phone', '/assets/projects/bradley-redesign/mock-phone.webp?v=89e41819', 732, 1355);
+  if (prefersReducedMotion) {
+    return '<figure class="bd-mock"><div class="bd-mock-stage" role="img" aria-label="' + BD_MOCK_ALT + '">' + inner + '</div></figure>';
+  }
+  return '<figure class="bd-mock"><button type="button" class="bd-mock-stage" aria-label="' + BD_MOCK_ALT + ' Scroll through the full page.">' + inner + '</button>'
+    + '<figcaption><span class="bd-hint-hover">Hover to scroll the full page.</span><span class="bd-hint-touch">Tap to scroll the full page.</span></figcaption></figure>';
+}
+
+function bdMockInit() {
+  const stage = projectCase.querySelector('button.bd-mock-stage');
+  if (!stage) return;
+  const page = stage.querySelector('.bd-mock-page');
+  let going = false;
+  const where = () => new DOMMatrixReadOnly(getComputedStyle(page).transform).m42;
+  const end = () => -page.offsetHeight * 0.8551;   // 1 - 763 / (1180 * 6428 / 1440)
+  const down = () => {
+    const left = Math.max(0, 1 - where() / (end() || -1));
+    page.style.transition = 'transform ' + (14 * left).toFixed(2) + 's linear';
+    page.style.transform = 'translateY(-85.51%)';
+    going = true;
+  };
+  const up = () => {
+    page.style.transition = 'transform 1.2s ease';
+    page.style.transform = 'translateY(0)';
+    going = false;
+  };
+  const hold = () => {
+    const y = where();
+    page.style.transition = 'none';
+    page.style.transform = 'translateY(' + y + 'px)';
+    going = false;
+  };
+  stage.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') down(); });
+  stage.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') up(); });
+  stage.addEventListener('focus', () => { if (stage.matches(':focus-visible')) down(); });
+  stage.addEventListener('blur', up);
+  stage.addEventListener('click', (e) => {
+    // a mouse is already driving it by hovering; this is touch and the keyboard
+    if (e.detail && window.matchMedia('(hover: hover)').matches) return;
+    if (going && where() > end() + 2) hold();
+    else if (where() <= end() + 2) up();
+    else down();
+  });
 }
 
 /* ---- the section bar: which section, and the phone menu --------------------
