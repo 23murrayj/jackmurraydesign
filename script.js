@@ -182,7 +182,7 @@ const projectData = {
     hero: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=c8708f6c', w: 1400, h: 1050 },
     category: 'UX/UI',
     title: 'BRADLEY PROGRAM PAGE',
-    desc: "What students will study, what it costs and how to apply, all on one page.",
+    desc: "A scannable, student-first page for Bradley’s new Graphic and UX Design major.",
     type: 'Case Study',
     year: '2026',
     role: 'UX Designer',
