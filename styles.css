@@ -389,6 +389,9 @@ picture { display: contents; }
   --body-copy: #4F4E49;   /* long-form project prose: 7.9:1 on the ground; --muted (4.72) stays for labels and captions */
   --muted: #6A6861;   /* 4.72:1 on the ground - clears AA for body text */
   --line: #CBC4B4;    /* stone - dividers, not structure */
+  /* the phone menu: its surface and the dim over the page behind it */
+  --drawer: var(--white);
+  --scrim: rgba(26, 26, 24, .45);
   /* fixed grey for de-emphasized text specifically on the fixed --ink
      slabs (about section, footer-adjacent chrome) — parallels the
      ink/paper convention above since those surfaces don't flip with
@@ -506,6 +509,9 @@ picture { display: contents; }
   --body-copy: #BDBBC4;   /* dark counterpart, 10.2:1 on the near-black ground */
   --muted: #9C9AA3;   /* 6.78:1 on the near-black ground */
   --line: #33333D;
+  /* one step lighter than the page, so the drawer reads as a layer */
+  --drawer: #1B1B22;
+  --scrim: rgba(10, 10, 12, .55);
   /* light tint on the dark ground, and a touch stronger: a 7% wash that
      reads fine as dark-on-light disappears as light-on-dark */
   --chip: rgba(244, 242, 245, 0.10);
@@ -1010,7 +1016,9 @@ a { color: inherit; text-decoration: none; }
    conflating the two is what made the title bars wrong between 761 and 900. */
 @media (max-width: 760px) {
   .sk-links { display: none; }
-  .sk-burger { display: block; margin-left: 14px; }
+  .sk-burger { display: block; }
+  /* language and theme live in the menu on a phone */
+  .sk-nav-right .sk:not(.sk-burger) { display: none; }
   /* nav chrome goes to the 44px touch target */
   .sk-sq { width: 44px; height: 44px; }
   .sk-switch { height: 44px; }
@@ -1343,7 +1351,7 @@ body.is-loading { overflow: hidden; }
 .theme-switch:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
 
 .nav-toggle {
-  display: none; flex-direction: column; justify-content: center; gap: 5px;
+  display: none; flex-direction: column; justify-content: center; align-items: center; gap: 6px;
   width: 40px; height: 40px;
   background: none; border: none; cursor: pointer;
   position: relative; z-index: 210;
@@ -1353,66 +1361,8 @@ body.is-loading { overflow: hidden; }
   /* background deliberately NOT transitioned — it swaps between the
      nav-bar and drawer contexts, and easing it makes the X fade through
      the drawer's own color on the way */
-  transition: transform .3s ease, opacity .3s ease;
 }
-.nav-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-.nav-toggle.open span:nth-child(2) { opacity: 0; }
-.nav-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-/* once open, the X sits ON TOP of the drawer, whose background is also
-   var(--black) — leaving the bars black made the only close control
-   invisible (1:1 contrast) in both light and dark mode. --white is the
-   drawer's own text color, so it stays correct when the theme flips. */
-.nav-toggle.open span { background: var(--white); }
-
-.nav-overlay {
-  position: fixed; inset: 0; z-index: 150;
-  background: rgba(0,0,0,0.4);
-  opacity: 0; pointer-events: none;
-  transition: opacity .3s ease;
-}
-.nav-overlay.open { opacity: 1; pointer-events: auto; }
-
-@media (max-width: 760px) {
-  .nav-links {
-    position: fixed; top: 0; right: 0;
-    height: 100vh;
-    /* 78vw covered four fifths of the screen for three links and left the
-       page behind it as a sliver, which reads as a takeover rather than a
-       menu. 64vw still clears the links comfortably and leaves enough of the
-       page visible to make tapping outside an obvious way back. */
-    width: min(64vw, 280px);
-    flex-direction: column; justify-content: center;
-    gap: 30px;
-    background: var(--black);
-    /* a fixed inset, not 12vw: inside a drawer that is itself a fraction of
-       the viewport, a viewport-relative pad shrinks the usable width twice */
-    padding: 0 30px;
-    transform: translateX(100%);
-    transition: transform .45s cubic-bezier(.2,.8,.2,1);
-    z-index: 200;
-  }
-  .nav-links.open { transform: translateX(0); }
-  /* 27px tall was well under the 44px touch guideline */
-  .nav-links a { color: var(--white); font-size: 1.1rem; padding: 10px 0; min-height: 44px;
-                 display: flex; align-items: center; }
-  .nav-links a::after { background: var(--white); }
-  .nav-toggle {
-    display: flex;
-    /* The hamburger is a different kind of control from the three beside it:
-       those change a setting in place, this one opens a drawer over the page.
-       At the shared gap it read as a fourth toggle in the same group and sat
-       uncomfortably close to the theme button. The extra inset separates the
-       two groups without needing a rule or a divider between them. */
-    margin-left: 14px;
-  }
-  /* nav chrome sat at 40px, just under the 44px touch-target guideline */
-  .nav-toggle { width: 44px; height: 44px; }
-  /* .lang-toggle gets the same treatment, but its base rule is defined far
-     below this point and at equal specificity, so an override here would
-     lose the cascade. It lives next to that rule instead - see the note
-     there. This is why the language button sat at 40px while the two
-     controls beside it were 44. */
-}
+/* the drawer itself is SECTION 26 */
 
 /* ------------------------------------------------------------------------
    SECTION 09 · HERO
@@ -7167,3 +7117,144 @@ html { font-synthesis: none; }
 /* Case-study body text: no one-word last lines at any width. The strings carry
    a few non-breaking spaces tuned for one face; this covers the rest. */
 .project-detail.is-case :is(.cs-prose, .cs-prose-p, .cs-defs dd, .cs-card-b, .cs-step-txt, .cs-meta-v, .cs-lede) { text-wrap: pretty; }
+
+/* ==========================================================================
+   SECTION 26 · THE PHONE MENU
+   A 300px drawer from the right, built to Jack's mock. The menu button sits
+   above it and turns into the close cross.
+   ========================================================================== */
+.pm, .pm-scrim { display: none; }
+@media (max-width: 760px) {
+  .nav-right .lang-control { display: none; }
+  /* 48px to tap; the negative margin keeps the bar the height it was */
+  .nav-toggle { display: flex; width: 48px; height: 48px; margin: -2px; }
+  /* two beats: the outer lines meet, then turn. Closing runs it backwards. */
+  .nav-toggle span {
+    transition: rotate .13s ease, translate .12s ease .13s, opacity .12s ease .13s;
+  }
+  .nav-toggle.open span {
+    transition: translate .12s ease, opacity .12s ease, rotate .13s ease .12s;
+  }
+  .nav-toggle.open span:nth-child(1) { translate: 0 9px; rotate: 45deg; }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { translate: 0 -9px; rotate: -45deg; }
+
+  html.menu-open { overflow: hidden; }
+
+  .pm-scrim {
+    display: block; position: fixed; inset: 0; z-index: 150;
+    background: var(--scrim); touch-action: none;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  }
+  .pm-scrim.open { opacity: 1; pointer-events: auto; }
+
+  .pm {
+    display: flex; flex-direction: column;
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 200;
+    width: 300px; max-width: calc(100% - 48px);
+    padding-top: 96px;   /* the close cross sits in this */
+    background: var(--drawer); color: var(--black);
+    border-left: 3px solid var(--black);
+    box-shadow: -12px 0 30px rgba(0, 0, 0, .18);
+    touch-action: pan-y;
+    transform: translateX(100%); visibility: hidden;
+    transition: transform .2s cubic-bezier(.2,.8,.2,1), visibility 0s linear .2s;
+  }
+  .pm.open {
+    transform: none; visibility: visible;
+    transition: transform .25s cubic-bezier(.2,.8,.2,1);
+  }
+  .pm-scroll {
+    flex: 1; display: flex; flex-direction: column;
+    overflow-y: auto; overscroll-behavior: contain;
+    padding: 0 20px calc(23px + env(safe-area-inset-bottom));
+  }
+  .pm-scroll > * { flex: none; }
+
+  .pm .nav-links { display: flex; flex-direction: column; gap: 0; counter-reset: pm; }
+  .pm .nav-links a {
+    display: flex; align-items: center; height: 64px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--ff-display); font-weight: 400; font-size: 28px; letter-spacing: 0;
+    color: var(--black); counter-increment: pm;
+    opacity: 0; transform: translateX(8px);
+    transition: opacity .15s ease, transform .15s ease;
+  }
+  .pm.open .nav-links a { opacity: 1; transform: none; transition-delay: .25s; }
+  .pm.open .nav-links a:nth-child(2) { transition-delay: .28s; }
+  .pm.open .nav-links a:nth-child(3) { transition-delay: .31s; }
+  .pm .nav-links a::before {
+    content: counter(pm, decimal-leading-zero);
+    content: counter(pm, decimal-leading-zero) / "";   /* not read aloud */
+    width: 34px; flex: none;
+    font-family: var(--ff-body); font-weight: 700; font-size: 12px; color: var(--muted);
+  }
+  .pm .nav-links a::after { content: none; }
+  .pm .nav-links a[aria-current] { color: var(--accent-ink); }
+
+  .pm-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-height: 60px; border-top: 1px solid var(--line);
+  }
+  .pm-row-first { margin-top: 26px; }
+  .pm-label { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--muted); }
+  .pm-lang {
+    display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 0 0 12px;
+    background: none; border: 0; cursor: pointer;
+    font: 700 15px var(--ff-body); color: var(--black);
+  }
+  .pm-caret { font-size: 9px; transition: rotate .2s ease; }
+  .pm-lang[aria-expanded="true"] .pm-caret { rotate: 180deg; }
+
+  .pm-list {
+    display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
+    transition: grid-template-rows .2s ease, opacity .2s ease, visibility 0s linear .2s;
+  }
+  .pm-list.open {
+    grid-template-rows: 1fr; opacity: 1; visibility: visible;
+    transition: grid-template-rows .2s ease, opacity .2s ease;
+  }
+  .pm-list-inner { min-height: 0; overflow: hidden; }
+  .pm-list .lang-option {
+    display: flex; width: 100%; height: 48px; padding: 0 8px 0 14px;
+    border: 0; border-left: 3px solid transparent; background: none;
+    font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--black);
+  }
+  .pm-list .lang-option:first-child { margin-top: 4px; }
+  .pm-list .lang-option:last-child { margin-bottom: 8px; }
+  .pm-list .lang-option.active {
+    font-weight: 700; border-left-color: var(--accent-ink);
+    background: color-mix(in srgb, var(--black) 8%, transparent);
+  }
+  .pm-list .lang-option.active::after { content: '✓'; color: var(--accent-ink); }
+
+  .pm .theme-switch { --sw-h: 48px; }
+  .pm .theme-switch::after { content: none; }   /* no tooltip in here */
+
+  .pm-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: auto; padding-top: 24px;
+  }
+  .pm-email { min-width: 0; overflow-wrap: anywhere; font-size: 15px; font-weight: 700; user-select: text; }
+  .pm-copy {
+    position: relative; flex: none; height: 34px; padding: 0 10px;
+    background: none; border: 2px solid var(--black); cursor: pointer;
+    font: 700 11px var(--ff-body); letter-spacing: 1.5px; color: var(--black);
+  }
+  .pm-copy::after { content: ''; position: absolute; inset: -9px -2px; }
+  .pm-copy:focus-visible, .pm-lang:focus-visible, .pm-list .lang-option:focus-visible,
+  .pm .nav-links a:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: -3px; }
+
+  html[lang="ja"] .pm .nav-links a { font-weight: 900; }
+  html[lang="ja"] .pm-label, html[lang="ja"] .pm-copy { letter-spacing: 0; }
+}
+
+/* a short fade and nothing else; the !important outranks the global rule
+   that would cut the fade to nothing too */
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .nav .pm { transform: none; opacity: 0; transition: opacity .15s ease, visibility 0s linear .15s !important; }
+  .nav .pm.open { opacity: 1; transition: opacity .15s ease !important; }
+  .nav .pm-scrim { transition: opacity .15s ease !important; }
+  .nav .pm .nav-links a { opacity: 1; transform: none; transition: none !important; }
+  .nav .nav-toggle span { transition: none !important; }
+}

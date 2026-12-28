@@ -4855,6 +4855,17 @@ ones and 64% of the maskable ones (inside Android's 80% safe circle). No
 alpha. **The SVG is the tab icon only**; it is not listed in the manifest,
 because it runs nearly edge to edge.
 
+## The phone menu (2026-12-28)
+
+At 760px and down the header is the JM logo and the menu button only. A 300px
+drawer (`.pm`, styles.css SECTION 26, script.js SECTION 11) holds the links,
+a language accordion, the theme switch and the email, built to Jack's mock
+(`~/Desktop/phone-menu/`). It replaces the old `.nav-links` drawer and the
+header language popup on phones, so older notes about either are history.
+`#navLinks` and `#themeToggle` are MOVED into the drawer by `placeMenuParts`,
+never duplicated, and the email is copied from the contact section. The menu
+button is the close button, which is why the drawer is not on `dialogStack`.
+
 ## Body face: IBM Plex Sans (2026-12-23)
 
 Space Grotesk and the font switcher are gone. Skeleton widths re-measured in

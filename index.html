@@ -236,7 +236,7 @@
      visit otherwise. -->
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/archivo-black-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=0c327892">
+<link rel="stylesheet" href="/styles.css?v=b7318f95">
 
 <!-- Fourteen blocks on this page carry .reveal, which starts them at
      opacity: 0 and waits for JavaScript to add .in-view as they scroll into
@@ -414,10 +414,42 @@
         <span class="theme-switch-knob"></span>
       </span>
     </button>
-    <button class="nav-toggle" id="navToggle" data-i18n-aria="nav.aria.menu" aria-label="menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+    <button class="nav-toggle" id="navToggle" data-i18n-aria="nav.aria.open" aria-label="Open menu" aria-controls="phoneMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+
+  <!-- THE PHONE MENU (760px and down). The links and the theme switch are
+       MOVED in here by script.js rather than written twice, so there is one
+       set of each. The email is copied from the contact section for the same
+       reason. Inside <nav> so the menu button can stay on top of the drawer
+       and become its close button. -->
+  <div class="pm-scrim" id="navOverlay"></div>
+  <div class="pm" id="phoneMenu" role="dialog" data-i18n-aria="menu.label" aria-label="Menu" inert>
+    <div class="pm-scroll">
+      <div id="pmLinks"></div>
+      <div class="pm-row pm-row-first">
+        <span class="pm-label" data-i18n="menu.language">LANGUAGE</span>
+        <button class="pm-lang" id="pmLang" type="button" aria-expanded="false" aria-controls="pmList"><span id="pmLangName">English</span><span class="pm-caret" aria-hidden="true">▼</span></button>
+      </div>
+      <div class="pm-list" id="pmList">
+        <div class="pm-list-inner">
+          <button class="lang-option" data-lang="en" type="button" lang="en">English</button>
+          <button class="lang-option" data-lang="es" type="button" lang="es">Español</button>
+          <button class="lang-option" data-lang="ja" type="button" lang="ja">日本語</button>
+          <button class="lang-option" data-lang="it" type="button" lang="it">Italiano</button>
+        </div>
+      </div>
+      <div class="pm-row">
+        <span class="pm-label" id="pmThemeLabel" data-i18n="menu.light">LIGHT MODE</span>
+        <span id="pmTheme"></span>
+      </div>
+      <div class="pm-foot">
+        <span class="pm-email" id="pmEmail"></span>
+        <button class="pm-copy" id="pmCopy" type="button" data-i18n="contact.copy">COPY</button>
+      </div>
+      <p class="sr-only" id="pmStatus" aria-live="polite"></p>
+    </div>
   </div>
 </nav>
-<div class="nav-overlay" id="navOverlay"></div>
 
 
 <!-- MAIN LANDMARK — also the skip-link target. tabindex="-1" lets it
@@ -1175,7 +1207,7 @@
 
 <!-- i18n.js must load first: script.js reads window.I18N when it builds
      the typewriter and the magnetic headline -->
-<script src="/i18n.js?v=23e86df8"></script>
-<script src="/script.js?v=737e08e9"></script>
+<script src="/i18n.js?v=42aa86e2"></script>
+<script src="/script.js?v=414a311b"></script>
 </body>
 </html>

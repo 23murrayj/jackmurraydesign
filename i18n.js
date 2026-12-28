@@ -46,7 +46,12 @@
       'nav.about': 'ABOUT',
       'nav.contact': 'CONTACT',
       'nav.aria.theme': 'Dark / light mode',
-      'nav.aria.menu': 'menu',
+      'nav.aria.open': 'Open menu',
+      'nav.aria.close': 'Close menu',
+      'menu.label': 'Menu',
+      'menu.language': 'LANGUAGE',
+      'menu.light': 'LIGHT MODE',
+      'menu.dark': 'DARK MODE',
       'nav.aria.language': 'Choose language',
 
 
@@ -332,7 +337,12 @@
       'nav.about': 'SOBRE MÍ',
       'nav.contact': 'CONTACTO',
       'nav.aria.theme': 'Modo oscuro / claro',
-      'nav.aria.menu': 'menú',
+      'nav.aria.open': 'Abrir menú',
+      'nav.aria.close': 'Cerrar menú',
+      'menu.label': 'Menú',
+      'menu.language': 'IDIOMA',
+      'menu.light': 'MODO CLARO',
+      'menu.dark': 'MODO OSCURO',
       'nav.aria.language': 'Elegir idioma',
 
 
@@ -616,7 +626,12 @@
       'nav.about': 'プロフィール',
       'nav.contact': 'お問い合わせ',
       'nav.aria.theme': 'ダーク / ライトモード',
-      'nav.aria.menu': 'メニュー',
+      'nav.aria.open': 'メニューを開く',
+      'nav.aria.close': 'メニューを閉じる',
+      'menu.label': 'メニュー',
+      'menu.language': '言語',
+      'menu.light': 'ライトモード',
+      'menu.dark': 'ダークモード',
       'nav.aria.language': '言語を選択',
 
 
@@ -850,7 +865,7 @@
       'contact.statement': 'こんにちは！',
       'contact.copy': 'コピー',
       'contact.resume': '履歴書',
-      'contact.copied': 'コピーしました ✓',
+      'contact.copied': 'コピー済み ✓',
 
       'form.name': 'お名前',
       'form.email': 'メールアドレス',
@@ -900,7 +915,12 @@
       'nav.about': 'CHI SONO',
       'nav.contact': 'CONTATTI',
       'nav.aria.theme': 'Modalità scura / chiara',
-      'nav.aria.menu': 'menu',
+      'nav.aria.open': 'Apri il menu',
+      'nav.aria.close': 'Chiudi il menu',
+      'menu.label': 'Menu',
+      'menu.language': 'LINGUA',
+      'menu.light': 'TEMA CHIARO',
+      'menu.dark': 'TEMA SCURO',
       'nav.aria.language': 'Scegli la lingua',
 
 

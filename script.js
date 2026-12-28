@@ -58,7 +58,9 @@ const T = {
     const v = window.I18N ? window.I18N.t(k) : null;
     return Array.isArray(v) ? v : [];
   },
-  onChange: (fn) => { if (window.I18N) window.I18N.onChange(fn); }
+  onChange: (fn) => { if (window.I18N) window.I18N.onChange(fn); },
+  get lang() { return window.I18N ? window.I18N.lang : 'en'; },
+  set: (l) => { if (window.I18N) window.I18N.set(l); }
 };
 
 // Reloads were coming back part-way down the page. The browser restores the
@@ -2970,39 +2972,195 @@ if (heroNameEl && !prefersReducedMotion) {
    SECTION 11 · NAVIGATION
    Mobile drawer + the scrolled state.
    ------------------------------------------------------------------------ */
+/* THE PHONE MENU: a 300px drawer at 760px and down. There is ONE list of
+   links and ONE theme switch; placeMenuParts moves both into the drawer on a
+   phone and back to the nav bar above that. The menu button stays put and is
+   the close button, so the drawer is not a dialogStack dialog: its Tab loop
+   below has to include a control that sits outside it. */
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 const navOverlay = document.getElementById('navOverlay');
+const phoneMenu = document.getElementById('phoneMenu');
+const pmList = document.getElementById('pmList');
+const pmLang = document.getElementById('pmLang');
+const pmCopy = document.getElementById('pmCopy');
+const pmStatus = document.getElementById('pmStatus');
+const pmThemeSwitch = document.getElementById('themeToggle');
+const navRight = navToggle.parentElement;
+const mobileNavMQ = window.matchMedia('(max-width: 760px)');
+let menuInerted = [];
+
+const menuIsOpen = () => phoneMenu.classList.contains('open');
+
+function placeMenuParts() {
+  if (mobileNavMQ.matches) {
+    if (navLinks.parentElement.id !== 'pmLinks') document.getElementById('pmLinks').appendChild(navLinks);
+    if (pmThemeSwitch.parentElement.id !== 'pmTheme') document.getElementById('pmTheme').appendChild(pmThemeSwitch);
+  } else if (navLinks.parentElement.id === 'pmLinks') {
+    if (menuIsOpen()) closeMobileNav();
+    navRight.parentElement.insertBefore(navLinks, navRight);
+    navRight.insertBefore(pmThemeSwitch, navToggle);
+  }
+}
+
+function labelMenuButton(open) {
+  const key = open ? 'nav.aria.close' : 'nav.aria.open';
+  navToggle.setAttribute('data-i18n-aria', key);
+  navToggle.setAttribute('aria-label', T.t(key));
+}
+
+/* which of the three the visitor is in: the last section whose top has
+   passed the middle of the screen */
+function markCurrentLink() {
+  let current = null;
+  ['work', 'about', 'contact'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= window.innerHeight / 2) current = id;
+  });
+  // the last section can be too short to reach the middle
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact';
+  navLinks.querySelectorAll('a').forEach((a) => {
+    if (a.getAttribute('href') === '#' + current) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
+  });
+}
+
+function setLangList(open) {
+  pmList.classList.toggle('open', open);
+  pmLang.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
 
 function openMobileNav() {
-  // the open/closed state was carried entirely by a class, so the control
-  // announced itself as the same thing whether the drawer was open or shut
+  markCurrentLink();
   navToggle.setAttribute('aria-expanded', 'true');
   navToggle.classList.add('open');
-  navLinks.classList.add('open');
+  phoneMenu.classList.add('open');
   navOverlay.classList.add('open');
-  document.body.style.overflow = 'hidden';
-  syncNavDrawerInert();
-  const first = navLinks.querySelector('a');
-  if (first) first.focus();
+  // on <html>: body's overflow does not reach the viewport here, because
+  // html carries its own overflow-x
+  document.documentElement.classList.add('menu-open');
+  // everything behind the drawer goes inert; only what was not already is
+  // remembered, so closing cannot wake a panel that should stay shut
+  menuInerted = [...document.body.children, ...document.getElementById('nav').children]
+    .filter((el) => el.id !== 'nav' && el !== phoneMenu && el !== navOverlay
+      && el !== navRight && el.tagName !== 'SCRIPT' && !el.inert);
+  menuInerted.forEach((el) => { el.inert = true; });
+  phoneMenu.inert = false;
+  labelMenuButton(true);
+  navLinks.querySelector('a')?.focus({ preventScroll: true });
 }
+
 function closeMobileNav() {
-  const hadFocusInside = navLinks.contains(document.activeElement);
+  if (!menuIsOpen()) return;
+  const hadFocusInside = phoneMenu.contains(document.activeElement);
   navToggle.setAttribute('aria-expanded', 'false');
   navToggle.classList.remove('open');
-  navLinks.classList.remove('open');
+  phoneMenu.classList.remove('open');
   navOverlay.classList.remove('open');
-  document.body.style.overflow = '';
-  syncNavDrawerInert();
-  // inert on the drawer would otherwise drop focus to <body>, stranding
-  // the keyboard user at the top of the document
-  if (hadFocusInside) navToggle.focus();
+  document.documentElement.classList.remove('menu-open');
+  menuInerted.forEach((el) => { el.inert = false; });
+  menuInerted = [];
+  phoneMenu.inert = true;
+  phoneMenu.style.transform = navOverlay.style.opacity = '';
+  setLangList(false);
+  labelMenuButton(false);
+  if (hadFocusInside) navToggle.focus({ preventScroll: true });
 }
-navToggle?.addEventListener('click', () => {
-  navToggle.classList.contains('open') ? closeMobileNav() : openMobileNav();
+
+navToggle.addEventListener('click', () => (menuIsOpen() ? closeMobileNav() : openMobileNav()));
+navOverlay.addEventListener('click', closeMobileNav);
+// capture, so the menu is shut and the page live again BEFORE the link's own
+// handler runs (ABOUT opens a dialog that remembers where focus was)
+phoneMenu.addEventListener('click', (e) => { if (e.target.closest('a')) closeMobileNav(); }, true);
+window.addEventListener('popstate', closeMobileNav);
+
+document.addEventListener('keydown', (e) => {
+  if (!menuIsOpen()) return;
+  if (e.key === 'Escape') { closeMobileNav(); navToggle.focus(); return; }
+  if (e.key !== 'Tab') return;
+  const f = [navToggle, ...focusablesIn(phoneMenu)
+    .filter((el) => !el.closest('.pm-list:not(.open)'))];
+  const i = f.indexOf(document.activeElement);
+  e.preventDefault();
+  f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
 });
-navOverlay?.addEventListener('click', closeMobileNav);
-navLinks?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMobileNav));
+
+/* swipe the drawer away to the right: it follows the finger, and past 70px
+   it closes */
+let swipe = null;
+phoneMenu.addEventListener('touchstart', (e) => {
+  const t = e.touches[0];
+  swipe = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, dx: 0, on: false } : null;
+}, { passive: true });
+phoneMenu.addEventListener('touchmove', (e) => {
+  if (!swipe) return;
+  const t = e.touches[0];
+  const dx = t.clientX - swipe.x;
+  const dy = t.clientY - swipe.y;
+  if (!swipe.on) {
+    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { swipe = null; return; }
+    if (dx < 10) return;
+    swipe.on = true;
+  }
+  swipe.dx = Math.max(0, dx);
+  if (prefersReducedMotion) return;
+  phoneMenu.style.transition = navOverlay.style.transition = 'none';
+  phoneMenu.style.transform = 'translateX(' + swipe.dx + 'px)';
+  navOverlay.style.opacity = String(1 - swipe.dx / phoneMenu.offsetWidth);
+}, { passive: true });
+const endSwipe = () => {
+  if (!swipe) return;
+  const far = swipe.dx > 70;
+  swipe = null;
+  phoneMenu.style.transition = navOverlay.style.transition = '';
+  if (far) closeMobileNav();
+  else phoneMenu.style.transform = navOverlay.style.opacity = '';
+};
+phoneMenu.addEventListener('touchend', endSwipe);
+phoneMenu.addEventListener('touchcancel', endSwipe);
+
+// the rows: language, theme label, email
+const showLangName = () => {
+  const b = pmList.querySelector('[data-lang="' + T.lang + '"]');
+  document.getElementById('pmLangName').textContent = b ? b.textContent : '';
+};
+showLangName();
+T.onChange(showLangName);
+pmLang.addEventListener('click', () => setLangList(!pmList.classList.contains('open')));
+pmList.querySelectorAll('.lang-option').forEach((b) => b.addEventListener('click', () => {
+  T.set(b.dataset.lang);
+  setLangList(false);
+  pmLang.focus({ preventScroll: true });
+}));
+const showThemeLabel = () => {
+  const key = document.documentElement.getAttribute('data-theme') === 'dark' ? 'menu.dark' : 'menu.light';
+  const el = document.getElementById('pmThemeLabel');
+  el.setAttribute('data-i18n', key);
+  el.textContent = T.t(key);
+};
+showThemeLabel();
+document.addEventListener('themechange', showThemeLabel);
+document.getElementById('pmEmail').textContent =
+  document.getElementById('contactEmailText').textContent.trim();
+let pmCopyTimer = 0;
+pmCopy.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(document.getElementById('pmEmail').textContent);
+  } catch (err) {
+    return;   // no clipboard: say nothing rather than claim a copy
+  }
+  pmCopy.textContent = pmStatus.textContent = T.t('contact.copied');
+  clearTimeout(pmCopyTimer);
+  pmCopyTimer = setTimeout(() => {
+    pmCopy.textContent = T.t('contact.copy');
+    pmStatus.textContent = '';
+  }, 2000);
+});
+
+mobileNavMQ.addEventListener('change', placeMenuParts);
+// belt and braces: a missed change event would strand the desktop links
+window.addEventListener('resize', placeMenuParts);
+placeMenuParts();
 
 // nav background on scroll past hero
 const nav = document.getElementById('nav');
@@ -5013,24 +5171,10 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// The drawer shares #navLinks with the desktop nav, so it can only be inert
-// at the breakpoint where it's actually an off-canvas panel — inerting it on
-// desktop would kill the main navigation.
-const mobileNavMQ = window.matchMedia('(max-width: 760px)');
-function syncNavDrawerInert() {
-  if (!navLinks) return;
-  setInert(navLinks, mobileNavMQ.matches && !navLinks.classList.contains('open'));
-}
-mobileNavMQ.addEventListener('change', syncNavDrawerInert);
-// belt and braces: a missed change event would leave the DESKTOP nav inert,
-// i.e. no keyboard navigation at all. Cheap to re-check on resize too.
-window.addEventListener('resize', syncNavDrawerInert);
-
 // starting state: every closed panel out of the tab order
 setInert(projectOverlay, true);
 setInert(aboutOverlay, true);
 setInert(stickerTray, true);
-syncNavDrawerInert();
 
 /* ==========================================================================
    LIGHTBOX — click-to-zoom for project media
