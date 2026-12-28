@@ -6864,6 +6864,8 @@ button.bd-link { padding: 0; background: none; border: 0; font: inherit; font-we
 .bd-intro .cs-brief { margin: 0; }
 @media (max-width: 1100px) { .bd-intro { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
 .bd-phones { margin: 0; background: #E5E5E7; border: 3px solid var(--black); }
+/* the phones are cut out, and need their own ground on the dark lightbox too */
+.lightbox-img[src*="/phones.webp"] { background: #E5E5E7; }
 .project-detail .bd-phones img { display: block; width: 100%; height: auto; }
 
 /* ---- before and after ---- */

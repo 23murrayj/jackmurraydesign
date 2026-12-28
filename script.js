@@ -1823,7 +1823,7 @@ function renderBradleyStudy(data) {
 
   const phone = bdSec('phone',
     '<p class="bd-lede">Our team only designed for desktop. I picked three key sections and worked out how each one fits on a small screen.</p>'
-    + '<figure class="bd-phones"><img src="/assets/projects/bradley-redesign/phones.webp?v=9a84fe81" width="2400" height="1600" loading="lazy" decoding="async" alt="Three phone screens from my redesign: the program header with Apply Today and Plan Your Visit, the cost section led by the $24,703 average after aid, and the three steps to apply."></figure>'
+    + '<figure class="bd-phones"><img data-full="/assets/projects/bradley-redesign/phones.webp?v=9a84fe81" src="/assets/projects/bradley-redesign/phones.webp?v=9a84fe81" width="2400" height="1600" loading="lazy" decoding="async" alt="Three phone screens from my redesign: the program header with Apply Today and Plan Your Visit, the cost section led by the $24,703 average after aid, and the three steps to apply."></figure>'
     + '<ul class="bd-phone-caps"><li><strong>Hero.</strong> I took out the white card so the title has more room.</li>'
     + '<li><strong>Cost.</strong> The price after aid gets the most space.</li>'
     + '<li><strong>Apply.</strong> The same three steps, with both buttons at the bottom.</li></ul>');
@@ -1897,7 +1897,8 @@ function bdMock() {
     + layer('bd-mock-phone', src('phone'), 732, 1355)
     + '</button><figcaption>'
     + (prefersReducedMotion ? '' : '<span class="bd-hint-hover">Hover to scroll</span><span class="bd-hint-touch">Tap to scroll</span>')
-    + '<button type="button" class="bd-link" data-bd-open>View the full page <span aria-hidden="true">↗</span></button></figcaption></figure>';
+    + '<button type="button" class="bd-link" data-bd-open>View the full page <span aria-hidden="true">↗</span></button>'
+    + '<button type="button" class="bd-link" data-bd-phones>View the phone screens <span aria-hidden="true">↗</span></button></figcaption></figure>';
 }
 
 function bdMockInit() {
@@ -1906,6 +1907,9 @@ function bdMockInit() {
      view and focus return are the ones every other picture here has */
   const open = () => openLightbox(projectCase.querySelector('.bd-ver img[data-full*="redesign-full"]'));
   projectCase.querySelector('[data-bd-open]')?.addEventListener('click', open);
+  // the phone in the mockup opens the three phone screens, for a mouse or a finger
+  const openPhones = () => openLightbox(projectCase.querySelector('.bd-phones img'));
+  projectCase.querySelector('[data-bd-phones]')?.addEventListener('click', openPhones);
   if (!stage) return;
   const page = stage.querySelector('.bd-mock-page');
   let going = false;
@@ -1914,7 +1918,7 @@ function bdMockInit() {
   const down = () => {
     if (prefersReducedMotion) return;
     const left = Math.max(0, 1 - where() / (end() || -1));
-    page.style.transition = 'transform ' + (14 * left).toFixed(2) + 's linear';
+    page.style.transition = 'transform ' + (18 * left).toFixed(2) + 's linear';
     page.style.transform = 'translateY(-85.51%)';
     going = true;
   };
@@ -1934,6 +1938,7 @@ function bdMockInit() {
   stage.addEventListener('focus', () => { if (stage.matches(':focus-visible')) down(); });
   stage.addEventListener('blur', up);
   stage.addEventListener('click', (e) => {
+    if (e.target.closest('.bd-mock-phone')) { openPhones(); return; }
     /* a mouse (which has already scrolled it by hovering) and the keyboard
        open the full page; a finger starts and stops the scroll */
     if (prefersReducedMotion || !e.detail || window.matchMedia('(hover: hover)').matches) { open(); return; }
