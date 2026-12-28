@@ -7128,16 +7128,14 @@ html { font-synthesis: none; }
   .nav-right .lang-control { display: none; }
   /* 48px to tap; the negative margin keeps the bar the height it was */
   .nav-toggle { display: flex; width: 48px; height: 48px; margin: -2px; }
-  /* two beats: the outer lines meet, then turn. Closing runs it backwards. */
+  /* ONE movement, on one property and one curve. It was two beats (meet,
+     then turn), and the stop between them read as a stutter. */
   .nav-toggle span {
-    transition: rotate .13s ease, translate .12s ease .13s, opacity .12s ease .13s;
+    transition: transform .25s cubic-bezier(.4, 0, .2, 1), opacity .15s ease;
   }
-  .nav-toggle.open span {
-    transition: translate .12s ease, opacity .12s ease, rotate .13s ease .12s;
-  }
-  .nav-toggle.open span:nth-child(1) { translate: 0 9px; rotate: 45deg; }
+  .nav-toggle.open span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
   .nav-toggle.open span:nth-child(2) { opacity: 0; }
-  .nav-toggle.open span:nth-child(3) { translate: 0 -9px; rotate: -45deg; }
+  .nav-toggle.open span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
 
   html.menu-open { overflow: hidden; }
 
@@ -7177,12 +7175,7 @@ html { font-synthesis: none; }
     border-bottom: 1px solid var(--line);
     font-family: var(--ff-display); font-weight: 400; font-size: 28px; letter-spacing: 0;
     color: var(--black); counter-increment: pm;
-    opacity: 0; transform: translateX(8px);
-    transition: opacity .15s ease, transform .15s ease;
   }
-  .pm.open .nav-links a { opacity: 1; transform: none; transition-delay: .25s; }
-  .pm.open .nav-links a:nth-child(2) { transition-delay: .28s; }
-  .pm.open .nav-links a:nth-child(3) { transition-delay: .31s; }
   .pm .nav-links a::before {
     content: counter(pm, decimal-leading-zero);
     content: counter(pm, decimal-leading-zero) / "";   /* not read aloud */
@@ -7255,6 +7248,5 @@ html { font-synthesis: none; }
   .nav .pm { transform: none; opacity: 0; transition: opacity .15s ease, visibility 0s linear .15s !important; }
   .nav .pm.open { opacity: 1; transition: opacity .15s ease !important; }
   .nav .pm-scrim { transition: opacity .15s ease !important; }
-  .nav .pm .nav-links a { opacity: 1; transform: none; transition: none !important; }
   .nav .nav-toggle span { transition: none !important; }
 }
