@@ -5259,15 +5259,10 @@ body.is-loading { overflow: hidden; }
    rather than more statement; the size already separates them. */
 .about-hook {
   font-size: clamp(1.1rem, 1.6vw, 1.38rem);
-  /* 700 is what 600 was already rendering as - only 400/500/700 are loaded */
-  font-weight: 700; line-height: 1.4;
+  font-weight: 500; line-height: 1.4;
   color: var(--paper);
-  /* 50ch, not 44. The two sentences now sit on a line each, and at 44ch the
-     second one overran by a hair - it broke after "crucial for" and left
-     "design." alone on a 92px third line, which is the exact rag the break
-     was added to remove. Measured in ch so it tracks the clamped font size
-     rather than fixing a pixel width that only works at one viewport. */
-  max-width: 50ch;
+  /* no measure cap: the <br> sets the two sentences and each should hold one
+     line. A 50ch cap broke the second one on a Mac. */
   margin-bottom: 24px;
   text-wrap: pretty;
   /* A rule down the side so it is structurally a pull-quote rather than a
