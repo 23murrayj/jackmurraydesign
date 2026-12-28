@@ -1664,7 +1664,7 @@ function renderBradleyStudy(data) {
     ['The answers are a click away', 'Classes sit behind one button, and cost is a Scholarships link in the sidebar.', [1.3, 67.8, 66, 18.8]],
   ];
   const problem = bdSec('problem',
-    '<p class="bd-lede">This is the page Bradley has now. A high school senior can’t see their classes or what they’d pay without leaving it.</p>'
+    '<p class="bd-lede">The page Bradley has now, with three problems marked.</p>'
     + '<div class="bd-audit"><div class="bd-shot">' + bdFig('original', 'The original program page with three areas outlined and numbered')
       + issues.map((s, i) => '<span class="bd-mark" aria-hidden="true" style="left:' + s[2][0] + '%;top:' + s[2][1] + '%;width:' + s[2][2] + '%;height:' + s[2][3] + '%"><b>' + (i + 1) + '</b></span>').join('')
     + '</div><div class="bd-audit-side"><ol class="bd-issues">'
@@ -1688,7 +1688,6 @@ function renderBradleyStudy(data) {
     '<p class="bd-lede">We surveyed first-year Bradley students who had just finished their college search. Only five answered, so I used the results as a starting point.</p>'
     + '<p class="bd-highlight">I didn’t expect cost to belong on a program page, but all five students said they compared it.</p>'
     + '<ul class="bd-stats">' + told.map((r) => '<li><p class="bd-stat"><strong>' + r[0] + '</strong> of 5</p>' + '<p class="bd-said">' + r[1] + '</p><p class="bd-did"><span aria-hidden="true">→ </span>' + r[2] + '</p></li>').join('') + '</ul>'
-    + '<blockquote class="cs-quote bd-close">A website probably won’t be why someone picks Bradley, but it shouldn’t get in their way.</blockquote>'
     + '<div class="bd-group"><h4 class="bd-h4">What other schools did well</h4>'
     + '<p class="bd-lede">We compared university websites in nine categories and voted on a winner in each. Three things stood out.</p></div>'
     + '<div class="bd-wins">' + wins.map((w) => '<div><h4 class="bd-h5">' + w[0] + '</h4><p>' + w[1] + '</p></div>').join('') + '</div>');
@@ -1754,7 +1753,7 @@ function renderBradleyStudy(data) {
       bdCrop([1030, 735, 370, 262], 'The original sidebar buttons: Apply, Visit, Request Information and Give', 280)],
     ['s2', 1, 'What You’ll Study section with three areas and their classes', 'Real classes come right after the hero',
       'Three areas of study with class names, then a short comparison of the BA or BS and the BFA.',
-      'Students want to know if a school has what they’re looking for, and class names show it quickly.',
+      'The journey map flagged pages that feel like every other college’s. Class names are specific to Bradley.',
       'One button to the course requirements.',
       bdCrop([14, 1372, 640, 128], 'The original Program Details heading with a single Course Requirements button', 420)],
     ['s6', 5, 'What Happens After Bradley section with three sourced numbers', 'Career numbers show their sources',
@@ -1769,7 +1768,7 @@ function renderBradleyStudy(data) {
       'A Scholarships link in the sidebar.',
       bdCrop([1037, 1214, 350, 240], 'The original sidebar links, with Scholarships outlined', 260, [8, 57, 34, 13]),
       'I made more than a dozen versions of this section and used the research to choose between them.'],
-    ['s9', 8, 'Apply to GX section with three numbered steps', 'It ends with what to do next',
+    ['s9', 8, 'Apply to GX section with three numbered steps', 'The page ends with three steps to apply',
       'Apply early by November 1, file the FAFSA, then compare your costs.',
       'The journey map showed that the application steps were unclear.',
       'An Apply button with no steps.'],
