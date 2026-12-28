@@ -4939,3 +4939,5 @@ The redesign pictures are straight cuts of his final 3x export.
 **Caterpillar is allowed on THIS project.** It was a separate class project and
 the company is an official Bradley partner the class was asked to use. The NDA
 is about `operator-coaching` only, and still stands there.
+
+**Card cover (2026-12-28):** composed from Jack's mac.png and phone.png on Bradley's light blue `#A3BFE0` (from bradley.edu's own palette), placed as in combo.png, devices about 1170 of 1400 wide so nothing reaches an edge on hover. The link preview is still combo's grey.

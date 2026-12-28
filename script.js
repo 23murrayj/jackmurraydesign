@@ -177,9 +177,9 @@ const projectData = {
   /* The case study is renderBradleyStudy (SECTION 06), pictures and copy from
      Jack's wireframe. The card cover is a placeholder made from the redesign (listed in the images file at the root). */
   'bradley-redesign': {
-    bg: '#BE2F3A',
-    thumb: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=3c314b01', w: 1400, h: 1050, small: '/assets/projects/bradley-redesign/thumb-800.jpg?v=8ed7d2a3' },
-    hero: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=3c314b01', w: 1400, h: 1050 },
+    bg: '#A3BFE0',
+    thumb: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=78773cfb', w: 1400, h: 1050, small: '/assets/projects/bradley-redesign/thumb-800.jpg?v=7d9f1f10' },
+    hero: { src: '/assets/projects/bradley-redesign/thumb.jpg?v=78773cfb', w: 1400, h: 1050 },
     category: 'UX/UI',
     title: 'BRADLEY PROGRAM PAGE',
     desc: "What students will study, what it costs and how to apply, all on one page.",
