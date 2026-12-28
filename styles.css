@@ -7142,9 +7142,11 @@ html { font-synthesis: none; }
   .pm-scrim {
     display: block; position: fixed; inset: 0; z-index: 150;
     background: var(--scrim); touch-action: none;
-    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+    /* an even curve: a fade that front-loads its darkening reads as a
+       snap, so it does not borrow the drawer's own curve */
+    opacity: 0; pointer-events: none; transition: opacity .25s ease-in-out;
   }
-  .pm-scrim.open { opacity: 1; pointer-events: auto; }
+  .pm-scrim.open { opacity: 1; pointer-events: auto; transition-duration: .3s; }
 
   .pm {
     display: flex; flex-direction: column;
