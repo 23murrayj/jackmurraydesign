@@ -1576,7 +1576,7 @@ function renderCaseStudy(data) {
    THE PATHS ARE WRITTEN OUT so tools/asset-rev.js can hash them and audit.js
    can check each file and its webp sibling exist.
    ------------------------------------------------------------------------ */
-const BD_FIGMA = 'https://www.figma.com/design/zyoOLHbmvok2YIRNlfzFAB/Sprint-6?node-id=297-284';
+const BD_FIGMA = 'https://www.figma.com/design/NCNlqbXPnflrCbrr4xNsb2/Murray_Bradley-GX-Redesign?node-id=0-1';
 
 const BD_PIC = {
   hero:     { src: '/assets/projects/bradley-redesign/redesign-hero.jpg?v=75db5a9c', w: 1440, h: 990 },
@@ -1599,7 +1599,7 @@ const BD_SECTIONS = [
   ['problem', 'The problem'], ['research', 'Research'], ['journey', 'Journey map'],
   ['team', 'Team version'], ['redesign', 'Key changes'], ['rest', 'Other sections'],
   ['phone', 'On a phone', 'Then I made it work on a phone'],
-  ['versions', 'Side by side'], ['next', 'Next steps'],
+  ['versions', 'Side by side'], ['files', 'Figma files'], ['next', 'Next steps'],
 ];
 
 /* one picture, through the site's own mediaTag (webp + jpg, width and height,
@@ -1810,8 +1810,13 @@ function renderBradleyStudy(data) {
     + ver('team', 'Team version', 'What the five of us turned in', '8,516px tall', 'The team version, full length')
     + ver('redesign', 'My redesign', 'My own rework', '6,428px tall', 'My redesign, full length')
     + '</div><div class="bd-side-words"><p class="bd-lede">All three pages at the same scale. Mine covers classes, cost and how to apply, and it’s still about a quarter shorter than the team version.</p>'
-    + '<p class="bd-hint">Select a page to read it up close.</p>'
-    + '<a class="bd-link" href="' + BD_FIGMA + '" target="_blank" rel="noopener">Open it in Figma <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div></div>');
+    + '<p class="bd-hint">Select a page to read it up close.</p></div></div>');
+
+  /* the box is empty until Jack's wide screenshots of the files go in it */
+  const files = bdSec('files',
+    '<p class="bd-lede">Wide shots of the files where I worked through the designs.</p>'
+    + '<div class="bd-blank" aria-hidden="true"></div>'
+    + '<a class="bd-link" href="' + BD_FIGMA + '" target="_blank" rel="noopener">Open it in Figma <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>');
 
   const nexts = [
     ['Test it with students', 'So far I’ve only shown it to a few people. I’d ask first-year students to find the same things on both pages, like the cost and how to apply, and see which one answers them better.'],
@@ -1865,7 +1870,7 @@ function renderBradleyStudy(data) {
       + '<button type="button" class="bd-bar-menu" aria-expanded="false" aria-controls="bdMenu" data-bd-menu-btn><span data-bd-title>The problem</span><span aria-hidden="true">▾</span></button>'
       + '<ul class="bd-menu" id="bdMenu">' + BD_SECTIONS.map((s) => '<li><a href="#bd-' + s[0] + '" data-bd-go="' + s[0] + '">' + s[1] + '</a></li>').join('') + '</ul>'
     + '</nav>'
-    + '<div class="bd-flow">' + problem + research + journey + team + redesign + rest + phone + versions + next + '</div>'
+    + '<div class="bd-flow">' + problem + research + journey + team + redesign + rest + phone + versions + files + next + '</div>'
     + '<div class="cs-foot">'
       + '<p class="cs-disclaimer">A student project at Bradley University. Bradley didn’t commission it, and it isn’t live on its website. Team: Andrew, Jessie, Caitlin, Charlie and Jack Murray.</p>'
       + nextProjectLink(data.id)

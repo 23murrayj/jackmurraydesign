@@ -6915,6 +6915,8 @@ button.bd-link { padding: 0; background: none; border: 0; font: inherit; font-we
 .bd-menu a[aria-current="true"] { color: var(--paper); font-weight: 700; box-shadow: inset 0 -4px 0 var(--accent); }
 .bd-menu a:focus-visible, .bd-bar-menu:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .bd-bar-menu { display: none; }
+/* ten names need tighter spacing to stay on one row on a small laptop */
+@media (min-width: 1001px) and (max-width: 1180px) { .bd-menu { gap: 0 13px; } .bd-menu a { font-size: 0.8rem; } }
 @media (hover: hover) { .bd-menu a:hover { color: var(--paper); } }
 
 /* ---- research ---- */
@@ -7056,6 +7058,8 @@ button.bd-link { padding: 0; background: none; border: 0; font: inherit; font-we
 @media (hover: hover) { .bd-link:hover { color: var(--accent-ink); } }
 
 /* ---- what's next ---- */
+/* waiting for the Figma screenshots */
+.bd-blank { aspect-ratio: 16 / 9; border: 3px solid var(--black); background: color-mix(in srgb, var(--black) 6%, var(--white)); }
 .bd-next { margin: 0; display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
 .bd-next > div { display: flex; flex-direction: column; gap: 8px; border-top: 3px solid var(--black); padding-top: 16px; }
 .bd-next dt { font-size: 1.25rem; font-weight: 700; }
