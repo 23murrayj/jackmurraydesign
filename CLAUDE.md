@@ -4912,6 +4912,8 @@ sizes and every word (`~/Desktop/bradley-handoff/`, not in the repo). Add no
 sections, labels, captions or intro lines; no em dashes, middle dots, all-caps
 labels above headings or divider lines between sections. English only.
 
+- It has exactly two divider lines (Jack, 2026-12-29), 3px --black like the
+  other project pages': above "4. My redesign" and above the foot. Add no more.
 - Order: opening (statements, one row of chips, mockup over a black band with the
   three fact blocks), sticky section bar with its own back button, Process,
   The old page, 1. Research (schools, students, journey map), 2. Planning, 3. Team

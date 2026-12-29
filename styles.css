@@ -6858,6 +6858,13 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .bd :where(h3, h4, h5, p, ol, ul, dl, dd, figure) { margin: 0; padding: 0; list-style: none; text-wrap: pretty; }
 .bd :where(h3, h4, h5) { line-height: 1.3; text-wrap: balance; }
 .bd-section { min-width: 0; }
+/* one of the page's two divider lines; the other is the foot's own */
+.bd #bd-redesign { border-top: 3px solid var(--black); padding-top: 88px; }
+/* centred, the title would sit far below the line, so this head starts at the top */
+.bd #bd-redesign > .bd-head2 { align-items: start; }
+.bd #bd-redesign > .bd-head2 > p { margin-top: 0; }
+@media (max-width: 1000px) { .bd #bd-redesign { padding-top: 64px; } }
+@media (max-width: 760px) { .bd #bd-redesign { padding-top: 48px; } }
 .bd-section h3 { scroll-margin-top: 94px; }   /* the 54px bar plus 40 of air */
 .bd-section:focus { outline: none; }
 .bd-flow { display: flex; flex-direction: column; gap: 128px; padding-top: 88px; }
@@ -7160,7 +7167,7 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .bd .bd-next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; margin-top: 30px; }
 .bd-next h5 { font-size: 1.375rem; }
 .bd-next p { margin-top: 8px; line-height: 1.6; color: var(--body-copy); }
-.project-detail.is-bradley .cs-foot { margin-top: 128px; padding-top: 0; border-top: 0; align-items: center; }
+.project-detail.is-bradley .cs-foot { margin-top: 128px; padding-top: 28px; align-items: center; }
 .project-detail.is-bradley .cs-disclaimer { max-width: 640px; font-size: 0.875rem; line-height: 1.6; color: var(--muted); }
 
 @media (max-width: 1000px) {
