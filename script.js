@@ -1653,8 +1653,7 @@ function renderBradleyStudy(data) {
   const opening = '<header class="bd-open">'
     + '<div class="bd-top"><div class="cs-title-slot"></div>'   // the permanent <h2>, moved in by fillProjectDetail
       + '<div><p class="bd-lead">I redesigned Bradley University’s program page for its new Graphic and UX Design major, so students can find the classes, the cost and how to apply all in one place.</p>'
-      + '<p class="bd-sub">It started as a class project with four teammates. After it was graded, I redesigned the whole page on my own.</p>'
-      + '<p class="bd-sub is-proof">12 of 12 people who compared both pages said mine makes it clearer what you’d get out of the program.</p>'
+      + '<p class="bd-sub">It started as a class project, then I redesigned it on my own. All 12 people who were shown the redesign said it’s clearer than the old page.</p>'
       + '<ul class="cs-tags"><li class="cs-tags-cat"></li>' + data.skills.map((k) => csText('li', 'cs-tag', k)).join('') + '</ul>'
     + '</div></div>'
     + '<div class="bd-hero"><div class="bd-band" aria-hidden="true"></div><div class="bd-hero-in">'

@@ -6897,8 +6897,6 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .bd .bd-fact-main { font-size: 1rem; font-weight: 500; color: var(--paper); }
 
 /* the mockup: the 1800 x 1200 canvas, cut to the part with the devices */
-.bd-sub.is-proof { font-weight: 700; color: var(--black); }
-
 .bd-mock-stage, .bd-mock-art { display: block; position: relative; overflow: hidden; width: 100%; aspect-ratio: 860 / 510; }
 .bd-mock-stage { padding: 0; background: none; border: 0; cursor: pointer; }
 .bd-mock-stage:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
