@@ -4923,8 +4923,10 @@ labels above headings or divider lines between sections. English only.
 - Both wireframes start and end on the same lines: their columns are shaped like
   the pictures. Replace one and check that again.
 - Side-by-side notes sit at percentages of each picture's height.
-- At 1001 to 1180px the section-by-section words are set smaller, so no words are
-  taller than their picture (a gap would open between pictures).
+- At 1001 to 1380px the section-by-section words are set smaller, so they
+  don't run taller than their picture and open a gap between pictures.
+  "Everything you’ll need" may run slightly taller (Jack's word, 2026-12-29),
+  but never into the next section.
 - Every picture with a version keeps its "Old page", "Team version" or "My final
   design" label. All large pictures open as one run of 17.
 

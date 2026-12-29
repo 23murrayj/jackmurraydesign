@@ -7092,7 +7092,7 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .bd-by-words { padding: 20px 0 16px; }
 .bd .bd-by-words h5 { font-size: 1.75rem; line-height: 1.1; }
 .bd-by-words p { margin-top: 8px; line-height: 1.6; color: var(--body-copy); }
-.bd-by-words .bd-was { font-size: 0.9375rem; color: var(--muted); }
+.bd .bd-by-words p + p { margin-top: 14px; }
 .bd-by-pic { line-height: 0; }
 .project-detail .bd-by-pic img { display: block; width: 100%; height: auto; border: 0; }
 
@@ -7101,16 +7101,14 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
   .bd-by-words { padding: 12px 0; }
   .bd .bd-by-words h5 { font-size: 1.375rem; }
   .bd-by-words p { margin-top: 6px; font-size: 0.9375rem; line-height: 1.45; }
-  .bd .bd-by-words .bd-was { font-size: 0.8125rem; }
 }
 /* narrow laptops: the words must stay shorter than their picture, or gaps
    open in the page (the third and last are the shortest pictures) */
 @media (min-width: 1001px) and (max-width: 1180px) {
   .bd-by-row { gap: 28px; }
-  .bd-by-words { padding: 12px 0; }
+  .bd-by-words { padding: 4px 0; }
   .bd .bd-by-words h5 { font-size: 1.25rem; }
   .bd-by-words p { margin-top: 4px; font-size: 0.875rem; line-height: 1.45; }
-  .bd .bd-by-words .bd-was { font-size: 0.8125rem; }
   /* "Consideration" must not break across two lines */
   .bd-map-table thead td { width: 104px; }
   .bd-map-table thead th { padding: 14px 8px; font-size: 0.875rem; }
@@ -7210,7 +7208,7 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
   /* named twice over so it beats the first and last cells' own padding */
   .bd-schools tbody tr > :first-child, .bd-schools tbody tr > :last-child, .bd-schools tbody tr > * { padding: 0; }
   /* body text is 16px or more on a phone */
-  .bd-facts, .bd .bd-fact-when, .bd .bd-by-words .bd-was, .project-detail.is-bradley .cs-disclaimer { font-size: 1rem; }
+  .bd-facts, .bd .bd-fact-when, .project-detail.is-bradley .cs-disclaimer { font-size: 1rem; }
   .bd-schools tbody td { margin-top: 12px; }
 
 

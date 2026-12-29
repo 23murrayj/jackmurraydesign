@@ -1742,7 +1742,7 @@ function renderBradleyStudy(data) {
 
   const research = bdSec('research',
     bdHead('<h3 class="bd-h is-big">1. Research</h3>', 'Before we designed anything, we looked at how other schools do it and asked students what they look for.', 'is-lead')
-    + '<div class="bd-part">' + bdHead('<h4 class="bd-h">School comparison</h4>', 'Our professor assigned us two conferences of schools. We compared all 21 websites in nine categories. Loyola was our favorite, but two other schools did one thing better.')
+    + '<div class="bd-part">' + bdHead('<h4 class="bd-h">School comparison</h4>', 'Our professor, Greg Lynn, assigned us two conferences of schools. We compared all 21 websites in nine categories. Loyola was our favorite, but two other schools did one thing better.')
       + '<table class="bd-schools"><thead><tr><th scope="col">School</th><th scope="col">Our favorite for</th><th scope="col">What we liked</th></tr></thead><tbody>'
       + schools.map((s, i) => '<tr><th scope="row">' + s[0] + '</th><td><ul class="bd-wons' + (i ? '' : ' is-loyola') + '">' + s[1].map((w) => '<li>' + w + '</li>').join('') + '</ul></td><td>' + s[2] + '</td></tr>').join('')
       + '</tbody></table></div>'
@@ -1754,7 +1754,7 @@ function renderBradleyStudy(data) {
 
   const wire = (key, label, cls) => '<figure class="bd-wire ' + cls + '">' + bdTag(label) + '<div class="bd-frame">' + bdPic(key, label, true) + '</div></figure>';
   const planning = bdSec('planning',
-    '<div class="bd-plan-words"><h3 class="bd-h is-big">2. Planning</h3><p class="bd-intro is-ink">Then we used the research to plan the page.</p>'
+    '<div class="bd-plan-words"><h3 class="bd-h is-big">2. Planning</h3><p class="bd-intro is-ink">The research showed us what the page needed. We were also advised to treat Bradley as the guide and the student as the hero, so the page is about their journey and what Bradley can do for them.</p>'
     + '<div><h4>Program page</h4><p>A quick summary, career numbers and student work. It still had the old sidebar.</p></div>'
     + '<div><h4>Homepage</h4><p>No sidebar, and every section goes the full width. My final page is closer to this one.</p></div>'
     + '<div><h4>Why the homepage isn’t here</h4><p>Every team in the class was going to design both. Our professor cut the homepage so there’d be enough time, and we made a longer program page instead.</p></div>'
@@ -1788,6 +1788,7 @@ function renderBradleyStudy(data) {
   const team = bdSec('team',
     '<div class="bd-team-top"><div><h3 class="bd-h is-big">3. Team version</h3>'
     + '<p class="bd-intro is-ink">Then the five of us split up the sections and designed it. It was easier to scan than the old page, but you could tell five people made it.</p>'
+    + '<p class="bd-intro is-ink">We got feedback from Greg Lynn, our professor and the head of Bradley’s UX program, and Jason Rambeck, Bradley’s Director of Web Development, Design & Services. A lot of what I changed later came from them.</p>'
     + '<ol class="bd-notes">' + flaws.map((f, i) => bdNote(i + 1, f[0], f[1])).join('') + '</ol></div>'
     + '<div>' + bdTag('Team version, before my redesign') + '<div class="bd-cuts">' + pieces + '</div></div></div>'
     + '<ul class="bd-crew">' + crew.map((c) => '<li><h4>' + c[0] + '</h4><p>' + c[1] + '</p></li>').join('') + '</ul>'
@@ -1813,10 +1814,10 @@ function renderBradleyStudy(data) {
     + list.map((n, i) => '<b class="bd-pin is-in is-small-only" aria-hidden="true" style="top:' + n[2] + '%">' + (i + 1) + '</b>').join('')
     + '</div></div></div>';
   const kept = [
-    ['Program benefits', 'They moved below the classes and got shorter.'],
+    ['Program benefits', 'They’re below the classes now, with clearer icons and a fourth one.'],
     ['Apply and Visit at the top', 'Both buttons are still on the first screen.'],
     ['The slanted red quote', 'It’s the one thing that breaks the grid.'],
-    ['Real Bradley photos', 'They’re all from Bradley’s own shoots.'],
+    ['Real Bradley photos', 'The hero and studio photos are from Bradley’s own shoots.'],
   ];
   const side = '<div class="bd-side-wrap"><div class="bd-side">'
     + '<h4 class="bd-side-h is-took">What I took out</h4>'
@@ -1827,22 +1828,23 @@ function renderBradleyStudy(data) {
     + '<div class="bd-kept"><h4>What I kept</h4>' + kept.map((k) => '<div><h5>' + k[0] + '</h5><p>' + k[1] + '</p></div>').join('') + '</div>'
     + '</div></div>';
 
-  /* [picture, title, text, the old page line] */
+  /* [picture, title, paragraphs] */
   const rows = [
-    ['s1', 'Hero', 'The program name, the degrees and both buttons are on the first screen, so students know where they are and what they can do next. The header is based on Loyola’s: a few links, then one Explore button for the rest.', 'Old page: Apply was one of four red buttons in a sidebar.'],
-    ['s2', 'Classes', 'Five of six students said the course list mattered most on a program page. So real class names come right after the hero.', 'Old page: you had to click to see a single class.'],
-    ['s3', 'Everything you’ll need', 'The team page opened with these. I moved them below the classes, since that’s what students wanted to see first, and cut each one down to a short line.'],
-    ['s4', 'Student quote', 'The team page had two quotes. I kept one so it stands out and gives people a break between sections. The name and words are placeholders.'],
-    ['s5', 'Studio tour', 'One carousel instead of two. You can see the edge of the next photo, so you know there’s more.'],
-    ['s6', 'Career numbers', 'The donut chart was hard to read, so I used three numbers in a row. Each one has a source, so students can check it themselves.', 'Old page: two numbers with no source.'],
-    ['s7', 'Faculty', 'None of the six students read about faculty. So I replaced the search and the grid with four faces and a link to everyone else.'],
-    ['s8', 'Cost', 'All six students compared costs, but you had to leave the old page to find them. The average price after aid comes first, and the full price is in the sentence next to it.', 'Old page: a Scholarships link.'],
-    ['s9', 'How to apply', 'The journey map showed that the steps to apply weren’t clear. So the page ends with three of them, next to both buttons.', 'Old page: an Apply button with no steps.'],
-    ['s10', 'Footer', 'Contact details and four links. The old footer had eighteen.'],
+    ['s1', 'Hero', ['<b>Card.</b> The white card keeps the title easy to read without a filter or gradient over the photo. It puts the major first, then the degrees, then both buttons.',
+      '<b>Header.</b> It’s based on Loyola’s, with a few links and one Explore button for the rest. Our reviewers said the breadcrumbs sat too low, so I moved them into the red bar. I also renamed the links next to them to match the sections on the page.']],
+    ['s2', 'Classes', ['Five of six students said the course list mattered most, so the classes come right after the hero. I split them into three areas to show the different sides of GX without listing everything. Anyone who wants more can compare the degrees or open the full catalog.']],
+    ['s3', 'Everything you’ll need', ['The team version was called “Your Journey at Bradley.” The new heading keeps that guide voice but says what’s in the section. I also restyled it to match the rest of my page, with clearer icons.']],
+    ['s4', 'Student quote', ['If one quote is strong enough, you don’t need a second, so I kept one. It works as a transition into the studios, and the slant leads your eye down the page. The name and words are placeholders.']],
+    ['s5', 'Studio tour', ['“Can I see myself here?” came up twice in the journey map, so I used the extra room on desktop for bigger photos. Part of the next photo always shows, so you know to keep going, and you can use the arrows or the bars to get there.']],
+    ['s6', 'Career numbers', ['Unclear career outcomes were a pain point in the journey map, and our reviewers said the team’s donut chart was too much. Three big numbers are easier to take in. Each one has a source, which a peer called “refreshing” because so many sites leave them out. The logos are all one color so they fit the page.']],
+    ['s7', 'Faculty', ['None of the six students read about faculty, so I replaced the search and the grid with four faces. It’s a quick, friendly look at who you’d learn from, with a link to everyone else. The names and photos are placeholders.']],
+    ['s8', 'Cost', ['All six students compared costs, but the old page sent you somewhere else to find them. I wanted this to be transparent, so the price after aid stands out, the full price is right beside it instead of in the fine print, and every number has a source.']],
+    ['s9', 'How to apply', ['Unclear application steps were a pain point in the journey map, and so was having too many of them. So there are three, right under both buttons. The two checkmarks take some of the pressure off, and the red ties it back to Bradley.']],
+    ['s10', 'Footer', ['This is a calmer version of Bradley’s footer. I kept what people go there for, like contact details and the campus map, and made the legal links smaller. Apply and Visit are in the section right above, so I didn’t repeat them.']],
   ];
   const bySection = '<div class="bd-by">'
-    + '<div class="bd-by-row is-head"><div><h4 class="bd-h is-mid">Section by section</h4><p class="bd-intro">Here’s the whole page up close, top to bottom.</p></div><div class="bd-by-tag">' + bdTag('My final design', true) + '</div></div>'
-    + rows.map((r) => '<div class="bd-by-row"><div class="bd-by-words"><h5>' + r[1] + '</h5><p>' + r[2] + '</p>' + (r[3] ? '<p class="bd-was">' + r[3] + '</p>' : '') + '</div>'
+    + '<div class="bd-by-row is-head"><div><h4 class="bd-h is-mid">Section by section</h4><p class="bd-intro">Here’s each part of the page and why I designed it that way.</p></div><div class="bd-by-tag">' + bdTag('My final design', true) + '</div></div>'
+    + rows.map((r) => '<div class="bd-by-row"><div class="bd-by-words"><h5>' + r[1] + '</h5>' + r[2].map((p) => '<p>' + p + '</p>').join('') + '</div>'
       + '<div class="bd-by-pic">' + bdPic(r[0], 'My final design: ' + r[1], true) + '</div></div>').join('')
     + '</div>';
 
@@ -1850,15 +1852,15 @@ function renderBradleyStudy(data) {
   const phoneShot = (cls, key, alt) => '<div class="bd-phone ' + cls + '">'
     + mediaTag({ src: BD_PIC[key].src, w: BD_PIC[key].w, h: BD_PIC[key].h, alt, full: BD_PIC.phones.src }, 'bradley-redesign', 0, 'Bradley Program Page')
     + '</div>';
-  const phones = '<div class="bd-phones-part"><div><h4 class="bd-h">Phone screens</h4><p class="bd-intro">The team project was desktop only, so I made three phone screens too.</p>'
-    + '<div class="bd-phone-notes"><div><h5>Hero</h5><p>No white card, so the title gets the full width.</p></div>'
-    + '<div><h5>Cost</h5><p>The price after aid gets the most room.</p></div>'
-    + '<div><h5>Apply</h5><p>The same three steps, with both buttons at the bottom.</p></div></div></div>'
+  const phones = '<div class="bd-phones-part"><div><h4 class="bd-h">Phone screens</h4><p class="bd-intro">The team project was desktop only, so I designed the three most important parts for a phone.</p>'
+    + '<div class="bd-phone-notes"><div><h5>Hero</h5><p>The full photo shows, with the title and buttons below it. The header is simpler, and the section links fold into “On\u00A0This\u00A0Page.”</p></div>'
+    + '<div><h5>Cost</h5><p>I changed the layout so the price after aid stands out first. Every source is still there.</p></div>'
+    + '<div><h5>Apply</h5><p>The three steps stack, with bigger, brighter numbers so they’re easy to follow.</p></div></div></div>'
     + '<div class="bd-phones">' + phoneShot('is-1', 'phoneHero', 'My final design on a phone: the hero') + phoneShot('is-2', 'phoneCost', 'My final design on a phone: the cost section')
       + phoneShot('is-3', 'phoneApply', 'My final design on a phone: how to apply') + '</div></div>';
 
   const redesign = bdSec('redesign',
-    bdHead('<h3 class="bd-h is-big">4. My redesign</h3>', 'First, what changed from the team version. Both pages are at the same scale, and mine is about a quarter shorter.', 'is-lead')
+    bdHead('<h3 class="bd-h is-big">4. My redesign</h3>', 'The team version had good parts, but they didn’t feel like one page. So I went back to the research and redesigned every section. These are at the same scale, and mine is about a quarter shorter.', 'is-lead')
     + side + bySection + phones);
 
   const asks = [
@@ -1879,7 +1881,7 @@ function renderBradleyStudy(data) {
   const nexts = [
     ['Usability testing', 'Next I’d build a clickable prototype and run usability tests with students who are choosing a college. Click tracking and heat maps would show me what they go to first, where they get stuck and how fast they find things like cost.'],
     ['Add student work', 'I left it out because this is a concept, and I didn’t want to use other people’s projects. On the real page, it would show what you can make in the program better than any paragraph.'],
-    ['Take it back to Bradley', 'Our professor and Bradley’s web director gave feedback on the team version. I’d show them this one, find out what would work on the real site, and make another round of changes.'],
+    ['Take it back to Bradley', 'Greg and Jason gave us feedback on the team version. I’d show them this one, find out what would work on the real site, and make another round of changes.'],
   ];
   const figma = bdSec('figma',
     '<div>' + bdHead('<h3 class="bd-h is-fig">Figma files</h3>', 'My working file is messy, so I made a clean one for anyone who wants a closer look.', 'is-lead')
