@@ -1868,7 +1868,7 @@ function renderBradleyStudy(data) {
   ];
   const key = (on, text) => '<li>' + bdPerson(on) + '<span>' + text + '</span></li>';
   const compare = bdSec('compare',
-    bdHead('<h3 class="bd-h is-big">5. Testing<br> the two pages</h3>', 'I ran a preference test with 12 classmates and colleagues. Each person saw the old page and mine, answered three questions and described each page in one word.', 'is-lead')
+    bdHead('<h3 class="bd-h is-big">5. Testing<br> the two pages</h3>', 'I ran a preference test with 12 classmates and colleagues to see if my redesign fixed the problems we found in our research.', 'is-lead')
     + '<div><ul class="bd-key">' + key(true, 'Picked my final design') + key(false, 'Picked the old page') + '</ul>'
     + '<ul class="bd-asks">' + asks.map((a) => '<li><h4>' + a[1] + '</h4><span class="bd-twelve" aria-hidden="true">' + Array.from({ length: 12 }, (_, i) => bdPerson(i < a[0])).join('') + '</span>'
       + '<p><b>' + a[0] + '</b> of 12</p></li>').join('') + '</ul>'
