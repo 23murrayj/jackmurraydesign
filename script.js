@@ -1662,7 +1662,7 @@ function renderBradleyStudy(data) {
     + '<div class="bd-hero"><div class="bd-band" aria-hidden="true"></div><div class="bd-hero-in">'
       + '<div class="bd-facts">'
         + '<div><h3 class="bd-fact-h is-mine">My redesign</h3><p class="bd-fact-when">November to December 2026, about 80 hours</p><p>I redesigned every section on my own and added phone screens.</p></div>'
-        + '<div><h3 class="bd-fact-h">Class project</h3><p class="bd-fact-when">Spring 2026, about 10 weeks, team of five</p><p>I worked on the research and made the journey map, then designed the header, the career section and a photo carousel.</p></div>'
+        + '<div><h3 class="bd-fact-h">Class project</h3><p class="bd-fact-when">Spring 2026, about 10 weeks, team of five</p><p>I worked on the research, made the journey map and planned the page content, then designed the header, the career section and a photo carousel.</p></div>'
         + '<div><h3 class="bd-fact-t">Tools</h3><p>Figma, FigJam, Google Forms</p></div>'
       + '</div>' + bdMock() + '</div></div>'
     + '</header>';
@@ -1680,14 +1680,14 @@ function renderBradleyStudy(data) {
     '<h3 class="bd-h">Process</h3>'
     + '<div class="bd-steps">'
       + '<div class="bd-steps-team"><p class="bd-span">With my team</p><ol>'
-        + step(bdPic('journey', ''), '1. Research', 'We compared 21 university websites, surveyed first-year students and mapped how they pick a college.')
+        + step(bdPic('journey', ''), '1. Research', 'We compared 21 websites, surveyed students and mapped out their journey.')
         + step(bdPic('wfProgram', ''), '2. Planning', 'We used the research to make wireframes and decide what was most important.')
         + step(bdPic('teamHero', ''), '3. Team version', 'Five of us each designed part of the page, then put it together.')
       + '</ol></div>'
       + '<div class="bd-steps-mine"><p class="bd-span is-mine">On my own</p><ol start="4">'
         + step(bdPic('hero', ''), '4. My redesign', 'I went back to the research and redesigned every section so it felt like one page.')
         + step('<span class="bd-tally" role="img" aria-label="10 of 12">' + Array.from({ length: 12 }, (_, i) => bdPerson(i < 10)).join('') + '</span>',
-          '5. Testing', 'I ran a preference test with 12 people to see if my redesign fixed the problems we found.')
+          '5. Testing', 'I tested it with 12 people to see if it fixed the problems we found.')
       + '</ol></div>'
     + '</div>');
 
@@ -1741,7 +1741,7 @@ function renderBradleyStudy(data) {
     + '</dl></li>').join('') + '</ol>';
 
   const research = bdSec('research',
-    bdHead('<h3 class="bd-h is-big">1. Research</h3>', 'Before we designed anything, we looked at how other schools do it and asked students what they look for.', 'is-lead')
+    bdHead('<h3 class="bd-h is-big">1. Research</h3>', 'We benchmarked 21 school websites, surveyed students and made a persona, an empathy map and a journey map. Here are the three that shaped my redesign the most.', 'is-lead')
     + '<div class="bd-part">' + bdHead('<h4 class="bd-h">School comparison</h4>', 'Our professor, Greg Lynn, assigned us two conferences of schools. We compared all 21 websites in nine categories. Loyola was our favorite, but two other schools did one thing better.')
       + '<table class="bd-schools"><thead><tr><th scope="col">School</th><th scope="col">Our favorite for</th><th scope="col">What we liked</th></tr></thead><tbody>'
       + schools.map((s, i) => '<tr><th scope="row">' + s[0] + '</th><td><ul class="bd-wons' + (i ? '' : ' is-loyola') + '">' + s[1].map((w) => '<li>' + w + '</li>').join('') + '</ul></td><td>' + s[2] + '</td></tr>').join('')
@@ -1754,7 +1754,7 @@ function renderBradleyStudy(data) {
 
   const wire = (key, label, cls) => '<figure class="bd-wire ' + cls + '">' + bdTag(label) + '<div class="bd-frame">' + bdPic(key, label, true) + '</div></figure>';
   const planning = bdSec('planning',
-    '<div class="bd-plan-words"><h3 class="bd-h is-big">2. Planning</h3><p class="bd-intro is-ink">The research showed us what the page needed. We were also advised to treat Bradley as the guide and the student as the hero, so the page is about their journey and what Bradley can do for them.</p>'
+    '<div class="bd-plan-words"><h3 class="bd-h is-big">2. Planning</h3><p class="bd-intro is-ink">I mapped out the information architecture for both pages, and we collected design patterns from other sites. We were also advised to treat Bradley as the guide and the student as the hero, so the page is about their journey and what Bradley can do for them.</p>'
     + '<div><h4>Program page</h4><p>A quick summary, career numbers and student work. It still had the old sidebar.</p></div>'
     + '<div><h4>Homepage</h4><p>No sidebar, and every section goes the full width. My final page is closer to this one.</p></div>'
     + '<div><h4>Why the homepage isn’t here</h4><p>Every team in the class was going to design both. Our professor cut the homepage so there’d be enough time, and we made a longer program page instead.</p></div>'
