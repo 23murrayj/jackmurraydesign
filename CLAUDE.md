@@ -4918,7 +4918,8 @@ labels above headings or divider lines between sections. English only.
   version, 4. My redesign (side by side, section by section, phone screens),
   5. Comparing the two pages, Figma files, Next steps.
 - The section bar is 54px (the reference's height). Under 1001px it is a "←"
-  button and one menu naming the current section.
+  button and one menu naming the current section. Its links land the section's title (its h3)
+  40px under it.
 - Both wireframes start and end on the same lines: their columns are shaped like
   the pictures. Replace one and check that again.
 - Side-by-side notes sit at percentages of each picture's height.

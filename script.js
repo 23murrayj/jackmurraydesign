@@ -1878,7 +1878,7 @@ function renderBradleyStudy(data) {
       + '<h4>My working file</h4><p>Every version I tried, from the first drafts to the last. Most of this didn’t make the final design.</p></div>'
     + '<div>' + bdTag('My final design', true) + '<div class="bd-file is-final">' + bdMockArt() + '</div>'
       + '<h4>The final file</h4><p>The link opens a clean file with only the final desktop and phone designs.</p>'
-      + '<a class="bd-btn" href="' + BD_FIGMA + '" target="_blank" rel="noopener">Open the final design <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div></div></div>'
+      + '<a class="bd-btn" href="' + BD_FIGMA + '" target="_blank" rel="noopener">Open the final design <span aria-hidden="true">↗\ufe0e</span><span class="sr-only"> (opens in a new tab)</span></a></div></div></div>'
     + '<div><h4 class="bd-h is-fig">Next steps</h4><ul class="bd-next">' + nexts.map((n) => '<li><h5>' + n[0] + '</h5><p>' + n[1] + '</p></li>').join('') + '</ul></div>');
 
   projectCase.innerHTML = '<div class="bd" lang="en" data-lb-group="bradley">'
@@ -2021,7 +2021,8 @@ function bdCloseMenu() {
 function bdGo(id) {
   const el = projectCase.querySelector('#bd-' + id);
   if (!el) return;
-  el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+  // to the title: where two columns are centred it sits well below the section's top
+  el.querySelector('h3').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
   el.focus({ preventScroll: true });
 }
 

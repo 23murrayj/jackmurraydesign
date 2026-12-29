@@ -6828,7 +6828,8 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 }
 .bd :where(h3, h4, h5, p, ol, ul, dl, dd, figure) { margin: 0; padding: 0; list-style: none; text-wrap: pretty; }
 .bd :where(h3, h4, h5) { line-height: 1.3; text-wrap: balance; }
-.bd-section { min-width: 0; scroll-margin-top: 54px; }
+.bd-section { min-width: 0; }
+.bd-section h3 { scroll-margin-top: 94px; }   /* the 54px bar plus 40 of air */
 .bd-section:focus { outline: none; }
 .bd-flow { display: flex; flex-direction: column; gap: 128px; padding-top: 88px; }
 
@@ -7095,7 +7096,7 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 
 /* ---- Figma files and next steps ---- */
 .bd-figma .bd-head2.is-lead > p { font-size: 1.1875rem; color: var(--body-copy); }
-.bd-files { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 44px; }
+.bd-files { display: grid; grid-template-columns: minmax(0, 732fr) minmax(0, 476fr); gap: 28px; align-items: start; margin-top: 44px; }
 .bd-file { display: flex; align-items: center; justify-content: center; overflow: hidden; line-height: 0; }
 .bd-file.is-work { aspect-ratio: 732 / 430; background: #1A1A18; }   /* the file's own ground */
 .bd-file.is-final { aspect-ratio: 476 / 430; background: var(--bd-tan); }
@@ -7146,6 +7147,18 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
   .bd-research .bd-part { margin-top: 88px; }
   .bd-research .bd-head2.is-lead + .bd-part { margin-top: 56px; }
 
+  /* each school a block (the fixed columns collide below 890px): name, labels, what we liked */
+  .bd-schools, .bd-schools tbody, .bd-schools tr, .bd-schools th, .bd-schools td { display: block; width: auto; }
+  .bd-schools thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bd-schools thead th:first-child, .bd-schools thead th:last-child { width: auto; }
+  .bd-schools tbody tr { padding: 18px 16px; }
+  /* named twice over so it beats the first and last cells' own padding */
+  .bd-schools tbody tr > :first-child, .bd-schools tbody tr > :last-child, .bd-schools tbody tr > * { padding: 0; }
+  /* body text is 16px or more on a phone */
+  .bd-facts, .bd .bd-fact-when, .bd .bd-by-words .bd-was, .bd .bd-star, .project-detail.is-bradley .cs-disclaimer { font-size: 1rem; }
+  .bd-schools tbody td { margin-top: 12px; }
+
+
   /* the map becomes one block per stage */
   .bd-map-table { display: none; }
   .bd .bd-map-list { display: flex; flex-direction: column; gap: 28px; margin-top: 32px; }
@@ -7191,18 +7204,8 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
   .bd-steps li { display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; }
   .bd-steps .bd-thumb { grid-row: 1 / span 2; height: 92px; }
   .bd .bd-steps h4 { margin-top: 0; }
-  .bd-tally { gap: 4px 3px; padding: 0; }
+  .bd-tally { gap: 4px 3px; padding: 0 calc((100% - 87px) / 2); }
   .bd-tally .bd-person { width: 12px; height: 23px; }
-
-  /* each school a block: name, labels, what we liked */
-  .bd-schools, .bd-schools tbody, .bd-schools tr, .bd-schools th, .bd-schools td { display: block; width: auto; }
-  .bd-schools thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .bd-schools thead th:first-child, .bd-schools thead th:last-child { width: auto; }
-  .bd-schools tbody tr { padding: 18px 16px; }
-  .bd-schools tbody tr > * { padding: 0; }
-  /* body text is 16px or more on a phone */
-  .bd-facts, .bd .bd-fact-when, .bd .bd-by-words .bd-was, .bd .bd-star, .project-detail.is-bradley .cs-disclaimer { font-size: 1rem; }
-  .bd-schools tbody td { margin-top: 12px; }
 
   .bd-said li, .bd-asks li { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .bd .bd-asks p { text-align: left; }
