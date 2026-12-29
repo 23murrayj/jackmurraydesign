@@ -7043,7 +7043,7 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .bd-side-pic .bd-frame { border: 0; outline: 2px solid var(--black); }
 .bd-side-pic .bd-frame.is-mine { outline-color: var(--bd-red); }
 .bd .bd-side-notes { display: block; position: relative; margin-top: 31px !important; }
-.bd-side-notes.is-took { height: calc(var(--w) * 5.914); }
+.bd-side-notes.is-took { height: calc(var(--w) * 5.879); }
 .bd-side-notes.is-added { height: calc(var(--w) * 4.464); }
 .bd .bd-side-notes li { position: absolute; top: var(--at); left: 0; right: 0; }
 .bd .bd-side-notes h5 { font-size: 1.125rem; }

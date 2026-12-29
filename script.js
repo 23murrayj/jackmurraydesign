@@ -1587,7 +1587,7 @@ const BD_FIGMA = 'https://www.figma.com/design/NCNlqbXPnflrCbrr4xNsb2/Murray_Bra
 
 const BD_PIC = {
   original:  { src: '/assets/projects/bradley-redesign/original-full.jpg?v=4900e621', w: 2000, h: 3452 },
-  team:      { src: '/assets/projects/bradley-redesign/team-full.jpg?v=8d77419d', w: 2000, h: 11828 },
+  team:      { src: '/assets/projects/bradley-redesign/team-full.jpg?v=651d1410', w: 2000, h: 11758 },
   redesign:  { src: '/assets/projects/bradley-redesign/redesign-full.jpg?v=01e9ecdb', w: 2000, h: 8928 },
   teamHero:  { src: '/assets/projects/bradley-redesign/team-hero.jpg?v=afe81410', w: 2160, h: 1500 },
   hero:      { src: '/assets/projects/bradley-redesign/redesign-hero.jpg?v=75db5a9c', w: 1440, h: 990 },
@@ -1759,14 +1759,14 @@ function renderBradleyStudy(data) {
     + '<p class="bd-credit">Andrew made the program page wireframe and Charlie made the homepage one. We planned them together.</p></div>'
     + '<div class="bd-wires">' + wire('wfProgram', 'Program page wireframe', 'is-program') + wire('wfHome', 'Homepage wireframe', 'is-home') + '</div>');
 
-  /* the team page in three pieces: cut at y 3960 and 7560 of 11828, with the
+  /* the team page in three pieces: cut at y 3960 and 7560 of 11758, with the
      markers at y 2190, 3990, 5180 and 10640 */
-  const cuts = [[0, 3960, [[1, 2190]]], [3960, 7560, [[2, 3990], [3, 5180]]], [7560, 11828, [[4, 10640]]]];
+  const cuts = [[0, 3960, [[1, 2190]]], [3960, 7560, [[2, 3990], [3, 5180]]], [7560, 11758, [[4, 10640]]]];
   const pc = (n, of) => (n / of * 100).toFixed(3);
   const pieces = cuts.map((c, i) => {
     const [from, to, marks] = c;
     return '<div class="bd-cut" style="flex:1 1 0;min-width:0"><div class="bd-cut-win" style="aspect-ratio:2000/' + (to - from) + '">'
-      + bdPic('team', 'Team version, part ' + (i + 1) + ' of 3', true).replace('<img ', '<img style="top:-' + pc(from, to - from) + '%;transform-origin:50% ' + pc((from + to) / 2, 11828) + '%" ')
+      + bdPic('team', 'Team version, part ' + (i + 1) + ' of 3', true).replace('<img ', '<img style="top:-' + pc(from, to - from) + '%;transform-origin:50% ' + pc((from + to) / 2, 11758) + '%" ')
       + marks.map((m) => '<b class="bd-pin is-in" aria-hidden="true" style="top:' + pc(m[1] - from, to - from) + '%">' + m[0] + '</b>').join('')
       + '</div></div>';
   }).join('');
@@ -1793,10 +1793,10 @@ function renderBradleyStudy(data) {
 
   /* [title, text, place as % of that page's height] */
   const took = [
-    ['The long paragraph', 'It’s class names and three areas of study now.', 18.6],
-    ['Donut chart', 'It’s three numbers in a row now.', 46.1],
-    ['Second carousel and quote', 'One of each was enough.', 64.3],
-    ['Faculty search', 'Nobody in the survey read about faculty.', 82],
+    ['The long paragraph', 'It’s class names and three areas of study now.', 18.71],
+    ['Donut chart', 'It’s three numbers in a row now.', 46.37],
+    ['Second carousel and quote', 'One of each was enough.', 64.68],
+    ['Faculty search', 'Nobody in the survey read about faculty.', 82.49],
   ];
   const added = [
     ['Class names', 'Right after the hero.', 15.7],

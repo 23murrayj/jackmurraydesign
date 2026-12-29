@@ -9,7 +9,7 @@ All in `assets/projects/bradley-redesign/`. Nothing on the page is a stand-in no
 | `wireframe-homepage.jpg` | 655 × 1401 | a sharper export would be welcome |
 | `figma-working-file.jpg` | 2400 × 1439 | |
 | `original-full.jpg` | 2000 × 3452 | |
-| `team-full.jpg` | 2000 × 11828 | also cut in three on the page |
+| `team-full.jpg` | 2000 × 11758 | also cut in three on the page; the white strip under the footer is cropped off |
 | `redesign-full.jpg` | 2000 × 8928 | |
 | `team-hero.jpg`, `redesign-hero.jpg` | 2160 wide | |
 | `section-1-hero.jpg` to `section-9-apply.jpg` | 2160 wide | |
