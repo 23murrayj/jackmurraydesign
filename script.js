@@ -187,8 +187,8 @@ const projectData = {
     year: '2026',
     role: 'UX Designer',
     layout: 'case',
-    // process order: the discipline, then research, structure, screens, brand. Figma is in the Tools row, not here (skills are not software)
-    skills: ['skill.ux-design', 'skill.user-research', 'skill.wireframing', 'skill.ui-design', 'skill.brand-identity'],
+    // process order: research, structure, screens. Figma is under Tools on the page, not here (skills are not software)
+    skills: ['skill.user-research', 'skill.wireframing', 'skill.ui-design'],
     caseStudy: { bradley: true, next: 'pot-clip' },
     detailImages: []
   },
@@ -1561,17 +1561,24 @@ function renderCaseStudy(data) {
 /* ------------------------------------------------------------------------
    THE BRADLEY REDESIGN CASE STUDY
    Its own page inside the shared overlay: `caseStudy: { bradley: true }` on
-   the project routes renderCaseStudy here, and .is-case hides the photo wall
-   and the write-up column exactly as it does for Pot Clip.
+   the project sends renderCaseStudy here.
 
-   THE COPY, ORDER AND LAYOUT ARE JACK'S WIREFRAME, WORD FOR WORD (December
-   2026). Do not add sections, lines or labels to it, and no all-caps label
-   above a heading.
+   THE DESIGN AND THE WORDS ARE JACK'S, from the handoff he made in Claude
+   Design (December 2026, reference/page.html at 1440 wide). Every visible line
+   is word for word; do not add sections, labels, captions or intro lines, no
+   em dashes or middle dots, no all-caps label above a heading and no rules
+   between sections. Below 1440 the order and look stay the same.
+
+   In order: the opening (title, statements, chips, then the mockup over a
+   black band), the sticky section bar, How it went, The old page, 1. Research,
+   2. Planning, 3. Team version, 4. My redesign (side by side, section by
+   section, phone screens), 5. Comparing the two pages, Figma files and Next
+   steps. A section runs until the next bar link's section starts.
 
    ENGLISH ONLY, ON PURPOSE FOR NOW. The panel gets lang="en" so a screen
    reader and the hyphenator are not lied to when the site is in another
-   language; the chrome (back button, next-project label) is translated as
-   everywhere else.
+   language; the chrome (back buttons, chips, next-project label) is
+   translated as everywhere else.
 
    THE PATHS ARE WRITTEN OUT so tools/asset-rev.js can hash them and audit.js
    can check each file and its webp sibling exist.
@@ -1579,11 +1586,16 @@ function renderCaseStudy(data) {
 const BD_FIGMA = 'https://www.figma.com/design/NCNlqbXPnflrCbrr4xNsb2/Murray_Bradley-GX-Redesign?node-id=0-1';
 
 const BD_PIC = {
-  hero:     { src: '/assets/projects/bradley-redesign/redesign-hero.jpg?v=75db5a9c', w: 1440, h: 990 },
-  original: { src: '/assets/projects/bradley-redesign/original-full.jpg?v=4900e621', w: 2000, h: 3452 },
-  team:     { src: '/assets/projects/bradley-redesign/team-full.jpg?v=8d77419d', w: 2000, h: 11828 },
-  redesign: { src: '/assets/projects/bradley-redesign/redesign-full.jpg?v=01e9ecdb', w: 2000, h: 8928 },
-  teamHero: { src: '/assets/projects/bradley-redesign/team-hero.jpg?v=afe81410', w: 2160, h: 1500 },
+  original:  { src: '/assets/projects/bradley-redesign/original-full.jpg?v=4900e621', w: 2000, h: 3452 },
+  team:      { src: '/assets/projects/bradley-redesign/team-full.jpg?v=8d77419d', w: 2000, h: 11828 },
+  redesign:  { src: '/assets/projects/bradley-redesign/redesign-full.jpg?v=01e9ecdb', w: 2000, h: 8928 },
+  teamHero:  { src: '/assets/projects/bradley-redesign/team-hero.jpg?v=afe81410', w: 2160, h: 1500 },
+  hero:      { src: '/assets/projects/bradley-redesign/redesign-hero.jpg?v=75db5a9c', w: 1440, h: 990 },
+  journey:   { src: '/assets/projects/bradley-redesign/journey-map-thumb.jpg?v=035591f6', w: 1861, h: 1230 },
+  wfProgram: { src: '/assets/projects/bradley-redesign/wireframe-program.jpg?v=e01f2945', w: 980, h: 1859 },
+  wfHome:    { src: '/assets/projects/bradley-redesign/wireframe-homepage.jpg?v=69744686', w: 655, h: 1401 },
+  figma:     { src: '/assets/projects/bradley-redesign/figma-working-file.jpg?v=722d7541', w: 2400, h: 1439 },
+  phones:    { src: '/assets/projects/bradley-redesign/phones.webp?v=9a84fe81', w: 2400, h: 1600 },
   s1: { src: '/assets/projects/bradley-redesign/section-1-hero.jpg?v=ab2b21a0', w: 2160, h: 1478 },
   s2: { src: '/assets/projects/bradley-redesign/section-2-study.jpg?v=477dfc10', w: 2160, h: 1134 },
   s3: { src: '/assets/projects/bradley-redesign/section-3-need.jpg?v=75e570ee', w: 2160, h: 551 },
@@ -1596,280 +1608,282 @@ const BD_PIC = {
 };
 
 const BD_SECTIONS = [
-  ['problem', 'The problem'], ['research', 'Research'], ['journey', 'Journey map'],
-  ['team', 'Team version'], ['redesign', 'Key changes'], ['rest', 'Other sections'],
-  ['phone', 'On a phone', 'Then I made it work on a phone'],
-  ['versions', 'Side by side'], ['files', 'Figma files'], ['next', 'Next steps'],
+  ['how', 'How it went'], ['old', 'The old page'], ['research', 'Research'],
+  ['planning', 'Planning'], ['team', 'Team version'], ['redesign', 'My redesign'],
+  ['compare', 'Comparing them'], ['figma', 'Figma files'],
 ];
 
 /* one picture, through the site's own mediaTag (webp + jpg, width and height,
    lazy unless eager). `zoom` gives it data-full, which is what the lightbox,
    the cursor dot and the zoom tip all key off. */
-function bdPic(key, alt, zoom, eager) {
+function bdPic(key, alt, zoom) {
   const p = BD_PIC[key];
   return mediaTag({ src: p.src, w: p.w, h: p.h, alt, full: zoom ? p.src : '' },
-    'bradley-redesign', 0, 'Bradley Program Page', eager);
-}
-const bdFig = (key, alt, eager) => '<figure class="cs-fig">' + bdPic(key, alt, true, eager) + '</figure>';
-
-/* a detail of the original page, cut with CSS from the file the problem
-   section already loads. [x, y, width, height] are measured on a 1440 wide
-   page, so a sharper export of the same page needs no change here; a
-   re-captured page does. `mark` is an outline as percentages of the cut. */
-function bdCrop(box, label, max, mark) {
-  const [x, y, w, h] = box;
-  const pc = (n, of) => (n / of * 100).toFixed(2) + '%';
-  return '<span class="bd-crop" role="img" aria-label="' + label + '" style="aspect-ratio:' + w + '/' + h
-    + ';max-width:' + max + 'px;--cw:' + pc(1440, w) + ';--cx:-' + pc(x, w) + ';--cy:-' + pc(y, h) + '">'
-    + bdPic('original', '', false)
-    + (mark ? '<i style="left:' + mark[0] + '%;top:' + mark[1] + '%;width:' + mark[2] + '%;height:' + mark[3] + '%"></i>' : '')
-    + '</span>';
+    'bradley-redesign', 0, 'Bradley Program Page');
 }
 
-/* THE PAGE MAP: the redesigned page as a strip of ten blocks at their real
-   proportions, with the blocks this section is about in red. The same ten
-   heights draw both sizes (the small one beside a question and the taller one
-   beside a section), since the blocks are flex-grow shares. */
-const BD_MAP = [39.4, 30.2, 14.7, 17.9, 36, 33.8, 28.2, 25.3, 16.2, 15.4];
-const BD_TONE = ['bd-t2', 'bd-t0', 'bd-t1', 'bd-t2', 'bd-t0', 'bd-t1', 'bd-t0', 'bd-t1', 'bd-t2', 'bd-t3'];
-const bdMap = (on, cls, numbered) => '<div class="bd-map ' + cls + '" aria-hidden="true">'
-  + BD_MAP.map((h, i) => '<span class="' + (on.includes(i) ? 'is-on' : BD_TONE[i]) + '" style="flex-grow:' + h + '">'
-    + (numbered && on.includes(i) ? i + 1 : '') + '</span>').join('')
-  + '</div>';
+/* the sections the stylesheet needs to tell apart, written out so audit.js can find them */
+const BD_CLASS = { old: 'bd-old', research: 'bd-research', planning: 'bd-planning', team: 'bd-team', figma: 'bd-figma' };
+const BD_ROW = ['bd-row-0', 'bd-row-1', '', ''];
+const bdSec = (id, body) => '<section class="bd-section ' + (BD_CLASS[id] || '') + '" id="bd-' + id + '" tabindex="-1">' + body + '</section>';
+/* a heading on the left and its paragraph on the right */
+const bdHead = (h, p, cls) => '<div class="bd-head2 ' + (cls || '') + '">' + h + '<p>' + p + '</p></div>';
+/* the slim label sitting on top of a picture */
+const bdTag = (text, mine) => '<span class="bd-label' + (mine ? ' is-mine' : '') + '">' + text + '</span>';
+const bdNum = (n) => '<b class="bd-num" aria-hidden="true">' + n + '</b>';
+const bdNote = (n, title, text, style) => '<li' + (style || '') + '>' + bdNum(n)
+  + '<div><h5>' + title + '</h5><p>' + text + '</p></div></li>';
 
-/* the title is the section bar's own label, so the two cannot drift */
-const bdSec = (id, body) =>
-  '<section class="bd-section" id="bd-' + id + '" tabindex="-1">'
-  + '<h3 class="cs-h">' + BD_SECTIONS.find((s) => s[0] === id).slice(1).pop() + '</h3>' + body + '</section>';
+/* the person icon, and a row of them with its count as the text version */
+const bdPerson = (on) => '<svg class="bd-person' + (on ? ' is-on' : '') + '" viewBox="0 0 30 57" aria-hidden="true" focusable="false"><circle cx="15" cy="9" r="9"/><path d="M2 32a13 11 0 0 1 26 0v25H2z"/></svg>';
+const bdPeople = (on, of, cls) => '<span class="' + cls + '" role="img" aria-label="' + on + ' of ' + of + '">'
+  + Array.from({ length: of }, (_, i) => bdPerson(i < on)).join('') + '</span>';
+
+/* the purple face stickers on the journey map */
+const BD_MOUTH = {
+  smile: '<path d="M8.5 16.5c1.6 2.6 3.5 3.6 5.5 3.6s3.9-1 5.5-3.6"/>',
+  grin: '<path d="M7 14h14c0 4.2-3 7-7 7s-7-2.8-7-7z" fill="#1A1A18"/>',
+  frown: '<path d="M8.5 20c1.6-2.6 3.5-3.6 5.5-3.6s3.9 1 5.5 3.6"/>',
+};
+const bdFace = (mood, turn) => '<span class="bd-face" aria-hidden="true" style="--turn:' + turn + 'deg"><svg viewBox="0 0 28 28" focusable="false">'
+  + '<circle cx="14" cy="14" r="14" fill="#C79BF2" stroke="none"/><path d="M10 9.5v1.5M18 9.5v1.5" stroke-width="2.6"/>' + BD_MOUTH[mood] + '</svg></span>';
 
 function renderBradleyStudy(data) {
-  const facts = [
-    ['Context', 'UX course, team of five, then solo'],
-    ['Timeline', 'About seven weeks as a team, then solo through December 2026'],
-    ['Role', 'Navigation, carousel, career stats, fonts and journey map for the team, then the full redesign on my own'],
-    ['Tools', 'Figma, FigJam, Google Forms'],
-  ];
-  const cards = [
-    ['Problem', 'It’s mostly blocks of text, and it looks like every other program page at Bradley. Classes and cost are a click away.'],
-    ['Solution', 'Nine short sections that answer what students look for, from classes to cost to how to apply.'],
-    ['Outcome', 'Our team version was graded. I kept going, reworked the whole page, and designed three key sections for phones.'],
-  ];
+  const opening = '<header class="bd-open">'
+    + '<div class="bd-top"><div class="cs-title-slot"></div>'   // the permanent <h2>, moved in by fillProjectDetail
+      + '<div><p class="bd-lead">I redesigned Bradley University’s program page for its new Graphic and UX Design major, so students can find the classes, the cost and how to apply all in one place.</p>'
+      + '<p class="bd-sub">It started as a class project with four teammates. After it was graded, I redesigned the whole page on my own.</p>'
+      + '<ul class="cs-tags"><li class="cs-tags-cat"></li>' + data.skills.map((k) => csText('li', 'cs-tag', k)).join('') + '</ul>'
+    + '</div></div>'
+    + '<div class="bd-hero"><div class="bd-band" aria-hidden="true"></div><div class="bd-hero-in">'
+      + '<div class="bd-facts">'
+        + '<div><h3 class="bd-fact-h is-mine">My redesign</h3><p class="bd-fact-when">November to December 2026, about 80 hours</p><p class="bd-fact-main">I redesigned every section on my own and added phone screens.</p></div>'
+        + '<div><h3 class="bd-fact-h">Class project</h3><p class="bd-fact-when">Spring 2026, about 10 weeks, team of five</p><p>I worked on the research and made the journey map, then designed the header, the career section and a photo carousel.</p></div>'
+        + '<div><h3 class="bd-fact-t">Tools</h3><p>Figma, FigJam, Google Forms</p></div>'
+      + '</div>' + bdMock() + '</div></div>'
+    + '</header>';
 
-  /* [title, text, box on the screenshot as left, top, width, height in %]. The
-     frame shows the page down to where its footer starts, so the percentages
-     are of that crop and not of the whole file. */
+  /* a direct child of the page's own block, so it stays stuck to the end */
+  const bar = '<nav class="bd-bar" data-bd-bar aria-label="Case study sections">'
+    + '<button type="button" class="bd-bar-back" data-bd-back><span aria-hidden="true">←</span>'
+      + '<span class="bd-back-t" data-i18n="project.back">' + escapeAttr(T.t('project.back') || '') + '</span></button>'
+    + '<button type="button" class="bd-bar-menu" aria-expanded="false" aria-controls="bdMenu" data-bd-menu-btn><span data-bd-title>How it went</span><span aria-hidden="true">▾</span></button>'
+    + '<ul class="bd-menu" id="bdMenu">' + BD_SECTIONS.map((s) => '<li><a href="#bd-' + s[0] + '" data-bd-go="' + s[0] + '">' + s[1] + '</a></li>').join('') + '</ul>'
+    + '</nav>';
+
+  const step = (pic, title, text) => '<li><div class="bd-thumb">' + pic + '</div><h4>' + title + '</h4><p>' + text + '</p></li>';
+  const how = bdSec('how',
+    '<h3 class="bd-h">How it went</h3>'
+    + '<div class="bd-steps">'
+      + '<div class="bd-steps-team"><p class="bd-span">With my team</p><ol>'
+        + step(bdPic('journey', ''), '1. Research', 'We compared other schools’ sites, surveyed six students and mapped how they pick a college.')
+        + step(bdPic('wfProgram', ''), '2. Planning', 'We made wireframes and talked through what the page needed.')
+        + step(bdPic('teamHero', ''), '3. Team version', 'Five of us designed the page and turned it in.')
+      + '</ol></div>'
+      + '<div class="bd-steps-mine"><p class="bd-span is-mine">On my own</p><ol start="4">'
+        + step(bdPic('hero', ''), '4. My redesign', 'I redid the whole page.')
+        + step('<span class="bd-tally" role="img" aria-label="10 of 12">' + Array.from({ length: 12 }, (_, i) => bdPerson(i < 10)).join('') + '</span>',
+          '5. Comparing', '12 classmates and colleagues compared the old page with mine.')
+      + '</ol></div>'
+    + '</div>');
+
+  /* [title, text, marker left %, marker top %] on the full old page */
   const issues = [
-    ['It opens with a wall of text', 'Two paragraphs about UX in general come before anything about Bradley.', [1.3, 37.8, 66, 16.8]],
-    ['Apply gets lost', 'It’s one of four matching red buttons, above seventeen links.', [72, 37.4, 24.8, 48.4]],
-    ['The answers are a click away', 'Classes sit behind one button, and cost is a Scholarships link in the sidebar.', [1.3, 67.8, 66, 18.8]],
+    ['Starts with a wall of text', 'Two paragraphs about UX in general, before anything about Bradley.', -5, 29.4],
+    ['Apply blends in', 'One of four matching red buttons, with seventeen links under them.', 99, 30.2],
+    ['Classes are on another page', 'One Course Requirements button and no class names.', -5, 55.4],
+    ['Cost is on another page', 'The only way to it is a Scholarships link.', 99, 54],
+    ['Numbers have no source', 'You can’t tell where the salary or job growth comes from.', -5, 20.6],
+    ['Looks like every other program', 'All of Bradley’s program pages share this layout.', -5, 0.8],
   ];
-  const problem = bdSec('problem',
-    '<p class="bd-lede">The page Bradley has now, with three problems marked.</p>'
-    + '<div class="bd-audit"><div class="bd-shot">' + bdFig('original', 'The original program page with three areas outlined and numbered')
-      + issues.map((s, i) => '<span class="bd-mark" aria-hidden="true" style="left:' + s[2][0] + '%;top:' + s[2][1] + '%;width:' + s[2][2] + '%;height:' + s[2][3] + '%"><b>' + (i + 1) + '</b></span>').join('')
-    + '</div><div class="bd-audit-side"><ol class="bd-issues">'
-      + issues.map((s, i) => '<li><span class="bd-num" aria-hidden="true">' + (i + 1) + '</span><div><h4 class="bd-h5">' + s[0] + '</h4><p>' + s[1] + '</p></div></li>').join('')
-    + '</ol><p class="bd-note">Bradley’s program pages all share this layout, so it feels familiar. But the strongest design programs we studied gave theirs its own look.</p></div></div>');
+  const pin = (n, x, y) => '<b class="bd-pin" aria-hidden="true" style="left:' + x + '%;top:' + y + '%">' + n + '</b>';
+  const old = bdSec('old',
+    '<div class="bd-old-words"><h3 class="bd-h">The old page</h3>'
+    + '<p class="bd-intro">This is the page Bradley has now. It showed me what was missing, but the research is what I designed from.</p>'
+    + '<ol class="bd-notes">' + issues.map((s, i) => bdNote(i + 1, s[0], s[1])).join('') + '</ol></div>'
+    + '<div class="bd-old-shot">' + bdTag('Old page') + '<div class="bd-frame"><div class="bd-pins">'
+      + bdPic('original', 'The old page, full length', true)
+      + issues.map((s, i) => pin(i + 1, s[2], s[3])).join('') + '</div></div></div>');
 
-  const told = [
-    [5, 'compared costs and financial aid', 'Gave cost its own section'],
-    [4, 'looked for their major first', 'Put the program name first and classes right after'],
-    [4, 'researched on a laptop or desktop', 'Designed for desktop first, then phones'],
-    [3, 'visited more than ten college websites', 'Kept sections short, with headings you can skim'],
-    [3, 'said the website didn’t affect their decision', 'Focused on getting them to the next step'],
-    [0, 'read about faculty', 'Turned a searchable grid into one row of four'],
+  const schools = [
+    ['Loyola Maryland', ['Homepage', 'Navigation', 'Department page', 'Program search', 'Site search', 'Looks', 'Overall'], 'Big photos, a simple menu with search built in, easy program filters and a consistent look on every page.'],
+    ['Boston University', ['Program page'], 'A clear hook, good photos and videos, and student stories.'],
+    ['Holy Cross', ['Admissions'], 'It only takes a few clicks, and the information is clear.'],
   ];
-  const wins = [
-    ['A next step near the top', 'Loyola University Maryland did this best. I put Apply Today and Plan Your Visit in the hero.'],
-    ['Real photos of students', 'Boston University did this best. I used photos from Bradley’s own shoots.'],
-    ['Stories from students', 'Boston University again. I used one short quote.'],
+  const said = [
+    [6, 'Compared costs and financial aid', 'It has its own section now'],
+    [5, 'Said the course list mattered most on a program page', 'Class names right after the hero'],
+    [4, 'Looked for their major first', 'Program name first'],
+    [0, 'Read about faculty', 'The big faculty grid became one row'],
   ];
-  const research = bdSec('research',
-    '<p class="bd-lede">We surveyed first-year Bradley students who had just finished their college search. Only five answered, so I used the results as a starting point.</p>'
-    + '<p class="bd-highlight">I didn’t expect cost to belong on a program page, but all five students said they compared it.</p>'
-    + '<ul class="bd-stats">' + told.map((r) => '<li><p class="bd-stat"><strong>' + r[0] + '</strong> of 5</p>' + '<p class="bd-said">' + r[1] + '</p><p class="bd-did"><span aria-hidden="true">→ </span>' + r[2] + '</p></li>').join('') + '</ul>'
-    + '<div class="bd-group"><h4 class="bd-h4">What other schools did well</h4>'
-    + '<p class="bd-lede">We compared university websites in nine categories and voted on a winner in each. Three things stood out.</p></div>'
-    + '<div class="bd-wins">' + wins.map((w) => '<div><h4 class="bd-h5">' + w[0] + '</h4><p>' + w[1] + '</p></div>').join('') + '</div>');
-
-  const asks = [
-    [[0, 1], 'Awareness', 'Is this going to have what I’m looking for?', 'Two paragraphs about UX in general', 'Header and hero, What You’ll Study'],
-    [[2, 3, 4], 'Exploration', 'Can I see myself here?', 'A short list of learning experiences', 'Everything You’ll Need, the student quote, Tour the Studios'],
-    [[5], 'Comparison', 'What careers can I get from this?', 'Two stats without sources and a list of job titles', 'What Happens After Bradley'],
-    [[7], 'Consideration', 'Can I afford this?', 'A Scholarships link in the sidebar', 'What It Really Costs'],
-    [[8], 'Decision', 'What do I need to submit?', 'Apply, in a sidebar of seventeen links', 'Apply to GX, in three steps'],
-  ];
-  const journeyRows = [
+  const stages = [['Awareness', '#FFC470', 'smile', -9], ['Exploration', '#FFBDF2', 'grin', 7], ['Comparison', '#D9B8FF', 'frown', -6],
+    ['Consideration', '#80CAFF', 'frown', 9], ['Decision', '#85E0A3', 'grin', -8]];
+  const map = [
     ['What they ask', 'Is this going to have what I’m looking for?', 'Can I see myself here?', 'What careers can I get from this?', 'Can I afford this?', 'Can I see myself here for four years?'],
-    ['How they feel', 'Curious, a little nervous', 'Curious, excited', 'Analytical, stressed', 'Nervous, hopeful', 'Excited, relieved'],
+    ['How they feel', 'Curious but nervous', 'Curious and excited', 'Focused but stressed', 'Nervous but hopeful', 'Excited and relieved'],
     ['Pain point', 'Unclear what the school is known for', 'Pages feel generic, like every other college', 'Career outcomes not clearly shown', 'Application steps are unclear', 'Committing feels like too many steps'],
     ['How might we', 'Give quick summaries of what the school offers', 'Show what makes it different', 'Show career outcomes clearly', 'Give a clear step-by-step guide', 'Make committing feel simple'],
   ];
-  const journey = bdSec('journey',
-    '<p class="bd-lede">I mapped five stages of choosing a college, and the question that comes with each one. The red blocks show where my page answers it.</p>'
-    + '<ol class="bd-journey">' + asks.map((a, i) => '<li class="bd-stage">'
-      + '<div class="bd-stage-top">' + bdMap(a[0], 'is-small', false) + '<span class="bd-stage-n">' + (i + 1) + '. ' + a[1] + '</span></div>'
-      + '<p class="bd-q">“' + a[2] + '”</p>'
-      + '<div><p class="bd-meta">Original page</p><p>' + a[3] + '</p></div>'
-      + '<div><p class="bd-meta is-mine">My redesign</p><p class="bd-changed">' + a[4] + '</p></div></li>').join('') + '</ol>'
-    + '<details class="bd-details"><summary>See the full journey map</summary>'
-      + '<div class="bd-scroll" tabindex="0" role="region" aria-label="The full journey map"><table class="bd-table"><thead><tr><td></td>'
-      + ['Awareness', 'Exploration', 'Comparison', 'Consideration', 'Decision'].map((h) => '<th scope="col">' + h + '</th>').join('')
-      + '</tr></thead><tbody>' + journeyRows.map((r) => '<tr>' + r.map((c, i) => i
-        ? '<td>' + c + '</td>' : '<th scope="row">' + c + '</th>').join('') + '</tr>').join('')
-      + '</tbody></table></div></details>');
+  const hue = (s) => ' style="--stage:' + s[1] + '"';
+  const face = (s, row) => row === 1 ? bdFace(s[2], s[3]) : '';
+  /* the map is a real table on a wide screen; on a phone it is one block per
+     stage, so it is written out both ways and CSS shows one */
+  const table = '<table class="bd-map-table"><thead><tr><td></td>' + stages.map((s) => '<th scope="col"' + hue(s) + '>' + s[0] + '</th>').join('') + '</tr></thead><tbody>'
+    + map.map((r, row) => '<tr class="' + BD_ROW[row] + '"><th scope="row">' + r[0] + '</th>'
+      + stages.map((s, i) => '<td' + hue(s) + '>' + r[i + 1] + face(s, row) + '</td>').join('') + '</tr>').join('')
+    + '</tbody></table>';
+  const blocks = '<ol class="bd-map-list">' + stages.map((s, i) => '<li' + hue(s) + '><h5>' + s[0] + '</h5><dl>'
+    + map.map((r, row) => '<div class="' + BD_ROW[row] + '"><dt>' + r[0] + '</dt><dd>' + r[i + 1] + face(s, row) + '</dd></div>').join('')
+    + '</dl></li>').join('') + '</ol>';
 
-  const mine = ['Journey map', 'Fonts and heading sizes', 'Colors and icons', 'Header and navigation', 'Career stats', 'Carousel and pagination'];
-  const people = [
-    ['Andrew', 'Creative direction, About the Program, faculty grid'],
+  const research = bdSec('research',
+    bdHead('<h3 class="bd-h is-big">1. Research</h3>', 'Before we designed anything, we looked at how other schools do it and asked students what they look for.', 'is-lead')
+    + '<div class="bd-part">' + bdHead('<h4 class="bd-h">School comparison</h4>', 'Our professor picked two conferences of schools for us to look at. We compared all 21 websites and chose our favorite in nine categories. Loyola was our favorite overall, but two other schools did one thing better.')
+      + '<table class="bd-schools"><thead><tr><th scope="col">School</th><th scope="col">Our favorite for</th><th scope="col">What we liked</th></tr></thead><tbody>'
+      + schools.map((s, i) => '<tr><th scope="row">' + s[0] + '</th><td><ul class="bd-wons' + (i ? '' : ' is-loyola') + '">' + s[1].map((w) => '<li>' + w + '</li>').join('') + '</ul></td><td>' + s[2] + '</td></tr>').join('')
+      + '</tbody></table></div>'
+    + '<div class="bd-part">' + bdHead('<h4 class="bd-h">What students said</h4>', 'We surveyed first-year Bradley students who had just finished looking at colleges. Only six answered, so I used it to decide what to work on first.')
+      + '<ul class="bd-said">' + said.map((r) => '<li><h5>' + r[1] + '</h5>' + bdPeople(r[0], 6, 'bd-six') + '<p>' + r[2] + '</p></li>').join('') + '</ul></div>'
+    + '<div class="bd-part">' + bdHead('<h4 class="bd-h">Journey map</h4>', 'Then I put it all on a map of how someone picks a college. The steps to apply were the least clear part, so my redesign ends with them.')
+      + table + blocks + '</div>');
+
+  const wire = (key, label, cls) => '<figure class="bd-wire ' + cls + '">' + bdTag(label) + '<div class="bd-frame">' + bdPic(key, label, true) + '</div></figure>';
+  const planning = bdSec('planning',
+    '<div class="bd-plan-words"><h3 class="bd-h is-big">2. Planning</h3><p class="bd-intro is-ink">Then we used the research to plan the page.</p>'
+    + '<div><h4>Program page</h4><p>A quick summary, career numbers and student work. It still had the old sidebar.</p></div>'
+    + '<div><h4>Homepage</h4><p>No sidebar, and every section goes the full width. My final page is closer to this one.</p></div>'
+    + '<div><h4>Why the homepage isn’t here</h4><p>Every team in the class was going to design both. Our professor cut the homepage so there’d be enough time, and we made a longer program page instead.</p></div>'
+    + '<p class="bd-credit">Andrew made the program page wireframe and Charlie made the homepage one. We planned them together.</p></div>'
+    + '<div class="bd-wires">' + wire('wfProgram', 'Program page wireframe', 'is-program') + wire('wfHome', 'Homepage wireframe', 'is-home') + '</div>');
+
+  /* the team page in three pieces: cut at y 3960 and 7560 of 11828, with the
+     markers at y 2190, 3990, 5180 and 10640 */
+  const cuts = [[0, 3960, [[1, 2190]]], [3960, 7560, [[2, 3990], [3, 5180]]], [7560, 11828, [[4, 10640]]]];
+  const pc = (n, of) => (n / of * 100).toFixed(3);
+  const pieces = cuts.map((c, i) => {
+    const [from, to, marks] = c;
+    return '<div class="bd-cut" style="flex:1 1 0;min-width:0"><div class="bd-cut-win" style="aspect-ratio:2000/' + (to - from) + '">'
+      + bdPic('team', 'Team version, part ' + (i + 1) + ' of 3', true).replace('<img ', '<img style="top:-' + pc(from, to - from) + '%" ')
+      + marks.map((m) => '<b class="bd-pin is-in" aria-hidden="true" style="top:' + pc(m[1] - from, to - from) + '%">' + m[0] + '</b>').join('')
+      + '</div></div>';
+  }).join('');
+  const flaws = [
+    ['Styles don’t match', 'The fonts, colors and widths change between sections.'],
+    ['Too many repeats', 'There are two quotes and two carousels.'],
+    ['The chart is hard to read', 'Our reviewers thought the donut was too much.'],
+    ['Still no classes or cost', 'You had to leave the page for both.'],
+  ];
+  const crew = [
+    ['Me', 'Navigation, carousel, career numbers, type, icons and the journey map'],
+    ['Andrew', 'Creative direction, About the Program, faculty'],
     ['Jessie', 'Copywriting'],
-    ['Caitlin', 'Hero, final call to action, logos, one carousel'],
+    ['Caitlin', 'Hero, last call to action, logos, one carousel'],
     ['Charlie', 'Footer, quotes, links, empathy map'],
   ];
-  const heard = [
-    ['Parts were still too wordy', 'Most sections have one or two lines of text'],
-    ['Fonts and left edges didn’t match', 'One set of fonts, and one left edge down the whole page'],
-    ['The donut chart was too much', 'Three numbers in a row'],
-    ['The breadcrumbs sat too low', 'They’re in the red bar, right under the menu'],
-  ];
   const team = bdSec('team',
-    '<p class="bd-lede">Five of us split up the page and had about seven weeks. Our version was much easier to scan than the original, but you could tell different people made it. Fonts, colors and widths changed from section to section.</p>'
-    + '<p class="bd-lede">After it was graded, I still saw a lot to fix, so I kept going on my own.</p>'
-    + '<div class="bd-team"><div class="bd-team-side"><h4 class="bd-h5">My part of the team page</h4>'
-      + '<ul class="bd-mine">' + mine.map((m) => '<li>' + m + '</li>').join('') + '</ul>'
-      + '<dl class="bd-people">' + people.map((p) => '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>').join('') + '</dl></div>'
-    + bdFig('teamHero', 'First screen of the team version') + '</div>'
-    + '<div class="bd-group"><h4 class="bd-h4">Two rounds of feedback</h4>'
-    + '<p class="bd-lede">Our professor and Bradley’s web director both reviewed our designs. This is the feedback that shaped the final page most.</p></div>'
-    + '<table class="bd-heard"><thead><tr><th scope="col">What we heard</th><th scope="col">What’s on the page now</th></tr></thead><tbody>'
-    + heard.map((h) => '<tr><td>' + h[0] + '</td><td>' + h[1] + '</td></tr>').join('') + '</tbody></table>');
+    '<div class="bd-team-top"><div><h3 class="bd-h is-big">3. Team version</h3>'
+    + '<p class="bd-intro is-ink">Then the five of us split up the sections and designed it. It was easier to scan than the old page, but you could tell five people made it.</p>'
+    + '<ol class="bd-notes">' + flaws.map((f, i) => bdNote(i + 1, f[0], f[1])).join('') + '</ol></div>'
+    + '<div>' + bdTag('Team version, before my redesign') + '<div class="bd-cuts">' + pieces + '</div></div></div>'
+    + '<ul class="bd-crew">' + crew.map((c) => '<li><h4>' + c[0] + '</h4><p>' + c[1] + '</p></li>').join('') + '</ul>'
+    + '<p class="bd-big">After it was graded, I still saw a lot I wanted to fix. So I redid the whole page on my own.</p>');
 
-  /* [picture, place on the page (BD_MAP index), alt, title, what, why, before] */
-  const keys = [
-    ['s1', 0, 'Red section bar above the hero photo and program card', 'Apply and Visit are on the first screen',
-      'The program name, the degrees and both buttons share one card. The red bar links to courses, careers, cost and how to apply.',
-      'Four of five students looked for their major first.',
-      'Apply was one of four matching buttons in a sidebar, above seventeen links.',
-      bdCrop([1030, 735, 370, 262], 'The original sidebar buttons: Apply, Visit, Request Information and Give', 280)],
-    ['s2', 1, 'What You’ll Study section with three areas and their classes', 'Real classes come right after the hero',
-      'Three areas of study with class names, then a short comparison of the BA or BS and the BFA.',
-      'The journey map flagged pages that feel like every other college’s. Class names are specific to Bradley.',
-      'One button to the course requirements.',
-      bdCrop([14, 1372, 640, 128], 'The original Program Details heading with a single Course Requirements button', 420)],
-    ['s6', 5, 'What Happens After Bradley section with three sourced numbers', 'Career numbers show their sources',
-      'Three numbers, each with its source, then the companies where students intern.',
-      'I don’t often see schools do this. It lets students check the numbers for themselves.',
-      'Two career stats with no sources and a list of job titles.',
-      bdCrop([130, 500, 720, 112], 'The original career stats: a $98,000 median salary and 20% job growth, with no sources', 420)
-        + bdCrop([40, 1632, 300, 100], 'The original list of job titles: Graphic Designers, Usability Analysts, Interaction Designers', 300)],
-    ['s8', 7, 'Cost section with $24,703 average after aid in red', 'The price after aid comes first',
-      'The average after aid is the only number in red. I kept the $59,058 listed price in plain sight, and every number has a source.',
-      'All five students compared costs. When I showed people the career section, they liked seeing the sources, so I added them here too.',
-      'A Scholarships link in the sidebar.',
-      bdCrop([1037, 1214, 350, 240], 'The original sidebar links, with Scholarships outlined', 260, [8, 57, 34, 13]),
-      'I made more than a dozen versions of this section and used the research to choose between them.'],
-    ['s9', 8, 'Apply to GX section with three numbered steps', 'The page ends with three steps to apply',
-      'Apply early by November 1, file the FAFSA, then compare your costs.',
-      'The journey map showed that the application steps were unclear.',
-      'An Apply button with no steps.'],
+  /* [title, text, place as % of that page's height] */
+  const took = [
+    ['Journey section', 'The rest of the page already covered it.', 12.3],
+    ['Donut chart', 'It’s three numbers in a row now.', 46.1],
+    ['Second carousel and quote', 'One of each was enough.', 64.3],
+    ['Faculty search', 'Nobody in the survey read about faculty.', 82],
   ];
+  const added = [
+    ['Class names', 'Right after the hero.', 15.7],
+    ['Sources', 'On every career and cost number.', 54.1],
+    ['A cost section', 'The price after aid comes first.', 78.2],
+    ['Three steps to apply', 'So the page ends with what to do next.', 88.1],
+  ];
+  const sideNotes = (list, cls) => '<ol class="bd-notes bd-side-notes ' + cls + '">'
+    + list.map((n, i) => bdNote(i + 1, n[0], n[1], ' style="--at:' + n[2] + '%"')).join('') + '</ol>';
+  const full = (key, label, list, cls, mine) => '<div class="bd-side-pic ' + cls + '">' + bdTag(label, mine) + '<div class="bd-frame' + (mine ? ' is-mine' : '') + '"><div class="bd-pins">'
+    + bdPic(key, label + ', full length', true)
+    + list.map((n, i) => '<b class="bd-pin is-in is-small-only" aria-hidden="true" style="top:' + n[2] + '%">' + (i + 1) + '</b>').join('')
+    + '</div></div></div>';
+  const kept = [
+    ['Apply and Visit at the top', 'Both buttons are still on the first screen.'],
+    ['The slanted red quote', 'It’s the one thing that breaks the grid.'],
+    ['Real Bradley photos', 'They’re all from Bradley’s own shoots.'],
+  ];
+  const side = '<div class="bd-side-wrap"><div class="bd-side">'
+    + '<h4 class="bd-side-h is-took">What I took out</h4>'
+    + full('team', 'Team version', took, 'is-team', false)
+    + full('redesign', 'My final design', added, 'is-final', true)
+    + '<h4 class="bd-side-h is-added">What I added</h4>'
+    + sideNotes(took, 'is-took') + sideNotes(added, 'is-added')
+    + '<div class="bd-kept"><h4>What I kept</h4>' + kept.map((k) => '<div><h5>' + k[0] + '</h5><p>' + k[1] + '</p></div>').join('') + '</div>'
+    + '</div></div>';
+
+  /* [picture, title, text, the old page line] */
+  const rows = [
+    ['s1', 'Hero', 'The program name, the degrees and both buttons are on the first screen. The header is based on Loyola’s: a few links, then one Explore button for the rest.', 'Old page: Apply was one of four red buttons in a sidebar.'],
+    ['s2', 'Classes', 'The class names are right after the hero, because five of six students said the course list mattered most.', 'Old page: you had to click to see a single class.'],
+    ['s3', 'Everything you’ll need', 'The team page opened with these. I moved them below the classes.'],
+    ['s4', 'Student quote', 'One quote instead of two. It’s a placeholder for now.'],
+    ['s5', 'Studio tour', 'One carousel instead of two. You can see the edge of the next photo, so you know there’s more.'],
+    ['s6', 'Career numbers', 'Every number has a source. I don’t see many schools do that.', 'Old page: two numbers with no source.'],
+    ['s7', 'Faculty', 'Four faces and a link. None of the six students read about faculty.'],
+    ['s8', 'Cost', 'The price after aid comes first. The listed price is still there, in the sentence next to it.', 'Old page: a Scholarships link.'],
+    ['s9', 'How to apply', 'Three steps, so students know what to do next.', 'Old page: an Apply button with no steps.'],
+  ];
+  const bySection = '<div class="bd-by">'
+    + '<div class="bd-by-row is-head"><div><h4 class="bd-h is-mid">Section by section</h4><p class="bd-intro">Here’s the whole page up close, top to bottom.</p></div><div class="bd-by-tag">' + bdTag('My final design', true) + '</div></div>'
+    + rows.map((r) => '<div class="bd-by-row"><div class="bd-by-words"><h5>' + r[1] + '</h5><p>' + r[2] + '</p>' + (r[3] ? '<p class="bd-was">' + r[3] + '</p>' : '') + '</div>'
+      + '<div class="bd-by-pic">' + bdPic(r[0], 'My final design: ' + r[1], true) + '</div></div>').join('')
+    + '</div>';
+
+  const phoneShot = (cls, alt) => '<div class="bd-phone ' + cls + '">' + bdPic('phones', alt, true) + '</div>';
+  const phones = '<div class="bd-phones-part"><div><h4 class="bd-h">Phone screens</h4><p class="bd-intro">The team project was desktop only, so I made three phone screens too.</p>'
+    + '<div class="bd-phone-notes"><div><h5>Hero</h5><p>No white card, so the title gets the full width.</p></div>'
+    + '<div><h5>Cost</h5><p>The price after aid gets the most room.</p></div>'
+    + '<div><h5>Apply</h5><p>The same three steps, with both buttons at the bottom.</p></div></div></div>'
+    + '<div class="bd-phones">' + phoneShot('is-1', 'My final design on a phone: the hero') + phoneShot('is-2', 'My final design on a phone: the cost section')
+      + phoneShot('is-3', 'My final design on a phone: how to apply') + '</div></div>';
+
   const redesign = bdSec('redesign',
-    '<p class="bd-lede">The five biggest changes, in page order.</p>'
-    + '<div class="bd-parts">' + keys.map((k) => '<article class="bd-part">' + bdMap([k[1]], 'is-big', true)
-      + '<div class="bd-part-body"><div class="bd-words"><h4 class="bd-h4">' + k[3] + '</h4><p>' + k[4] + '</p>'
-      + '<dl class="bd-why"><div><dt>Why</dt><dd>' + k[5] + '</dd></div>' + (k[8] ? '<div><dt>How I got here</dt><dd>' + k[8] + '</dd></div>' : '') + '<div><dt>Before</dt><dd>' + k[6] + (k[7] || '') + '</dd></div></dl></div>'
-      + bdFig(k[0], k[2]) + '</div></article>').join('') + '</div>');
+    bdHead('<h3 class="bd-h is-big">4. My redesign</h3>', 'First, what changed from the team version. Both pages are at the same scale, and mine is about a quarter shorter.', 'is-lead')
+    + side + bySection + phones);
 
-  const others = [
-    ['s3', 2, 'Everything You’ll Need section with four icons', 'Everything you’ll need',
-      'The team version opened with these. I moved them below the classes and cut each one to a single line.'],
-    ['s4', 3, 'Student quote on a slanted red band', 'Student quote',
-      'One quote instead of two. The name and words are placeholders.'],
-    ['s5', 4, 'Tour the Studios photo carousel', 'Studio tour',
-      'One carousel instead of two. The edge of the next photo shows there’s more.'],
-    ['s7', 6, 'Who You’ll Learn From section with four faculty', 'Faculty',
-      'The course plan called for this section, but none of the five students read about faculty. So it’s four faces and a link to the rest.'],
+  const asks = [
+    [12, 'Which page makes it clearer what you’d get out of the program?', ''],
+    [10, 'Which page let you find the cost of a year faster?', '*'],
+    [12, 'Which page felt like less work to read?', ''],
   ];
-  const cuts = [
-    ['The second carousel and quote', 'One of each made the point, so the second ones came out.'],
-    ['The journey section', 'Everything in it was already answered somewhere else.'],
-    ['The faculty search bar', 'Four faces and a link are enough.'],
-  ];
-  const rest = bdSec('rest',
-    '<ul class="bd-others">' + others.map((o) => '<li>' + bdMap([o[1]], 'is-mini', true)
-      + bdFig(o[0], o[2]) + '<div class="bd-cap"><h4 class="bd-h5">' + o[3] + '</h4><p>' + o[4] + '</p></div></li>').join('') + '</ul>'
-    + '<div class="bd-group"><h4 class="bd-h4">What I cut</h4></div>'
-    + '<div class="bd-wins">' + cuts.map((c) => '<div><h4 class="bd-h5">' + c[0] + '</h4><p>' + c[1] + '</p></div>').join('') + '</div>');
-
-  const ver = (key, name, sub, px, alt) => '<figure class="bd-ver"><figcaption><strong>' + name + '</strong><span>' + sub + '</span><span>' + px + '</span></figcaption>'
-    + bdFig(key, alt) + '</figure>';
-  const versions = bdSec('versions',
-    '<div class="bd-side"><div class="bd-vers">'
-    + ver('original', 'Original', 'The page Bradley has now', '2,486px tall', 'The original page, full length')
-    + ver('team', 'Team version', 'What the five of us turned in', '8,516px tall', 'The team version, full length')
-    + ver('redesign', 'My redesign', 'My own rework', '6,428px tall', 'My redesign, full length')
-    + '</div><div class="bd-side-words"><p class="bd-lede">All three pages at the same scale. Mine covers classes, cost and how to apply, and it’s still about a quarter shorter than the team version.</p>'
-    + '<p class="bd-hint">Select a page to read it up close.</p></div></div>');
-
-  /* the box is empty until Jack's wide screenshots of the files go in it */
-  const files = bdSec('files',
-    '<p class="bd-lede">Wide shots of the files where I worked through the designs.</p>'
-    + '<div class="bd-blank" aria-hidden="true"></div>'
-    + '<a class="bd-link" href="' + BD_FIGMA + '" target="_blank" rel="noopener">Open it in Figma <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>');
+  const key = (on, text) => '<li>' + bdPerson(on) + '<span>' + text + '</span></li>';
+  const compare = bdSec('compare',
+    bdHead('<h3 class="bd-h is-big">5. Comparing<br> the two pages</h3>', 'To see if it worked, I sent pictures of the old page and mine to 12 classmates and colleagues and asked three questions.', 'is-lead')
+    + '<div><ul class="bd-key">' + key(true, 'Picked my final design') + key(false, 'Picked the old page') + '</ul>'
+    + '<ul class="bd-asks">' + asks.map((a) => '<li><h4>' + a[1] + '</h4><span class="bd-twelve" aria-hidden="true">' + Array.from({ length: 12 }, (_, i) => bdPerson(i < a[0])).join('') + '</span>'
+      + '<p><b>' + a[0] + '</b> of 12' + a[2] + '</p></li>').join('') + '</ul>'
+    + '<p class="bd-star">*Two people picked the old page. They may have seen the salary number first. I also only gave them A or B, so next time I’d add “unsure.”</p>'
+    + '<h4 class="bd-word-h">One word for each page</h4><div class="bd-words">'
+      + '<div>' + bdTag('Old page') + '<p>Wordy, congested, tough</p></div>'
+      + '<div>' + bdTag('My final design', true) + '<p class="is-mine">Clear, engaging, flowing</p></div></div></div>');
 
   const nexts = [
-    ['Test it with students', 'So far I’ve only shown it to a few people. I’d ask first-year students to find the same things on both pages, like the cost and how to apply, and see which one answers them better.'],
-    ['Use real people', 'The student quote and faculty are made up for the design. A live page needs Bradley’s own students and professors.'],
-    ['Survey more students', 'Five answers gave me a place to start. I’d want many more before relying on them.'],
+    ['Test it with students', 'Twelve classmates and colleagues compared pictures. Next I’d watch first-year students use the real pages.'],
+    ['Use real people', 'The student quote and the faculty are made up for now. Bradley would need its own.'],
+    ['Survey more students', 'Six answers were enough to start with. I’d want a lot more.'],
   ];
-  const next = bdSec('next',
-    '<dl class="bd-next">' + nexts.map((n) => '<div><dt>' + n[0] + '</dt><dd>' + n[1] + '</dd></div>').join('') + '</dl>');
-
-  const phone = bdSec('phone',
-    '<p class="bd-lede">Our team only designed for desktop. I picked three key sections and worked out how each one fits on a small screen.</p>'
-    + '<figure class="bd-phones"><img data-full="/assets/projects/bradley-redesign/phones.webp?v=9a84fe81" src="/assets/projects/bradley-redesign/phones.webp?v=9a84fe81" width="2400" height="1600" loading="lazy" decoding="async" alt="Three phone screens from my redesign: the program header with Apply Today and Plan Your Visit, the cost section led by the $24,703 average after aid, and the three steps to apply."></figure>'
-    + '<ul class="bd-phone-caps"><li><strong>Hero.</strong> I took out the white card so the title has more room.</li>'
-    + '<li><strong>Cost.</strong> The price after aid gets the most space.</li>'
-    + '<li><strong>Apply.</strong> The same three steps, with both buttons at the bottom.</li></ul>');
+  const figma = bdSec('figma',
+    '<div>' + bdHead('<h3 class="bd-h is-fig">Figma files</h3>', 'My working file is messy, so I made a clean one for anyone who wants a closer look.', 'is-lead')
+    + '<div class="bd-files"><div>' + bdTag('Working file') + '<div class="bd-file is-work">' + bdPic('figma', 'Wide shot of my working Figma file', true) + '</div>'
+      + '<h4>My working file</h4><p>Every version I tried, from the first drafts to the last. Most of this didn’t make the final design.</p></div>'
+    + '<div>' + bdTag('My final design', true) + '<div class="bd-file is-final">' + bdMockArt() + '</div>'
+      + '<h4>The final file</h4><p>The link opens a clean file with only the final desktop and phone designs.</p>'
+      + '<a class="bd-btn" href="' + BD_FIGMA + '" target="_blank" rel="noopener">Open the final design <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div></div></div>'
+    + '<div><h4 class="bd-h is-fig">Next steps</h4><ul class="bd-next">' + nexts.map((n) => '<li><h5>' + n[0] + '</h5><p>' + n[1] + '</p></li>').join('') + '</ul></div>');
 
   projectCase.innerHTML = '<div class="bd" lang="en" data-lb-group="bradley">'
-    /* THE OPENING IS POT CLIP'S: title, credit line, lede, facts, tags and
-       brief on the left, the work on the right, then the three boxes. The
-       picture is the whole redesigned page cropped to the poster's shape. */
-    + '<header class="bd-head">'
-        + '<div class="cs-title-slot"></div>'   // the permanent <h2>, moved in by fillProjectDetail
-        + '<span class="cs-eyebrow">A program page redesign for Bradley University, 2026</span>'
-        + '<p class="cs-lede">Bradley’s program page makes students click away to see what they’ll study or what they’ll pay. I redesigned it so the answers are all on one page.</p>'
-        + bdMock()
-        + '<div class="bd-intro"><div>'
-        + '<dl class="cs-meta">' + facts.map((f) => '<div><dt class="cs-meta-k">' + f[0] + '</dt><dd class="cs-meta-v">' + f[1] + '</dd></div>').join('') + '</dl>'
-        + '<ul class="cs-tags"><li class="cs-tags-cat"></li>'
-          + data.skills.slice(0, -2).map((k) => csText('li', 'cs-tag', k)).join('')
-          + '<li class="cs-tag-pair">' + data.skills.slice(-2).map((k) => csText('span', 'cs-tag', k)).join('') + '</li></ul>'
-        + '</div>'
-        + '<div class="cs-brief"><h3 class="cs-brief-t">The brief</h3>'
-          + '<p class="cs-brief-b">Bradley’s UX major is becoming Graphic and UX Design. Redesign its program page for students who are choosing a college.</p></div>'
-      + '</div>'
-    + '</header>'
-    + '<ul class="cs-cards">' + cards.map((c) => '<li class="cs-card"><span class="cs-card-t">' + c[0] + '</span><p class="cs-card-b">' + c[1] + '</p></li>').join('') + '</ul>'
-    /* the slider: original on top, clipped from the right; the redesign under
-       it. Not zoomable, because a press on it is a drag. */
-    + '<section class="bd-compare" data-bd-compare aria-label="Before and after">'
-      + '<div class="bd-compare-win" style="--split: 50">'
-        + bdPic('hero', 'My redesign, first screen')
-        + '<div class="bd-layer-top">' + bdPic('original', 'The original page, first screen') + '</div>'
-        + '<span class="bd-line" aria-hidden="true"></span>'
-        + '<span class="bd-tag bd-tag-l" aria-hidden="true">Original</span><span class="bd-tag bd-tag-r" aria-hidden="true">My redesign</span>'
-      + '</div>'
-      + '<label class="bd-range"><span>Drag to compare</span>'
-      + '<input type="range" min="0" max="100" value="50" step="1" aria-valuetext="50% original, 50% my redesign"></label>'
-    + '</section>'
-    /* a direct child of the page's own block, so it stays stuck to the end */
-    + '<nav class="bd-bar" data-bd-bar aria-label="Case study sections">'
-      + '<button type="button" class="bd-bar-menu" aria-expanded="false" aria-controls="bdMenu" data-bd-menu-btn><span data-bd-title>The problem</span><span aria-hidden="true">▾</span></button>'
-      + '<ul class="bd-menu" id="bdMenu">' + BD_SECTIONS.map((s) => '<li><a href="#bd-' + s[0] + '" data-bd-go="' + s[0] + '">' + s[1] + '</a></li>').join('') + '</ul>'
-    + '</nav>'
-    + '<div class="bd-flow">' + problem + research + journey + team + redesign + rest + phone + versions + files + next + '</div>'
+    + opening + bar
+    + '<div class="bd-flow">' + how + old + research + planning + team + redesign + compare + figma + '</div>'
     + '<div class="cs-foot">'
       + '<p class="cs-disclaimer">A student project at Bradley University. Bradley didn’t commission it, and it isn’t live on its website. Team: Andrew, Jessie, Caitlin, Charlie and Jack Murray.</p>'
       + nextProjectLink(data.id)
@@ -1880,40 +1894,40 @@ function renderBradleyStudy(data) {
   bdUpdate();
 }
 
-/* ---- the opening mockup -----------------------------------------------------
-   Four layers on an 1800 x 1200 canvas (the CSS places them). The page layer
-   scrolls under a mouse or keyboard focus, and a tap starts and stops it. A
-   CSS transition with the time worked out here, so stopping is just holding
-   the position it has reached. Reduced motion gets a still picture. */
+/* ---- the mockup -------------------------------------------------------------
+   Four layers on an 1800 x 1200 canvas (the CSS places them), cut to the part
+   with the devices in it. In the opening the page layer scrolls under a mouse
+   or keyboard focus, and a tap starts and stops it. A CSS transition with the
+   time worked out here, so stopping is just holding the position it has
+   reached. Reduced motion gets a still picture. */
 const BD_MOCK_ALT = 'My redesigned Bradley program page on a laptop and a phone.';
 const BD_MOCK = {
   mac: '/assets/projects/bradley-redesign/mock-mac.webp?v=12d7da7b',
   page: '/assets/projects/bradley-redesign/mock-page.webp?v=88eba2e5',
   phone: '/assets/projects/bradley-redesign/mock-phone.webp?v=89e41819',
 };
-function bdMock() {
-  const layer = (cls, file, w, h) => '<img class="' + cls + '" src="' + file + '" width="' + w + '" height="' + h + '" alt="" draggable="false" decoding="async">';
-  const src = (name) => BD_MOCK[name];
-  return '<figure class="bd-mock"><button type="button" class="bd-mock-stage" aria-label="' + BD_MOCK_ALT + ' Open the full page.">'
-    + layer('bd-mock-mac', src('mac'), 2400, 1600)
-    + '<span class="bd-mock-win">' + layer('bd-mock-page', src('page'), 1600, 7142) + '</span>'
+function bdMockCanvas() {
+  const layer = (cls, name, w, h) => '<img class="' + cls + '" src="' + BD_MOCK[name] + '" width="' + w + '" height="' + h + '" alt="" draggable="false" decoding="async">';
+  return '<span class="bd-mock-canvas">'
+    + layer('bd-mock-mac', 'mac', 2400, 1600)
+    + '<span class="bd-mock-win">' + layer('bd-mock-page', 'page', 1600, 7142) + '</span>'
     + '<span class="bd-mock-notch"></span>'
-    + layer('bd-mock-phone', src('phone'), 732, 1355)
-    + '</button><figcaption>'
-    + (prefersReducedMotion ? '' : '<span class="bd-hint-hover">Hover to scroll</span><span class="bd-hint-touch">Tap to scroll</span>')
-    + '<button type="button" class="bd-link" data-bd-open>View the full page <span aria-hidden="true">↗</span></button>'
-    + '<button type="button" class="bd-link" data-bd-phones>View the phone screens <span aria-hidden="true">↗</span></button></figcaption></figure>';
+    + layer('bd-mock-phone', 'phone', 732, 1355)
+    + '</span>';
 }
+function bdMock() {
+  return '<button type="button" class="bd-mock-stage" aria-label="' + BD_MOCK_ALT + ' Open the full page.">' + bdMockCanvas() + '</button>';
+}
+/* the same picture standing still, on the tan beside the working file */
+const bdMockArt = () => '<span class="bd-mock-art" role="img" aria-label="My final design: ' + BD_MOCK_ALT + '">' + bdMockCanvas() + '</span>';
 
 function bdMockInit() {
   const stage = projectCase.querySelector('button.bd-mock-stage');
-  /* the same file Side by side shows, so the lightbox run, the scrolling long
-     view and focus return are the ones every other picture here has */
-  const open = () => openLightbox(projectCase.querySelector('.bd-ver img[data-full*="redesign-full"]'));
-  projectCase.querySelector('[data-bd-open]')?.addEventListener('click', open);
+  /* the same file the side by side shows, so the lightbox run, the scrolling
+     long view and focus return are the ones every other picture here has */
+  const open = () => openLightbox(projectCase.querySelector('.bd-side img[data-full*="redesign-full"]'));
   // the phone in the mockup opens the three phone screens, for a mouse or a finger
   const openPhones = () => openLightbox(projectCase.querySelector('.bd-phones img'));
-  projectCase.querySelector('[data-bd-phones]')?.addEventListener('click', openPhones);
   if (!stage) return;
   const page = stage.querySelector('.bd-mock-page');
   let going = false;
@@ -1962,7 +1976,7 @@ function bdObserve() {
   if (bdIO) bdIO.disconnect();
   bdIO = null;
   if (!('IntersectionObserver' in window)) return;
-  bdIO = new IntersectionObserver(bdUpdate, { root: projectOverlay, rootMargin: '-48px 0px -60% 0px' });
+  bdIO = new IntersectionObserver(bdUpdate, { root: projectOverlay, rootMargin: '-54px 0px -60% 0px' });
   projectCase.querySelectorAll('.bd-section').forEach((s) => bdIO.observe(s));
 }
 
@@ -1970,7 +1984,7 @@ function bdUpdate() {
   const bar = projectCase.querySelector('[data-bd-bar]');
   if (!bar) return;
   const secs = [...projectCase.querySelectorAll('.bd-section')];
-  const line = projectOverlay.getBoundingClientRect().top + 48 + 140;
+  const line = projectOverlay.getBoundingClientRect().top + 54 + 140;
   let at = 0;
   secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) at = i; });
   // the last section is short: at the very bottom it can never reach the line
@@ -2015,6 +2029,7 @@ projectCase.addEventListener('click', (e) => {
   const go = e.target.closest('[data-bd-go]');
   // scrolls and does not navigate, for the reason given at .cs-toc below
   if (go) { e.preventDefault(); bdCloseMenu(); bdGo(go.dataset.bdGo); return; }
+  if (e.target.closest('[data-bd-back]')) { closeToProjects(); return; }
   const btn = e.target.closest('[data-bd-menu-btn]');
   if (btn) btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true'));
 });
@@ -2023,35 +2038,6 @@ projectCase.addEventListener('click', (e) => {
 document.addEventListener('click', (e) => {
   if (!e.target.closest('[data-bd-bar]')) bdCloseMenu();
 });
-
-/* ---- the before/after slider: the range input is the keyboard and screen
-   reader path, pointer events on the picture cover mouse and touch ---- */
-function bdSetSplit(box, v) {
-  v = Math.min(100, Math.max(0, v));
-  box.querySelector('.bd-compare-win').style.setProperty('--split', v);
-  const r = box.querySelector('input[type="range"]');
-  r.value = Math.round(v);
-  r.setAttribute('aria-valuetext', Math.round(v) + '% original, ' + (100 - Math.round(v)) + '% my redesign');
-}
-projectCase.addEventListener('input', (e) => {
-  const box = e.target.closest('[data-bd-compare]');
-  if (box && e.target.type === 'range') bdSetSplit(box, +e.target.value);
-});
-let bdDrag = null;
-function bdDragTo(x) {
-  const r = bdDrag.getBoundingClientRect();
-  bdSetSplit(bdDrag.closest('[data-bd-compare]'), (x - r.left) / r.width * 100);
-}
-projectCase.addEventListener('pointerdown', (e) => {
-  const win = e.target.closest('.bd-compare-win');
-  if (!win || e.button) return;
-  e.preventDefault();   // or a mouse drag picks up the image instead
-  bdDrag = win;
-  try { win.setPointerCapture(e.pointerId); } catch (err) {}
-  bdDragTo(e.clientX);
-});
-projectCase.addEventListener('pointermove', (e) => { if (bdDrag) bdDragTo(e.clientX); });
-['pointerup', 'pointercancel'].forEach((t) => projectCase.addEventListener(t, () => { bdDrag = null; }));
 
 /* THE NEXT PROJECT, BESIDE THE DISCLAIMER. Jack: "add a button... right
    next to that on the right side of it that would say like next project,
@@ -5355,6 +5341,12 @@ function openLightbox(img) {
   const groupEl = img.closest('[data-lb-group]') || (img.closest('#projectMedia') ? projectMedia : null);
   lbGroup = groupEl ? [...groupEl.querySelectorAll('img[data-full]')] : [];
   lbIndex = groupEl ? lbGroup.indexOf(img) : -1;
+  /* Bradley shows some files more than once (the team page in three cuts and
+     whole, the three phones), so its run holds each file once */
+  if (groupEl && groupEl.dataset.lbGroup === 'bradley') {
+    lbGroup = lbGroup.filter((el, i) => lbGroup.findIndex((o) => o.dataset.full === el.dataset.full) === i);
+    lbIndex = lbGroup.findIndex((el) => el.dataset.full === img.dataset.full);
+  }
   lightbox.classList.toggle('is-group', lbGroup.length > 1);
   showLightboxImage(img);
   lightbox.classList.add('open');

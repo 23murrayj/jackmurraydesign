@@ -1,35 +1,23 @@
 # Bradley Redesign images
 
-All in `assets/projects/bradley-redesign/`. The redesign, team and original page images are final. The
-rest are 1440px stand-ins.
+All in `assets/projects/bradley-redesign/`. Nothing on the page is a stand-in now.
 
-| File | Now | Status |
+| File | Size | Note |
 |---|---|---|
-| `cost-try-1.jpg` | 1440 × 600 | stand-in |
-| `cost-try-2.jpg` | 1440 × 600 | stand-in |
-| `cost-try-3.jpg` | 1440 × 600 | stand-in |
-| `original-full.jpg` | 2000 × 3452 | final |
-| `redesign-full.jpg` | 2000 × 8928 | final |
-| `redesign-hero.jpg` | 2160 × 1485 | final |
-| `section-1-hero.jpg` | 2160 × 1478 | final |
-| `section-2-study.jpg` | 2160 × 1134 | final |
-| `section-3-need.jpg` | 2160 × 551 | final |
-| `section-4-quote.jpg` | 2160 × 671 | final |
-| `section-5-studios.jpg` | 2160 × 1349 | final |
-| `section-6-careers.jpg` | 2160 × 1268 | final |
-| `section-7-faculty.jpg` | 2160 × 1056 | final |
-| `section-8-cost.jpg` | 2160 × 950 | final |
-| `section-9-apply.jpg` | 2160 × 609 | final |
-| `team-full.jpg` | 2000 × 11828 | final |
-| `team-hero.jpg` | 2160 × 1500 | final |
+| `journey-map-thumb.jpg` | 1861 × 1230 | cropped from Jack's screenshot of the board |
+| `wireframe-program.jpg` | 980 × 1859 | |
+| `wireframe-homepage.jpg` | 655 × 1401 | a sharper export would be welcome |
+| `figma-working-file.jpg` | 2400 × 1439 | |
+| `original-full.jpg` | 2000 × 3452 | |
+| `team-full.jpg` | 2000 × 11828 | also cut in three on the page |
+| `redesign-full.jpg` | 2000 × 8928 | |
+| `team-hero.jpg`, `redesign-hero.jpg` | 2160 wide | |
+| `section-1-hero.jpg` to `section-9-apply.jpg` | 2160 wide | |
+| `phones.webp` | 2400 × 1600 | |
+| `mock-mac.webp`, `mock-page.webp`, `mock-phone.webp` | | the opening mockup |
 
-## Home page card
+## If a picture is replaced
 
-| File | Now | Status |
-|---|---|---|
-| `thumb.jpg` (and `thumb-800.jpg`) | 1400 × 1050 | placeholder cover, made from `redesign-full.jpg` |
-
-## When the finals arrive
-
-- Remake each `.webp` copy. The page serves the webp first, so a new jpg alone changes nothing for most visitors.
-- Update `w` and `h` in `BD_PIC` in `script.js`.
+- Remake the `.webp` copy. The page serves the webp first, so a new jpg alone changes nothing for most visitors.
+- Update `w` and `h` in `BD_PIC` in `script.js`. The `?v=` hash updates itself on commit.
+- The markers, the team page's cuts and the side-by-side notes are placed by percentages in `renderBradleyStudy`.

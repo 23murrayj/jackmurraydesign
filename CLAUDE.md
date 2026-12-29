@@ -4903,6 +4903,97 @@ root-relative: it did not until now, so `/work/` links never got Noto Sans JP.
 **The resume was replaced on 2026-11-24** (Jack's updated one-page PDF, read in full first: city, email, site and LinkedIn only, no street address or phone). Both links in `index.html` carry a `?v=` content hash, which `tools/asset-rev.js` now also maintains in `index.html` (the hook runs it there too), so a future swap of the same file name reaches returning visitors instead of waiting out the week of stale-while-revalidate.
 
 
+## The Bradley Redesign case study (rebuilt 2026-12-29)
+
+**Titled "Bradley Program Page" on the site.** The id and URL stay `bradley-redesign`.
+`renderBradleyStudy` (SECTION 06 of script.js) and the `.bd-*` block just before
+DISPLAY WEIGHT in styles.css. **Jack's reference page is the spec** for order,
+sizes and every word (`~/Desktop/bradley-handoff/`, not in the repo). Add no
+sections, labels, captions or intro lines; no em dashes, middle dots, all-caps
+labels above headings or divider lines between sections. English only.
+
+- Order: opening (statements, one row of chips, mockup over a black band with the
+  three fact blocks), sticky section bar with its own back button, How it went,
+  The old page, 1. Research (schools, students, journey map), 2. Planning, 3. Team
+  version, 4. My redesign (side by side, section by section, phone screens),
+  5. Comparing the two pages, Figma files, Next steps.
+- The section bar is 54px (the reference's height). Under 1001px it is a "←"
+  button and one menu naming the current section.
+- Both wireframes start and end on the same lines: their columns are shaped like
+  the pictures. Replace one and check that again.
+- Side-by-side notes sit at percentages of each picture's height.
+- At 1001 to 1180px the section-by-section words are set smaller, so no words are
+  taller than their picture (a gap would open between pictures).
+- Every picture with a version keeps its "Old page", "Team version" or "My final
+  design" label. All large pictures open as one run of 16.
+
+**NEVER ALTER JACK'S DESIGNS OR PHOTOS. CROP AND RESIZE ONLY** (his word,
+2026-12-26). If something in his work looks like a problem, tell him and wait.
+
+**Caterpillar is allowed on THIS project.** It was a separate class project and
+the company is an official Bradley partner the class was asked to use. The NDA
+is about `operator-coaching` only, and still stands there.
+
+**Card cover:** Jack's mac and phone mockups on Bradley's light blue `#A3BFE0`.
+The site-wide link preview is `assets/meta/og-bradley.jpg`.
+
+## Home screen icons (2026-12-27)
+
+Same letter shapes as `favicon.svg`, drawn with more margin: cap height centred
+exactly, the wordmark nudged a quarter of the way from its box centre toward
+its visual weight. Width is 72% of the Apple icon, 74% of the plain Android
+ones and 64% of the maskable ones (inside Android's 80% safe circle). No
+alpha. **The SVG is the tab icon only**; it is not listed in the manifest,
+because it runs nearly edge to edge.
+
+## The phone menu (2026-12-28)
+
+At 760px and down the header is the JM logo and the menu button only. A 300px
+drawer (`.pm`, styles.css SECTION 26, script.js SECTION 11) holds the links,
+a language accordion, the theme switch and the email, built to Jack's mock
+(`~/Desktop/phone-menu/`). It replaces the old `.nav-links` drawer and the
+header language popup on phones, so older notes about either are history.
+`#navLinks` and `#themeToggle` are MOVED into the drawer by `placeMenuParts`,
+never duplicated, and the email is copied from the contact section. The menu
+button is the close button, which is why the drawer is not on `dialogStack`.
+
+## Body face: IBM Plex Sans (2026-12-23)
+
+Space Grotesk and the font switcher are gone. Skeleton widths re-measured in
+Plex and superseding the older figures in *The loading skeleton*: badge 228,
+CTA 237 (their wrap queries match), chip multiples of 0.8rem 5.105 / 6.470 /
+8.333 / 8.916 / 11.434 / 10.172. `i18n.js` must link the Japanese stylesheet
+root-relative: it did not until now, so `/work/` links never got Noto Sans JP.
+
+## Skill chips and the filters (2026-11-24)
+
+**Two kinds of chip, two purposes.** The BLACK chips are EVERY filter the project belongs to (`data.category` plus `alsoIn`, labels `cat.*`, uppercase, first in the row): Pot Clip wears PRODUCT and MOTION / 3D, Partners in Crime UX/UI and MOTION / 3D, so the chips always match the homepage filter memberships; the extras are `.project-cat-extra`, made in `fillProjectDetail`. Never replaced by a skill. The LIGHT chips after it are `data.skills` in `projectData` (full `skill.*` keys, four languages): specific skills, Title Case, no `text-transform`, 0.5px tracking. They sit in `#projectTags` on the six short pages and in `.cs-tags` on Pot Clip; the last two travel as a `.cs-tag-pair` so neither widows. Not software (that is project metadata). Bradley Redesign carries UX Design, User Research, Wireframing, UI Design, Brand Identity (2026-11-29, Jack's list in process order; `skill.ux-design` is new, four languages). Figma was on his list and is left out: it is software, already in the Tools row. The About SKILLS groups are EXPERIENCE DESIGN, VISUAL DESIGN, MOTION & 3D, RESEARCH, BUILD, TOOLS (English chips, translated group labels); Web Design, Print Design, Visual Effects and User Flows were removed from the About page and from the matching project chips, and Wireframing replaced User Flows on the coaching project.
+**Filters:** the MOTION filter reads "MOTION / 3D" (key still `MOTION`, and Oasis's black chip reads the same). Pot Clip is PRODUCT + `alsoIn: ['MOTION']` and Partners in Crime UX/UI + MOTION, and the page's black chips mirror them. No RESEARCH filter, deliberately. The skeleton's sixth filter chip is 9.883 x 0.8rem; at 390 the row is still two rows and the first card still peeks (+28.4).
+
+## Project page changes, 2026-11-24 (second batch)
+
+- **Closing a project pauses its film** (`closeProject` pauses every `<video>` in the panel); a film left playing kept its sound going behind the closed overlay.
+- **Chip rows:** `fillProjectDetail` removes `.cs-tag` AND `.cs-tag-pair` before rebuilding. Removing only the chips left an empty pair wrapper per visit, each a flex item, so the row gained a 10px gap per stale wrapper (gaps of 20-60px on Monmouth, Easter, Fuse). Measured after cycling all eight pages: 10px on both axes everywhere.
+- **Oasis (`filmSide: true` -> `.is-film-side`):** the film is smaller on the right (columns 6-12, 708 x 398 at 1440) with the write-up tight on the left (columns 1-5), in one row 40px under the masthead; starts ~802px down a 900px window, so the first lines show on opening. Fuse keeps the full-width film.
+- **Easter (`aside: true` on an entry -> `.has-aside`):** the invite cards photo (re-cropped 1:1, 1200px) sits in columns 8-12 beside the write-up (496px square); the other two sit full width at their native ratios (flex-grow = aspect-ratio, 4:3 and 2:3), 814 x 615 and 410 x 615 at 1440, no crop. Banner re-exported at 1600 and the wall at 1000 wide.
+- **Fuse hero:** re-exported from the 2048 x 1536 original (`03-museum-room-hi`, 1800 x 1350, 2.5x at 708px). The old 1013px file is what held it at 5 columns (`is-lead-small`); it now takes the default 7.
+- **Pot Clip drag label** is `--accent-ink` (4.71 / 5.16), the small-text coral.
+
+**Third batch, 2026-11-24:** Fuse's strip puts the standup banner on the LEFT and the laptop photo on the right (`.project-video-details > div:last-child { order: -1 }`, so the data order and alt-text positions are untouched). Oasis's film is 8 columns (813 x 457 at 1440) with the write-up in the 4 columns beside it (391px); that rule is `.is-intro-film.is-film-side` because Fuse's own `.is-intro-film .project-body-copy` is later in the file at the same weight. Easter's cards photo is a 1500px square taken from the full original, native pixels (3x at 496px). **Sandcastles (`stack` on its two detail entries -> `.has-stack`):** text in columns 1-5 split into seven paragraphs (all four languages) and spread with `justify-content: space-between` so it ends level with the last photo (both bottoms at 1377 at 1440); the bookmark whole and uncropped (1146 x 1192, 70% of the 708 column) and the stage photo at the same 70% width, so the two match (495px each at 1440; the stage is 277 tall and the text still ends level with it at 1436) stack on the right under the hero. The base `.project-body-copy` has a 40px bottom margin, so a stretched copy needs `margin-bottom: 0` or it ends 40px short.
+
+**One enlargement behaviour on every project (2026-11-24), no longer Pot Clip's alone.** Jack: the other pages' photographs should behave like Pot Clip's. So the 1% hover lift (`#projectMedia img[data-full]:hover`, every frame clips), the 30px cursor dot (`zoomDotHit`, and `#projectMedia img[data-full]` came out of `CURSOR_TARGETS`, which had been giving the other projects the 60px `.big` dot), the delayed `.zoom-tip` (`zoomTipTarget`) and no native `title` now apply to every `.project-detail img[data-full]`. **Grouping:** on every project except the Pot Clip sections that carry `data-lb-group`, all of the page's photographs are ONE run in reading order (`openLightbox` falls back to `#projectMedia`): counter, previous/next, arrow keys, no wrap, with a photograph's `exif` as its caption where it has one. DOM order is the lightbox order, so Fuse's strip is rendered banner-first rather than reordered with CSS. A photograph only zooms if its entry carries `full` (Fuse's laptop photo points at its own file). Verified on all seven photographed pages: no titles, counters 01/02 (operator-coaching, Fuse), 01/03 (Sandcastles), 01/04 (Easter), 01/18 (Monmouth); Oasis's single poster opens alone with no arrows.
+
+**The About page's BACK button is the project pages' button (2026-11-24).** Same fill, no resting shadow, no inversion, a 3px lift into a 6px `--accent` block on hover, `:active` drops both; and it sits in a solid sticky `.about-bar` (18px above, 22 below, page top padding 50 = 68 less the bar) so scrolling text passes under a clean edge. The label stays "← BACK". Measured: the heading and the portrait still start on the same line (160), the bar sticks at 0 after scrolling, resting shadow `none`. Below 760 the page is a grid and the bar sticks only within its own row, exactly as the bare button did.
+
+**The About bar is a sibling of `.about-page`, not a child (2026-11-24).** Below 760 `.about-page` is a grid, and Safari and Firefox pin a sticky grid item inside its own grid area, so the bar could let go after its first row. It now lives in `.about-shell` (a plain block as tall as the page) beside `.about-page`, with side padding that re-creates the 1100px measure. Measured in Chrome at 390: bar at 50, heading 160, still stuck at 0 at scrollTop 2800.
+
+**Sandcastles' write-up is THREE paragraphs again (2026-11-24)**, superseding the seven-paragraph split noted above: identity + brief, the word and the making, then where it had to work and how much each piece says. The `.has-stack` flex column still spreads them with `space-between`, so the last line ends level with the last photo: measured 1436 vs 1433 at 1440 and 1354 vs 1351 at 1280. At about 1024 the narrower text column is taller than the photo stack, so the text runs past it by ~120px.
+
+**Sandcastles' text now stops ~22% of the way down the stage photo (2026-11-24)**, not at its foot: from 1200px up `.has-stack .project-body-copy` carries `margin-bottom: calc(0.171 * min(90vw, 1236px))` (78% of the stage photo's height, which is 0.2193 of the shell width). Measured: 23% at 1440; at 1280 it is 34%, because the three paragraphs are then at their minimum 28px gaps and cannot be shorter. Below 1200 the text is already the taller side, so there is no margin.
+
+**The resume was replaced on 2026-11-24** (Jack's updated one-page PDF, read in full first: city, email, site and LinkedIn only, no street address or phone). Both links in `index.html` carry a `?v=` content hash, which `tools/asset-rev.js` now also maintains in `index.html` (the hook runs it there too), so a future swap of the same file name reaches returning visitors instead of waiting out the week of stale-while-revalidate.
+
+
 ## The Bradley Redesign case study (rebuilt December 2026)
 
 **Titled "Bradley Program Page" on the site since 2026-12-27.** The id and URL stay `bradley-redesign`.
