@@ -236,7 +236,7 @@
       'about.stat.projects': 'Projects across 5 disciplines',
       'about.stat.countries': "Countries visited",
       'about.stat.now': "Currently based",
-      'about.readmore': "HOW I GOT HERE",
+      'about.readmore': "READ MY STORY",
       'aboutpage.contact': 'GET IN TOUCH →',
       'about.resume': 'VIEW MY OFFICIAL RESUME ↗︎',
 
@@ -526,7 +526,7 @@
       'about.stat.projects': 'Proyectos en 5 disciplinas',
       'about.stat.countries': "Países visitados",
       'about.stat.now': "Base actual",
-      'about.readmore': "CÓMO LLEGUÉ AQUÍ",
+      'about.readmore': "LEE MI HISTORIA",
       'aboutpage.contact': 'ESCRÍBEME →',
       'about.resume': 'VER MI CV OFICIAL ↗︎',
 
@@ -814,7 +814,7 @@
       'about.stat.projects': '5分野にわたるプロジェクト',
       'about.stat.countries': "訪れた国",
       'about.stat.now': "現在の拠点",
-      'about.readmore': "ここに至るまで",
+      'about.readmore': "私のストーリーを読む",
       'aboutpage.contact': '連絡する →',
       'about.resume': '正式な履歴書を見る ↗︎',
 
@@ -1102,7 +1102,7 @@
       'about.stat.projects': 'Progetti in 5 discipline',
       'about.stat.countries': "Paesi visitati",
       'about.stat.now': "Base attuale",
-      'about.readmore': "COME CI SONO ARRIVATO",
+      'about.readmore': "LEGGI LA MIA STORIA",
       'aboutpage.contact': 'SCRIVIMI →',
       'about.resume': 'GUARDA IL MIO CV UFFICIALE ↗︎',
 
