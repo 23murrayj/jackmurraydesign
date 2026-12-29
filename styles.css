@@ -6915,10 +6915,10 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
   .bd-mock-stage .bd-mock-phone { transform-origin: 50% 100%; transition: transform .2s ease-out; }
   .bd-mock-stage .bd-mock-phone:hover { transform: scale(1.03); }
   /* the pictures that open large grow by the site's 1%. Clipped by the same
-     amount, so nothing spills and the old page's markers stay uncovered; the
+     amount, so nothing spills; the
      team cuts are already clipped by their windows */
-  .bd :is(.bd-old-shot, .bd-wire, .bd-file.is-work) img[data-full] { clip-path: inset(0); transition: transform .2s ease-out, clip-path .2s ease-out; }
-  .bd :is(.bd-old-shot, .bd-wire, .bd-file.is-work) img[data-full]:hover { transform: scale(1.01); clip-path: inset(0.495%); }
+  .bd :is(.bd-wire, .bd-file.is-work) img[data-full] { clip-path: inset(0); transition: transform .2s ease-out, clip-path .2s ease-out; }
+  .bd :is(.bd-wire, .bd-file.is-work) img[data-full]:hover { transform: scale(1.01); clip-path: inset(0.495%); }
   .bd .bd-cut-win img[data-full] { transition: transform .2s ease-out; }
   .bd .bd-cut-win img[data-full]:hover { transform: scale(1.01); }
 }
