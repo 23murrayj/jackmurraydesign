@@ -4916,7 +4916,7 @@ labels above headings or divider lines between sections. English only.
   three fact blocks), sticky section bar with its own back button, How it went,
   The old page, 1. Research (schools, students, journey map), 2. Planning, 3. Team
   version, 4. My redesign (side by side, section by section, phone screens),
-  5. Comparing the two pages, Figma files, Next steps.
+  5. Testing the two pages, Figma files, Next steps.
 - The section bar is 54px (the reference's height). Under 1001px it is a "←"
   button and one menu naming the current section. Its links land the section's title (its h3)
   40px under it.

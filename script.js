@@ -1572,7 +1572,7 @@ function renderCaseStudy(data) {
    In order: the opening (title, statements, chips, then the mockup over a
    black band), the sticky section bar, How it went, The old page, 1. Research,
    2. Planning, 3. Team version, 4. My redesign (side by side, section by
-   section, phone screens), 5. Comparing the two pages, Figma files and Next
+   section, phone screens), 5. Testing the two pages, Figma files and Next
    steps. A section runs until the next bar link's section starts.
 
    ENGLISH ONLY, ON PURPOSE FOR NOW. The panel gets lang="en" so a screen
@@ -1611,7 +1611,7 @@ const BD_PIC = {
 const BD_SECTIONS = [
   ['how', 'How it went'], ['old', 'The old page'], ['research', 'Research'],
   ['planning', 'Planning'], ['team', 'Team version'], ['redesign', 'My redesign'],
-  ['compare', 'Comparing them'], ['figma', 'Figma files'],
+  ['compare', 'Testing'], ['figma', 'Figma files'],
 ];
 
 /* one picture, through the site's own mediaTag (webp + jpg, width and height,
@@ -1653,7 +1653,7 @@ function renderBradleyStudy(data) {
   const opening = '<header class="bd-open">'
     + '<div class="bd-top"><div class="cs-title-slot"></div>'   // the permanent <h2>, moved in by fillProjectDetail
       + '<div><p class="bd-lead">I redesigned Bradley University’s program page for its new Graphic and UX Design major, so students can find the classes, the cost and how to apply all in one place.</p>'
-      + '<p class="bd-sub">It started as a class project, then I redesigned it on my own. All 12 people who were given the redesign said it’s clearer than the old page.</p>'
+      + '<p class="bd-sub">It started as a class project, then I redesigned it on my own. All 12 people I showed it to said it’s clearer than the old page.</p>'
       + '<ul class="cs-tags"><li class="cs-tags-cat"></li>' + data.skills.map((k) => csText('li', 'cs-tag', k)).join('') + '</ul>'
     + '</div></div>'
     + '<div class="bd-hero"><div class="bd-band" aria-hidden="true"></div><div class="bd-hero-in">'
@@ -1684,7 +1684,7 @@ function renderBradleyStudy(data) {
       + '<div class="bd-steps-mine"><p class="bd-span is-mine">On my own</p><ol start="4">'
         + step(bdPic('hero', ''), '4. My redesign', 'I reworked the layout, content and visual design of every section.')
         + step('<span class="bd-tally" role="img" aria-label="10 of 12">' + Array.from({ length: 12 }, (_, i) => bdPerson(i < 10)).join('') + '</span>',
-          '5. Comparing', '12 classmates and colleagues compared my page with the old one.')
+          '5. Testing', '12 classmates and colleagues compared my page with the old one.')
       + '</ol></div>'
     + '</div>');
 
@@ -1862,16 +1862,16 @@ function renderBradleyStudy(data) {
   ];
   const key = (on, text) => '<li>' + bdPerson(on) + '<span>' + text + '</span></li>';
   const compare = bdSec('compare',
-    bdHead('<h3 class="bd-h is-big">5. Comparing<br> the two pages</h3>', 'To see if it worked, I sent pictures of the old page and mine to 12 classmates and colleagues and asked three questions.', 'is-lead')
+    bdHead('<h3 class="bd-h is-big">5. Testing<br> the two pages</h3>', 'I ran a preference test with 12 classmates and colleagues. Each person saw the old page and mine, answered three questions and described each page in one word.', 'is-lead')
     + '<div><ul class="bd-key">' + key(true, 'Picked my final design') + key(false, 'Picked the old page') + '</ul>'
     + '<ul class="bd-asks">' + asks.map((a) => '<li><h4>' + a[1] + '</h4><span class="bd-twelve" aria-hidden="true">' + Array.from({ length: 12 }, (_, i) => bdPerson(i < a[0])).join('') + '</span>'
       + '<p><b>' + a[0] + '</b> of 12</p></li>').join('') + '</ul>'
-    + '<h4 class="bd-word-h">One word for each page</h4><div class="bd-words">'
+    + '<h4 class="bd-word-h">How people described each page</h4><div class="bd-words">'
       + '<div>' + bdTag('Old page') + '<p>Wordy, congested, tough</p></div>'
       + '<div>' + bdTag('My final design', true) + '<p class="is-mine">Clear, engaging, flowing</p></div></div></div>');
 
   const nexts = [
-    ['Usability testing', 'So far, people have only compared pictures. Next I’d run usability tests on a clickable prototype with first-year students, using click tracking and heat maps to see where they get stuck. Two of the 12 found the cost faster on the old page, and I’d want to find out why.'],
+    ['Usability testing', 'Next I’d build a clickable prototype and run usability tests with students who are choosing a college. Click tracking and heat maps would show me what they go to first, where they get stuck and how fast they find things like cost.'],
     ['Add student work', 'I left it out because this is a concept, and I didn’t want to use other people’s projects. On the real page, it would show what you can make in the program better than any paragraph.'],
     ['Take it back to Bradley', 'Our professor and Bradley’s web director gave feedback on the team version. I’d show them this one, find out what would work on the real site, and make another round of changes.'],
   ];
