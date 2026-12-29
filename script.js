@@ -1596,6 +1596,9 @@ const BD_PIC = {
   wfHome:    { src: '/assets/projects/bradley-redesign/wireframe-homepage.jpg?v=69744686', w: 655, h: 1401 },
   figma:     { src: '/assets/projects/bradley-redesign/figma-working-file.jpg?v=722d7541', w: 2400, h: 1439 },
   phones:    { src: '/assets/projects/bradley-redesign/phones.webp?v=9a84fe81', w: 2400, h: 1600 },
+  phoneHero: { src: '/assets/projects/bradley-redesign/phone-hero.webp?v=9e298ce5', w: 900, h: 1666 },
+  phoneCost: { src: '/assets/projects/bradley-redesign/phone-cost.webp?v=5173afa0', w: 900, h: 1666 },
+  phoneApply: { src: '/assets/projects/bradley-redesign/phone-apply.webp?v=c49f93f5', w: 900, h: 1666 },
   s1: { src: '/assets/projects/bradley-redesign/section-1-hero.jpg?v=ab2b21a0', w: 2160, h: 1478 },
   s2: { src: '/assets/projects/bradley-redesign/section-2-study.jpg?v=477dfc10', w: 2160, h: 1134 },
   s3: { src: '/assets/projects/bradley-redesign/section-3-need.jpg?v=75e570ee', w: 2160, h: 551 },
@@ -1843,13 +1846,16 @@ function renderBradleyStudy(data) {
       + '<div class="bd-by-pic">' + bdPic(r[0], 'My final design: ' + r[1], true) + '</div></div>').join('')
     + '</div>';
 
-  const phoneShot = (cls, alt) => '<div class="bd-phone ' + cls + '">' + bdPic('phones', alt, true) + '</div>';
+  /* each phone is its own file, soft shadow and all; clicking any opens the three together */
+  const phoneShot = (cls, key, alt) => '<div class="bd-phone ' + cls + '">'
+    + mediaTag({ src: BD_PIC[key].src, w: BD_PIC[key].w, h: BD_PIC[key].h, alt, full: BD_PIC.phones.src }, 'bradley-redesign', 0, 'Bradley Program Page')
+    + '</div>';
   const phones = '<div class="bd-phones-part"><div><h4 class="bd-h">Phone screens</h4><p class="bd-intro">The team project was desktop only, so I made three phone screens too.</p>'
     + '<div class="bd-phone-notes"><div><h5>Hero</h5><p>No white card, so the title gets the full width.</p></div>'
     + '<div><h5>Cost</h5><p>The price after aid gets the most room.</p></div>'
     + '<div><h5>Apply</h5><p>The same three steps, with both buttons at the bottom.</p></div></div></div>'
-    + '<div class="bd-phones">' + phoneShot('is-1', 'My final design on a phone: the hero') + phoneShot('is-2', 'My final design on a phone: the cost section')
-      + phoneShot('is-3', 'My final design on a phone: how to apply') + '</div></div>';
+    + '<div class="bd-phones">' + phoneShot('is-1', 'phoneHero', 'My final design on a phone: the hero') + phoneShot('is-2', 'phoneCost', 'My final design on a phone: the cost section')
+      + phoneShot('is-3', 'phoneApply', 'My final design on a phone: how to apply') + '</div></div>';
 
   const redesign = bdSec('redesign',
     bdHead('<h3 class="bd-h is-big">4. My redesign</h3>', 'First, what changed from the team version. Both pages are at the same scale, and mine is about a quarter shorter.', 'is-lead')

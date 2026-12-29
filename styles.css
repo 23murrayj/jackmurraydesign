@@ -7084,20 +7084,19 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
   .bd-map-table thead th { padding: 14px 8px; font-size: 0.875rem; }
 }
 
-/* ---- phone screens: three cuts of one file, each a step higher ---- */
+/* ---- phone screens: three files, each a step higher ---- */
 .bd-phones-part { display: grid; grid-template-columns: minmax(0, 330fr) minmax(0, 850fr); gap: 56px; align-items: center; margin-top: 128px; }
 .bd-phones-part > div:first-child > .bd-intro { font-size: 1.125rem; }
 .bd-phone-notes { display: flex; flex-direction: column; gap: 22px; margin-top: 32px; }
 .bd-phone-notes h5 { font-size: 1.25rem; }
 .bd-phone-notes p { margin-top: 4px; line-height: 1.6; color: var(--body-copy); }
 .bd-phones { display: flex; justify-content: space-between; align-items: flex-start; }
-.bd-phone { position: relative; overflow: hidden; width: 31.5%; aspect-ratio: 470 / 950; }
+/* the box is the phone's share of the row; the picture runs wider than it so
+   the shadow has its room and is never cut */
+.bd-phone { width: 31.5%; }
 .bd-phone.is-1 { margin-top: 8.5%; }
 .bd-phone.is-2 { margin-top: 4.25%; }
-.project-detail .bd-phone img { position: absolute; top: -13.2%; width: 383%; max-width: none; height: auto; border: 0; }
-.project-detail .bd-phone.is-1 img { left: -30.9%; }
-.project-detail .bd-phone.is-2 img { left: -141.3%; }
-.project-detail .bd-phone.is-3 img { left: -251.7%; }
+.project-detail .bd-phone img { display: block; width: 118%; max-width: none; height: auto; margin-left: -9%; border: 0; background: none; }
 
 /* ---- comparing ---- */
 .bd .bd-key { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 44px; font-size: 1rem; font-weight: 700; }
