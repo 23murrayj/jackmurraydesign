@@ -453,7 +453,7 @@ ship one face at 400**, so asking them for 900 gets *synthetic* bold — the
 browser smears the glyph. In dark mode the glow then wraps a fatter shape and
 roughly doubles, which is how it was found: the about stats were unreadable
 on a phone in Japanese. Three of those four cells hold Latin digits in every
-language, so they are out of the list; only `.stat.is-now .stat-num` (ミラノ)
+language, so they are out of the list; only `.stat.is-now .stat-num` (ピオリア)
 keeps the 900. **Before adding a selector to that block, ask what it actually
 contains in Japanese** — if the answer is digits or Latin, it does not belong.
 
@@ -4396,9 +4396,9 @@ canonical are still set at runtime. Prerendering is the real answer and it
 needs a build step this project does not have.
 
 **Anything animated from a placeholder is invisible to a machine reader.** The
-about-section counters are the worked example: the markup now carries `4`,
-`18+` and `35`, and `script.js` zeroes them before the first paint and counts
-up from there. Markup holds the truth, JS holds the animation — not the other
+about-section counters are the worked example: each real value (`4`, `18+`,
+`38`) sits in `.sr-only` text that never changes, the animated `.stat-num` is
+`aria-hidden`, and `script.js` sets it to 0 only as its count starts. Markup holds the truth, JS holds the animation — not the other
 way round. If you add another count-up, ticker or type-on effect, do it the
 same way.
 

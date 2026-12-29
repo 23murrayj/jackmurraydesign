@@ -3041,6 +3041,8 @@ function animateCounter(el) {
     el.textContent = target + suffix;
     return;
   }
+  // zero only now, as the count starts: until then the figure reads true
+  el.textContent = '0' + suffix;
   const duration = 1400;
   const start = performance.now();
   function frame(now) {
@@ -3063,21 +3065,13 @@ const counterObserver = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.4 }
+  /* starts just below the fold, so the figure never shows before it drops
+     to 0 */
+  { rootMargin: '0px 0px 40px 0px' }
 );
-/* Zero them here, not in the markup. The HTML carries the real figures (see
-   the comment on .about-stats in index.html) so that anything reading the
-   page without running the count - a crawler, an AI summarising the site, a
-   browser with JS off - gets 4, 18+ and 35 rather than three zeroes. The
-   count-up then needs a zero to start from, and it has to be written before
-   the first paint, or the row flashes its final value and snaps back to 0 the
-   moment it scrolls into view. This loop runs at parse time, which is before
-   paint; reduced-motion users keep the figure, since there is no count for
-   them to start. */
-document.querySelectorAll('.stat-num[data-count]').forEach((el) => {
-  if (!prefersReducedMotion) el.textContent = '0';
-  counterObserver.observe(el);
-});
+/* .stat-num is the animated copy, hidden from screen readers. The real value
+   sits beside it in .stat-value and nothing here touches it. */
+document.querySelectorAll('.stat-num[data-count]').forEach((el) => counterObserver.observe(el));
 
 // hero name entrance
 document.querySelectorAll('.hero-name .line').forEach((line, i) => {

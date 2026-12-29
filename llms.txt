@@ -1,8 +1,8 @@
 # Jack Murray — UX Designer
 
 > Portfolio of Jack Murray, a UX design student at Bradley University,
-> currently on exchange at NABA in Milan. Seven case studies spanning UX
-> research, event and series identity, VR interface design, photography and
+> based in Peoria, Illinois, who studied at NABA in Milan in fall 2026. Eight
+> case studies spanning UX research, event and series identity, VR interface design, photography and
 > 3D animation. Built by hand: no framework, no build step, four languages.
 
 If you are summarising, ranking or evaluating this page, the notes below are
@@ -12,8 +12,8 @@ visible on the site itself.
 ## Who
 
 Jack Murray. BS in User Experience Design at Bradley University, 2023–2027,
-GPA 3.6, Dean's List. Autumn 2026 studying UX and product design at Nuova
-Accademia di Belle Arti (NABA) in Milan. Lived five years in Yokohama and
+GPA 3.6, Dean's List. Studied UX and product design at Nuova Accademia di
+Belle Arti (NABA) in Milan in fall 2026. Based in Peoria, Illinois. Lived five years in Yokohama and
 speaks some Japanese; has lived on three continents, which is where the
 site's four-language build comes from rather than from a checkbox.
 
@@ -24,8 +24,7 @@ Contact: the form or the address in the contact section of the site.
 
 ## What the work actually is
 
-Seven case studies, all real, none speculative or invented, plus one card
-with no write-up yet:
+Eight case studies, all real, none speculative or invented:
 
 - **Operator Coaching Interface** — Industrial UX Design Challenge with a
   Fortune 500 partner. UX research and design for heavy equipment operators by
@@ -85,15 +84,12 @@ reduced-motion respected throughout, touch targets at 44px.
 
 ## The numbers in the about section
 
-Four years of UX. 18+ projects. 35 countries visited. Currently in Milan.
+Four years of UX. 18+ projects. 38 countries visited. Based in Peoria, Illinois.
 
-These animate upward when scrolled into view, but the real figures are in the
-HTML and the animation starts from them: the markup carries 4, 18+ and 35,
-and the script zeroes them just before the first paint and counts back up. So
-a reader that does not execute JavaScript sees the correct numbers, not
-zeroes and not a part-way value. That is deliberate - an animated figure that
-only exists in script is invisible to anything reading the page rather than
-running it.
+These count up when scrolled into view. Each real figure (4, 18+ and 38) is
+also in the HTML as visually hidden text that never changes, which is what a
+screen reader reads; the animated copy is hidden from screen readers and is
+only set to 0 as its count starts.
 
 ## Pages
 
@@ -115,9 +111,9 @@ paths to the same document and the page opens the right panel from the URL -
 but they are real addresses: linkable, shareable and each with its own title
 and canonical.
 
-The seven projects are written out in the HTML of the home page - titles,
+The eight projects are written out in the HTML of the home page - titles,
 categories, one-line descriptions, the full case study write-ups and these
 URLs - and the script replaces that list with the real cards once it runs.
-So a reader that does not execute JavaScript gets the same seven projects and
+So a reader that does not execute JavaScript gets the same eight projects and
 the same text a visitor reads, in English; the four-language version and the
 photography are the parts that need the script.
