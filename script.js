@@ -1992,6 +1992,9 @@ function bdObserve() {
 function bdUpdate() {
   const bar = projectCase.querySelector('[data-bd-bar]');
   if (!bar) return;
+  // the bar's back button only shows once the bar is stuck to the top; until
+  // then the one above the title is on screen
+  bar.classList.toggle('is-stuck', bar.getBoundingClientRect().top - projectOverlay.getBoundingClientRect().top <= 1);
   const secs = [...projectCase.querySelectorAll('.bd-section')];
   const line = projectOverlay.getBoundingClientRect().top + 54 + 140;
   let at = 0;

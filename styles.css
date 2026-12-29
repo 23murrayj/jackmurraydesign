@@ -6964,6 +6964,9 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .bd-bar-back { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 0 16px; background: var(--paper); color: var(--ink); border: 0; font-family: var(--ff-body); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.5px; cursor: pointer; }
 .bd-bar-back > span:first-child, .bd-bar-back > span:last-child { line-height: 1; }
 .bd-bar-back::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+/* fades in as the bar sticks; hidden, it is out of the tab order too */
+.bd-bar-back { opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease, margin .25s ease; }
+.bd-bar.is-stuck .bd-bar-back { opacity: 1; visibility: visible; }
 /* the label carries its own arrow on a wide bar */
 .bd-bar-back > span:first-child { display: none; }
 .bd-menu { list-style: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 clamp(14px, 2.4vw, 32px); margin: 0; }
@@ -7179,6 +7182,8 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
   .bd-bar { justify-content: flex-start; gap: 10px; min-height: 54px; }
   .bd-bar-back { width: 44px; min-height: 44px; padding: 0; font-size: 1.25rem; }
   .bd-bar-back > span:first-child { display: inline; }
+  /* no hole before the section name while the arrow is away */
+  .bd-bar:not(.is-stuck) .bd-bar-back { margin-right: -54px; }
   .bd-back-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .bd-bar-menu {
     display: flex; flex: 1; align-items: center; justify-content: space-between; min-height: 54px; padding: 0 4px;
