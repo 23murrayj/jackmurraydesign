@@ -1661,7 +1661,7 @@ function renderBradleyStudy(data) {
     + '</div></div>'
     + '<div class="bd-hero"><div class="bd-band" aria-hidden="true"></div><div class="bd-hero-in">'
       + '<div class="bd-facts">'
-        + '<div><h3 class="bd-fact-h is-mine">My redesign</h3><p class="bd-fact-when">November to December 2026, about 80 hours</p><p class="bd-fact-main">I redesigned every section on my own and added phone screens.</p></div>'
+        + '<div><h3 class="bd-fact-h is-mine">My redesign</h3><p class="bd-fact-when">November to December 2026, about 80 hours</p><p>I redesigned every section on my own and added phone screens.</p></div>'
         + '<div><h3 class="bd-fact-h">Class project</h3><p class="bd-fact-when">Spring 2026, about 10 weeks, team of five</p><p>I worked on the research and made the journey map, then designed the header, the career section and a photo carousel.</p></div>'
         + '<div><h3 class="bd-fact-t">Tools</h3><p>Figma, FigJam, Google Forms</p></div>'
       + '</div>' + bdMock() + '</div></div>'

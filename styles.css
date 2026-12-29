@@ -6923,7 +6923,6 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .bd .bd-fact-t { font-size: 1rem; font-weight: 700; color: var(--paper); }
 .bd .bd-fact-when { margin-top: 4px; font-size: 0.875rem; color: var(--muted-ink); }
 .bd .bd-fact-when + p { margin-top: 6px; }
-.bd .bd-fact-main { font-size: 1rem; font-weight: 500; color: var(--paper); }
 
 /* the mockup: the 1800 x 1200 canvas, cut to the part with the devices */
 .bd-mock-stage, .bd-mock-art { display: block; position: relative; overflow: hidden; width: 100%; aspect-ratio: 860 / 510; }
