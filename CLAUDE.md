@@ -4926,7 +4926,7 @@ labels above headings or divider lines between sections. English only.
 - At 1001 to 1180px the section-by-section words are set smaller, so no words are
   taller than their picture (a gap would open between pictures).
 - Every picture with a version keeps its "Old page", "Team version" or "My final
-  design" label. All large pictures open as one run of 16.
+  design" label. All large pictures open as one run of 17.
 
 **NEVER ALTER JACK'S DESIGNS OR PHOTOS. CROP AND RESIZE ONLY** (his word,
 2026-12-26). If something in his work looks like a problem, tell him and wait.

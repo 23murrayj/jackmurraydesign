@@ -13,6 +13,7 @@ All in `assets/projects/bradley-redesign/`. Nothing on the page is a stand-in no
 | `redesign-full.jpg` | 2000 × 8928 | |
 | `team-hero.jpg`, `redesign-hero.jpg` | 2160 wide | |
 | `section-1-hero.jpg` to `section-9-apply.jpg` | 2160 wide | |
+| `section-10-footer.jpg` | 2000 × 533 | cut from `redesign-full.jpg`, y 8395 down |
 | `phones.webp` | 2400 × 1600 | |
 | `mock-mac.webp`, `mock-page.webp`, `mock-phone.webp` | | the opening mockup |
 

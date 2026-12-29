@@ -6897,6 +6897,8 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .bd .bd-fact-main { font-size: 1rem; font-weight: 500; color: var(--paper); }
 
 /* the mockup: the 1800 x 1200 canvas, cut to the part with the devices */
+.bd-sub.is-proof { font-weight: 700; color: var(--black); }
+
 .bd-mock-stage, .bd-mock-art { display: block; position: relative; overflow: hidden; width: 100%; aspect-ratio: 860 / 510; }
 .bd-mock-stage { padding: 0; background: none; border: 0; cursor: pointer; }
 .bd-mock-stage:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
@@ -6908,6 +6910,18 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .project-detail .bd-mock-canvas .bd-mock-page { left: 0; top: 0; width: 100%; will-change: transform; }
 .bd-mock-notch { position: absolute; left: 43.278%; top: 13.333%; width: 7.5%; height: 1.833%; background: #000; border-radius: 0 0 0.278cqw 0.278cqw; }
 .project-detail .bd-mock-canvas .bd-mock-phone { left: 74.833%; top: 36.333%; width: 20.333%; }
+/* the phone alone lifts towards the pointer; the laptop and its scroll carry on */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bd-mock-stage .bd-mock-phone { transform-origin: 50% 100%; transition: transform .2s ease-out; }
+  .bd-mock-stage .bd-mock-phone:hover { transform: scale(1.03); }
+  /* the pictures that open large grow by the site's 1%. Clipped by the same
+     amount, so nothing spills and the old page's markers stay uncovered; the
+     team cuts are already clipped by their windows */
+  .bd :is(.bd-old-shot, .bd-wire, .bd-file.is-work) img[data-full] { clip-path: inset(0); transition: transform .2s ease-out, clip-path .2s ease-out; }
+  .bd :is(.bd-old-shot, .bd-wire, .bd-file.is-work) img[data-full]:hover { transform: scale(1.01); clip-path: inset(0.495%); }
+  .bd .bd-cut-win img[data-full] { transition: transform .2s ease-out; }
+  .bd .bd-cut-win img[data-full]:hover { transform: scale(1.01); }
+}
 /* the phones are cut out, and need their own ground on the dark lightbox too */
 .lightbox-img[src*="/phones.webp"] { background: #E5E5E7; }
 
@@ -6965,7 +6979,11 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .bd .bd-wons { display: flex; flex-wrap: wrap; gap: 8px; }
 .bd-wons li { padding: 0 12px; background: var(--bd-tan); font-size: 0.9375rem; font-weight: 600; line-height: 36px; }
 .bd-wons.is-loyola li { background: #E0A29B; color: #1A1A18; }
-.bd .bd-said { display: flex; flex-direction: column; gap: 28px; margin-top: 44px; }
+.bd-said-head { display: grid; grid-template-columns: minmax(0, 1fr) 230px minmax(0, 1fr); gap: 48px; margin-top: 44px; font-size: 1rem; color: var(--muted); }
+.bd-said-head span:last-child { grid-column: 3; }
+.bd-did { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bd .bd-said { display: flex; flex-direction: column; gap: 28px; margin-top: 16px; }
+.bd-said p { position: relative; }
 .bd-said li { display: grid; grid-template-columns: minmax(0, 1fr) 230px minmax(0, 1fr); gap: 48px; align-items: center; }
 .bd-said h5 { font-size: 1.3125rem; }
 .bd-said p { font-size: 1.125rem; line-height: 1.6; }
@@ -7041,13 +7059,20 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .bd-by-row.is-head { align-items: end; }
 .bd-by-row.is-head .bd-intro { margin-top: 14px !important; font-size: 1.125rem; }
 .bd-by-tag { line-height: 0; }
-.bd-by-words { padding: 30px 0 26px; }
+.bd-by-words { padding: 20px 0 16px; }
 .bd .bd-by-words h5 { font-size: 1.75rem; line-height: 1.1; }
 .bd-by-words p { margin-top: 8px; line-height: 1.6; color: var(--body-copy); }
 .bd-by-words .bd-was { font-size: 0.9375rem; color: var(--muted); }
 .bd-by-pic { line-height: 0; }
 .project-detail .bd-by-pic img { display: block; width: 100%; height: auto; border: 0; }
 
+/* laptops: a step smaller, for the same reason */
+@media (min-width: 1181px) and (max-width: 1380px) {
+  .bd-by-words { padding: 12px 0; }
+  .bd .bd-by-words h5 { font-size: 1.375rem; }
+  .bd-by-words p { margin-top: 6px; font-size: 0.9375rem; line-height: 1.45; }
+  .bd .bd-by-words .bd-was { font-size: 0.8125rem; }
+}
 /* narrow laptops: the words must stay shorter than their picture, or gaps
    open in the page (the third and last are the shortest pictures) */
 @media (min-width: 1001px) and (max-width: 1180px) {
@@ -7087,7 +7112,6 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .bd-twelve .bd-person { width: 36px; max-width: calc(100% / 12 - 2px); height: auto; aspect-ratio: 30 / 57; }
 .bd .bd-asks p { font-size: 1.375rem; line-height: 1; white-space: nowrap; text-align: right; }
 .bd-asks p b { font-size: 2.75rem; }
-.bd .bd-star { margin-top: 22px; font-size: 0.875rem; line-height: 1.6; color: var(--muted); }
 .bd .bd-word-h { margin-top: 38px; font-size: 1.25rem; }
 .bd-words { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 20px; }
 .bd .bd-words p { padding: 24px 26px; background: var(--bd-tan); font-size: min(1.75rem, max(1.25rem, 5vw)); line-height: 1.05; }
@@ -7155,7 +7179,7 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
   /* named twice over so it beats the first and last cells' own padding */
   .bd-schools tbody tr > :first-child, .bd-schools tbody tr > :last-child, .bd-schools tbody tr > * { padding: 0; }
   /* body text is 16px or more on a phone */
-  .bd-facts, .bd .bd-fact-when, .bd .bd-by-words .bd-was, .bd .bd-star, .project-detail.is-bradley .cs-disclaimer { font-size: 1rem; }
+  .bd-facts, .bd .bd-fact-when, .bd .bd-by-words .bd-was, .project-detail.is-bradley .cs-disclaimer { font-size: 1rem; }
   .bd-schools tbody td { margin-top: 12px; }
 
 
@@ -7208,6 +7232,9 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
   .bd-tally .bd-person { width: 12px; height: 23px; }
 
   .bd-said li, .bd-asks li { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .bd-said-head { display: none; }
+  .bd .bd-said { margin-top: 32px; }
+  .bd-did { position: static; width: auto; height: auto; clip-path: none; white-space: normal; font-weight: 700; }
   .bd .bd-asks p { text-align: left; }
   .bd-research .bd-part { margin-top: 72px; }
   .bd .bd-crew { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }

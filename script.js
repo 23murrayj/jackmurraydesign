@@ -1605,6 +1605,7 @@ const BD_PIC = {
   s7: { src: '/assets/projects/bradley-redesign/section-7-faculty.jpg?v=bde08548', w: 2160, h: 1056 },
   s8: { src: '/assets/projects/bradley-redesign/section-8-cost.jpg?v=2d5d7596', w: 2160, h: 950 },
   s9: { src: '/assets/projects/bradley-redesign/section-9-apply.jpg?v=26e9d533', w: 2160, h: 609 },
+  s10: { src: '/assets/projects/bradley-redesign/section-10-footer.jpg?v=caebb7cf', w: 2000, h: 533 },
 };
 
 const BD_SECTIONS = [
@@ -1653,6 +1654,7 @@ function renderBradleyStudy(data) {
     + '<div class="bd-top"><div class="cs-title-slot"></div>'   // the permanent <h2>, moved in by fillProjectDetail
       + '<div><p class="bd-lead">I redesigned Bradley University’s program page for its new Graphic and UX Design major, so students can find the classes, the cost and how to apply all in one place.</p>'
       + '<p class="bd-sub">It started as a class project with four teammates. After it was graded, I redesigned the whole page on my own.</p>'
+      + '<p class="bd-sub is-proof">12 of 12 people who compared both pages said mine makes it clearer what you’d get out of the program.</p>'
       + '<ul class="cs-tags"><li class="cs-tags-cat"></li>' + data.skills.map((k) => csText('li', 'cs-tag', k)).join('') + '</ul>'
     + '</div></div>'
     + '<div class="bd-hero"><div class="bd-band" aria-hidden="true"></div><div class="bd-hero-in">'
@@ -1676,14 +1678,14 @@ function renderBradleyStudy(data) {
     '<h3 class="bd-h">How it went</h3>'
     + '<div class="bd-steps">'
       + '<div class="bd-steps-team"><p class="bd-span">With my team</p><ol>'
-        + step(bdPic('journey', ''), '1. Research', 'We compared other schools’ sites, surveyed six students and mapped how they pick a college.')
-        + step(bdPic('wfProgram', ''), '2. Planning', 'We made wireframes and talked through what the page needed.')
-        + step(bdPic('teamHero', ''), '3. Team version', 'Five of us designed the page and turned it in.')
+        + step(bdPic('journey', ''), '1. Research', 'We compared 21 university websites, surveyed first-year students and mapped how they pick a college.')
+        + step(bdPic('wfProgram', ''), '2. Planning', 'We used the research to make wireframes and decide what the page needed.')
+        + step(bdPic('teamHero', ''), '3. Team version', 'Five of us each designed part of the page, then put it together.')
       + '</ol></div>'
       + '<div class="bd-steps-mine"><p class="bd-span is-mine">On my own</p><ol start="4">'
-        + step(bdPic('hero', ''), '4. My redesign', 'I redid the whole page.')
+        + step(bdPic('hero', ''), '4. My redesign', 'I reworked the layout, content and visual design of every section.')
         + step('<span class="bd-tally" role="img" aria-label="10 of 12">' + Array.from({ length: 12 }, (_, i) => bdPerson(i < 10)).join('') + '</span>',
-          '5. Comparing', '12 classmates and colleagues compared the old page with mine.')
+          '5. Comparing', '12 classmates and colleagues compared my page with the old one.')
       + '</ol></div>'
     + '</div>');
 
@@ -1738,12 +1740,13 @@ function renderBradleyStudy(data) {
 
   const research = bdSec('research',
     bdHead('<h3 class="bd-h is-big">1. Research</h3>', 'Before we designed anything, we looked at how other schools do it and asked students what they look for.', 'is-lead')
-    + '<div class="bd-part">' + bdHead('<h4 class="bd-h">School comparison</h4>', 'Our professor picked two conferences of schools for us to look at. We compared all 21 websites and chose our favorite in nine categories. Loyola was our favorite overall, but two other schools did one thing better.')
+    + '<div class="bd-part">' + bdHead('<h4 class="bd-h">School comparison</h4>', 'Our professor assigned us two conferences of schools. We compared all 21 websites in nine categories. Loyola was our favorite, but two other schools did one thing better.')
       + '<table class="bd-schools"><thead><tr><th scope="col">School</th><th scope="col">Our favorite for</th><th scope="col">What we liked</th></tr></thead><tbody>'
       + schools.map((s, i) => '<tr><th scope="row">' + s[0] + '</th><td><ul class="bd-wons' + (i ? '' : ' is-loyola') + '">' + s[1].map((w) => '<li>' + w + '</li>').join('') + '</ul></td><td>' + s[2] + '</td></tr>').join('')
       + '</tbody></table></div>'
-    + '<div class="bd-part">' + bdHead('<h4 class="bd-h">What students said</h4>', 'We surveyed first-year Bradley students who had just finished looking at colleges. Only six answered, so I used it to decide what to work on first.')
-      + '<ul class="bd-said">' + said.map((r) => '<li><h5>' + r[1] + '</h5>' + bdPeople(r[0], 6, 'bd-six') + '<p>' + r[2] + '</p></li>').join('') + '</ul></div>'
+    + '<div class="bd-part">' + bdHead('<h4 class="bd-h">What students said</h4>', 'We sent a 44-question survey to first-year Bradley students who had just picked a college. It was long, so only six answered. These answers shaped my page the most.')
+      + '<div class="bd-said-head" aria-hidden="true"><span>What they said</span><span>What I did about it</span></div>'
+      + '<ul class="bd-said">' + said.map((r) => '<li><h5>' + r[1] + '</h5>' + bdPeople(r[0], 6, 'bd-six') + '<p><span class="bd-did">What I did about it: </span>' + r[2] + '</p></li>').join('') + '</ul></div>'
     + '<div class="bd-part">' + bdHead('<h4 class="bd-h">Journey map</h4>', 'Then I put it all on a map of how someone picks a college. The steps to apply were the least clear part, so my redesign ends with them.')
       + table + blocks + '</div>');
 
@@ -1763,7 +1766,7 @@ function renderBradleyStudy(data) {
   const pieces = cuts.map((c, i) => {
     const [from, to, marks] = c;
     return '<div class="bd-cut" style="flex:1 1 0;min-width:0"><div class="bd-cut-win" style="aspect-ratio:2000/' + (to - from) + '">'
-      + bdPic('team', 'Team version, part ' + (i + 1) + ' of 3', true).replace('<img ', '<img style="top:-' + pc(from, to - from) + '%" ')
+      + bdPic('team', 'Team version, part ' + (i + 1) + ' of 3', true).replace('<img ', '<img style="top:-' + pc(from, to - from) + '%;transform-origin:50% ' + pc((from + to) / 2, 11828) + '%" ')
       + marks.map((m) => '<b class="bd-pin is-in" aria-hidden="true" style="top:' + pc(m[1] - from, to - from) + '%">' + m[0] + '</b>').join('')
       + '</div></div>';
   }).join('');
@@ -1774,11 +1777,11 @@ function renderBradleyStudy(data) {
     ['Still no classes or cost', 'You had to leave the page for both.'],
   ];
   const crew = [
-    ['Me', 'Navigation, carousel, career numbers, type, icons and the journey map'],
+    ['Me', 'Header, breadcrumbs, program benefits, career section, one carousel, student quotes, typography and the journey map'],
     ['Andrew', 'Creative direction, About the Program, faculty'],
-    ['Jessie', 'Copywriting'],
+    ['Jessie', 'Written content'],
     ['Caitlin', 'Hero, last call to action, logos, one carousel'],
-    ['Charlie', 'Footer, quotes, links, empathy map'],
+    ['Charlie', 'Footer, student quotes, links, empathy map'],
   ];
   const team = bdSec('team',
     '<div class="bd-team-top"><div><h3 class="bd-h is-big">3. Team version</h3>'
@@ -1786,11 +1789,11 @@ function renderBradleyStudy(data) {
     + '<ol class="bd-notes">' + flaws.map((f, i) => bdNote(i + 1, f[0], f[1])).join('') + '</ol></div>'
     + '<div>' + bdTag('Team version, before my redesign') + '<div class="bd-cuts">' + pieces + '</div></div></div>'
     + '<ul class="bd-crew">' + crew.map((c) => '<li><h4>' + c[0] + '</h4><p>' + c[1] + '</p></li>').join('') + '</ul>'
-    + '<p class="bd-big">After it was graded, I still saw a lot I wanted to fix. So I redid the whole page on my own.</p>');
+    + '<p class="bd-big">After it was graded, I still saw ways to make it better. So I redesigned the whole page on my own.</p>');
 
   /* [title, text, place as % of that page's height] */
   const took = [
-    ['Journey section', 'The rest of the page already covered it.', 12.3],
+    ['The long paragraph', 'It’s class names and three areas of study now.', 18.6],
     ['Donut chart', 'It’s three numbers in a row now.', 46.1],
     ['Second carousel and quote', 'One of each was enough.', 64.3],
     ['Faculty search', 'Nobody in the survey read about faculty.', 82],
@@ -1808,6 +1811,7 @@ function renderBradleyStudy(data) {
     + list.map((n, i) => '<b class="bd-pin is-in is-small-only" aria-hidden="true" style="top:' + n[2] + '%">' + (i + 1) + '</b>').join('')
     + '</div></div></div>';
   const kept = [
+    ['Program benefits', 'They moved below the classes and got shorter.'],
     ['Apply and Visit at the top', 'Both buttons are still on the first screen.'],
     ['The slanted red quote', 'It’s the one thing that breaks the grid.'],
     ['Real Bradley photos', 'They’re all from Bradley’s own shoots.'],
@@ -1823,15 +1827,16 @@ function renderBradleyStudy(data) {
 
   /* [picture, title, text, the old page line] */
   const rows = [
-    ['s1', 'Hero', 'The program name, the degrees and both buttons are on the first screen. The header is based on Loyola’s: a few links, then one Explore button for the rest.', 'Old page: Apply was one of four red buttons in a sidebar.'],
-    ['s2', 'Classes', 'The class names are right after the hero, because five of six students said the course list mattered most.', 'Old page: you had to click to see a single class.'],
-    ['s3', 'Everything you’ll need', 'The team page opened with these. I moved them below the classes.'],
-    ['s4', 'Student quote', 'One quote instead of two. It’s a placeholder for now.'],
+    ['s1', 'Hero', 'The program name, the degrees and both buttons are on the first screen, so students know where they are and what they can do next. The header is based on Loyola’s: a few links, then one Explore button for the rest.', 'Old page: Apply was one of four red buttons in a sidebar.'],
+    ['s2', 'Classes', 'Five of six students said the course list mattered most on a program page. So real class names come right after the hero.', 'Old page: you had to click to see a single class.'],
+    ['s3', 'Everything you’ll need', 'The team page opened with these. I moved them below the classes, since that’s what students wanted to see first, and cut each one down to a short line.'],
+    ['s4', 'Student quote', 'The team page had two quotes. I kept one so it stands out and gives people a break between sections. The name and words are placeholders.'],
     ['s5', 'Studio tour', 'One carousel instead of two. You can see the edge of the next photo, so you know there’s more.'],
-    ['s6', 'Career numbers', 'Every number has a source. I don’t see many schools do that.', 'Old page: two numbers with no source.'],
-    ['s7', 'Faculty', 'Four faces and a link. None of the six students read about faculty.'],
-    ['s8', 'Cost', 'The price after aid comes first. The listed price is still there, in the sentence next to it.', 'Old page: a Scholarships link.'],
-    ['s9', 'How to apply', 'Three steps, so students know what to do next.', 'Old page: an Apply button with no steps.'],
+    ['s6', 'Career numbers', 'The donut chart was hard to read, so I used three numbers in a row. Each one has a source, so students can check it themselves.', 'Old page: two numbers with no source.'],
+    ['s7', 'Faculty', 'None of the six students read about faculty. So I replaced the search and the grid with four faces and a link to everyone else.'],
+    ['s8', 'Cost', 'All six students compared costs, but you had to leave the old page to find them. The average price after aid comes first, and the full price is in the sentence next to it.', 'Old page: a Scholarships link.'],
+    ['s9', 'How to apply', 'The journey map showed that the steps to apply weren’t clear. So the page ends with three of them, next to both buttons.', 'Old page: an Apply button with no steps.'],
+    ['s10', 'Footer', 'Contact details and four links. The old footer had eighteen.'],
   ];
   const bySection = '<div class="bd-by">'
     + '<div class="bd-by-row is-head"><div><h4 class="bd-h is-mid">Section by section</h4><p class="bd-intro">Here’s the whole page up close, top to bottom.</p></div><div class="bd-by-tag">' + bdTag('My final design', true) + '</div></div>'
@@ -1852,25 +1857,24 @@ function renderBradleyStudy(data) {
     + side + bySection + phones);
 
   const asks = [
-    [12, 'Which page makes it clearer what you’d get out of the program?', ''],
-    [10, 'Which page let you find the cost of a year faster?', '*'],
-    [12, 'Which page felt like less work to read?', ''],
+    [12, 'Which page makes it clearer what you’d get out of the program?'],
+    [10, 'Which page let you find the cost of a year faster?'],
+    [12, 'Which page felt like less work to read?'],
   ];
   const key = (on, text) => '<li>' + bdPerson(on) + '<span>' + text + '</span></li>';
   const compare = bdSec('compare',
     bdHead('<h3 class="bd-h is-big">5. Comparing<br> the two pages</h3>', 'To see if it worked, I sent pictures of the old page and mine to 12 classmates and colleagues and asked three questions.', 'is-lead')
     + '<div><ul class="bd-key">' + key(true, 'Picked my final design') + key(false, 'Picked the old page') + '</ul>'
     + '<ul class="bd-asks">' + asks.map((a) => '<li><h4>' + a[1] + '</h4><span class="bd-twelve" aria-hidden="true">' + Array.from({ length: 12 }, (_, i) => bdPerson(i < a[0])).join('') + '</span>'
-      + '<p><b>' + a[0] + '</b> of 12' + a[2] + '</p></li>').join('') + '</ul>'
-    + '<p class="bd-star">*Two people picked the old page. They may have seen the salary number first. I also only gave them A or B, so next time I’d add “unsure.”</p>'
+      + '<p><b>' + a[0] + '</b> of 12</p></li>').join('') + '</ul>'
     + '<h4 class="bd-word-h">One word for each page</h4><div class="bd-words">'
       + '<div>' + bdTag('Old page') + '<p>Wordy, congested, tough</p></div>'
       + '<div>' + bdTag('My final design', true) + '<p class="is-mine">Clear, engaging, flowing</p></div></div></div>');
 
   const nexts = [
-    ['Test it with students', 'Twelve classmates and colleagues compared pictures. Next I’d watch first-year students use the real pages.'],
-    ['Use real people', 'The student quote and the faculty are made up for now. Bradley would need its own.'],
-    ['Survey more students', 'Six answers were enough to start with. I’d want a lot more.'],
+    ['Usability testing', 'So far, people have only compared pictures. Next I’d run usability tests on a clickable prototype with first-year students, using click tracking and heat maps to see where they get stuck. Two of the 12 found the cost faster on the old page, and I’d want to find out why.'],
+    ['Add student work', 'I left it out because this is a concept, and I didn’t want to use other people’s projects. On the real page, it would show what you can make in the program better than any paragraph.'],
+    ['Take it back to Bradley', 'Our professor and Bradley’s web director gave feedback on the team version. I’d show them this one, find out what would work on the real site, and make another round of changes.'],
   ];
   const figma = bdSec('figma',
     '<div>' + bdHead('<h3 class="bd-h is-fig">Figma files</h3>', 'My working file is messy, so I made a clean one for anyone who wants a closer look.', 'is-lead')
