@@ -1779,11 +1779,11 @@ function renderBradleyStudy(data) {
     ['Still no classes or cost', 'You had to leave the page for both.'],
   ];
   const crew = [
-    ['Me', 'Header, breadcrumbs, program benefits, career section, one carousel, student quotes, typography and the journey map'],
+    ['Me', 'Header, breadcrumbs, program benefits, career section, one carousel and student quotes'],
     ['Andrew', 'Creative direction, About the Program, faculty'],
     ['Jessie', 'Written content'],
     ['Caitlin', 'Hero, last call to action, logos, one carousel'],
-    ['Charlie', 'Footer, student quotes, links, empathy map'],
+    ['Charlie', 'Footer, student quotes, links'],
   ];
   const team = bdSec('team',
     '<div class="bd-team-top"><div><h3 class="bd-h is-big">3. Team version</h3>'
