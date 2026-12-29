@@ -1685,9 +1685,9 @@ function renderBradleyStudy(data) {
         + step(bdPic('teamHero', ''), '3. Team version', 'Five of us each designed part of the page, then put it together.')
       + '</ol></div>'
       + '<div class="bd-steps-mine"><p class="bd-span is-mine">On my own</p><ol start="4">'
-        + step(bdPic('hero', ''), '4. My redesign', 'I reworked the layout, content and visual design of every section.')
+        + step(bdPic('hero', ''), '4. My redesign', 'I went back to the research and redesigned every section so it felt like one page.')
         + step('<span class="bd-tally" role="img" aria-label="10 of 12">' + Array.from({ length: 12 }, (_, i) => bdPerson(i < 10)).join('') + '</span>',
-          '5. Testing', '12 classmates and colleagues compared my page with the old one.')
+          '5. Testing', 'I ran a preference test with 12 people to see if my redesign fixed the problems we found.')
       + '</ol></div>'
     + '</div>');
 
@@ -1884,7 +1884,7 @@ function renderBradleyStudy(data) {
     ['Take it back to Bradley', 'Greg and Jason gave us feedback on the team version. I’d show them this one, find out what would work on the real site, and make another round of changes.'],
   ];
   const figma = bdSec('figma',
-    '<div>' + bdHead('<h3 class="bd-h is-fig">Figma files</h3>', 'My working file is messy, so I made a clean one for anyone who wants a closer look.', 'is-lead')
+    '<div>' + bdHead('<h3 class="bd-h is-fig">Figma files</h3>', 'I tried a lot of versions before the final one, so I made a clean file for anyone who wants a closer look.', 'is-lead')
     + '<div class="bd-files"><div>' + bdTag('Working file') + '<div class="bd-file is-work">' + bdPic('figma', 'Wide shot of my working Figma file', true) + '</div>'
       + '<h4>My working file</h4><p>Every version I tried, from the first drafts to the last. Most of this didn’t make the final design.</p></div>'
     + '<div>' + bdTag('My final design', true) + '<div class="bd-file is-final">' + bdMockArt() + '</div>'
