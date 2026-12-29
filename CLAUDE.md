@@ -5035,3 +5035,11 @@ is about `operator-coaching` only, and still stands there.
 **Card cover (2026-12-28):** composed from Jack's mac.png and phone.png on Bradley's light blue `#A3BFE0` (from bradley.edu's own palette), placed as in combo.png, devices about 1262 of 1400 wide so nothing reaches an edge on hover. The link preview is still combo's grey.
 
 **Later on 2026-12-28 Jack asked for the lines in that copy that sound like AI to go back to the older wording.** Four did: the problem lede, the research closing quote (removed), the class-names reason and the last key change's title. The copy file is no longer word for word.
+
+## The home About section's last row (2026-12-29)
+
+From Jack's concept picture. At 801px and up the quote and the button share the
+last row: the button is a solid `--accent` block flush to the stats rule, the
+photo panel and the section's foot (no padding under it, no shadow, no lift;
+hover changes the fill). The quote has no rule beside it: its first sentence is
+bold in `--paper` and the rest `--muted-ink`. Below 801 the phone layout stays.

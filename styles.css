@@ -5262,23 +5262,13 @@ body.is-loading { overflow: hidden; }
 .about-hook {
   font-size: clamp(1.1rem, 1.6vw, 1.38rem);
   font-weight: 500; line-height: 1.4;
-  color: var(--paper);
-  /* no measure cap: the <br> sets the two sentences and each should hold one
-     line. A 50ch cap broke the second one on a Mac. */
   margin-bottom: 24px;
   text-wrap: pretty;
-  /* A rule down the side so it is structurally a pull-quote rather than a
-     second paragraph. Without it the section read as two blocks of prose in
-     two sizes, which is the thing that makes a visitor decide not to read
-     either. Now one is a statement and one is an aside, and you can tell
-     which is which before reading a word. */
-  position: relative;
-  padding-left: 22px;
 }
-.about-hook::before {
-  content: ''; position: absolute; left: 0; top: 4px; bottom: 4px;
-  width: 4px; background: var(--paper);
-}
+/* The first sentence carries the line by weight and brightness, and the rest
+   drops to the muted tone. It replaced a rule down the left side. */
+.about-hook { color: var(--muted-ink); }
+.about-hook b { font-weight: 700; color: var(--paper); }
 /* a row, not a 2x2 block: four short columns read as one horizontal sweep
    that carries the eye across and down to the hook, where a block made a
    second thing to read. */
@@ -5431,6 +5421,45 @@ body.is-loading { overflow: hidden; }
   /* full width here: it is the only action on the screen and a thumb should
      not have to find a 260px target */
   .about-cta-row .about-readmore-btn { width: 100%; justify-content: center; }
+}
+
+/* DESKTOP: the quote and the button share the section's last row, and the
+   button is a solid block filling its end of it: down from the stats rule to
+   the foot of the section, across to the photo panel. Jack's concept picture.
+   801 is where the panel stops being a column of its own. It does not lift on
+   hover: a block flush on three sides would tear away from its own edges, so
+   it changes fill instead. */
+@media (min-width: 801px) {
+  .about, .about-grid { padding-bottom: 0; }
+  .about-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; }
+  .about-statement, .about-stats { grid-column: 1 / -1; }
+  .about-stats { margin-bottom: 0; }
+  .about-hook {
+    grid-column: 1; align-self: center; max-width: 34em;
+    margin: 0; padding: 28px 0;
+  }
+  .about-intro .about-cta-row {
+    grid-column: 2; display: flex;
+    width: clamp(210px, 23vw, 340px); min-height: 136px;
+    margin-right: calc(-1 * var(--about-gap));
+  }
+  .about-cta-row .about-readmore-btn {
+    --lift-x: 0px; --lift-y: 0px;
+    width: 100%; justify-content: center;
+    padding: 20px; border: 0;
+    font-size: 0.95rem; box-shadow: none;
+  }
+  .about-cta-row .about-readmore-btn:hover,
+  .about-cta-row .about-readmore-btn:focus-visible {
+    background: var(--highlight); transform: none; box-shadow: none;
+  }
+  .about-cta-row .about-readmore-btn:focus-visible {
+    outline: 3px solid var(--accent-on); outline-offset: -10px;
+  }
+}
+/* the block is only 210-230px here: tighter, so the label holds one line */
+@media (min-width: 801px) and (max-width: 1000px) {
+  .about-cta-row .about-readmore-btn { padding: 16px 10px; gap: 8px; font-size: 0.85rem; letter-spacing: 1px; }
 }
 
 /* ------------------------------------------------------------------------

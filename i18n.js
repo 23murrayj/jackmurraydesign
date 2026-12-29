@@ -228,7 +228,7 @@
 
       'about.title': 'ABOUT',
       'about.statement': "I’m a UX designer studying at Bradley University. The goal is making things <b>for others</b>. It’s not about being ostentatious, it’s about using <b>research</b> to create <b>verifiably successful designs</b>.",
-      'about.hook': "I’ve lived on three continents.<br>So I learned that perspective and culture are crucial for design.",
+      'about.hook': "<b>I’ve lived on three continents.</b> So I learned that perspective and culture are crucial for design.",
       'about.stat.nowValue': "Milan",
       'about.portraitLink': "More about Jack",
       'about.portraitAlt': "Jack on a platform at Milano Centrale, a red high-speed train beside him and a duffel bag held in both hands, the station’s arched roof overhead.",
@@ -518,7 +518,7 @@
 
       'about.title': 'SOBRE MÍ',
       'about.statement': "Soy diseñador UX y estudio en Bradley University. El objetivo es hacer cosas <b>para otros</b>. No se trata de ser ostentoso, sino de usar la <b>investigación</b> para crear <b>diseños verificablemente exitosos</b>.",
-      'about.hook': "He vivido en tres continentes.<br>Así que aprendí que la perspectiva y la cultura son cruciales para el diseño.",
+      'about.hook': "<b>He vivido en tres continentes.</b> Así que aprendí que la perspectiva y la cultura son cruciales para el diseño.",
       'about.stat.nowValue': "Milán",
       'about.portraitLink': "Más sobre Jack",
       'about.portraitAlt': "Jack en un andén de Milano Centrale, con un tren de alta velocidad rojo a su lado y una bolsa de viaje en las manos, bajo la bóveda de la estación.",
@@ -806,7 +806,7 @@
 
       'about.title': 'プロフィール',
       'about.statement': "ブラッドリー大学で学ぶUXデザイナーです。目指すのは、<b>他者のため</b>にものをつくること。誇示するためではなく、<b>リサーチ</b>によって<b>成功を検証できるデザイン</b>をつくるためのものです。",
-      'about.hook': "3つの大陸で暮らしてきました。<br>だから、視点と文化はデザインに欠かせないと学びました。",
+      'about.hook': "<b>3つの大陸で暮らしてきました。</b>だから、視点と文化はデザインに欠かせないと学びました。",
       'about.stat.nowValue': "ミラノ",
       'about.portraitLink': "ジャックについてもっと見る",
       'about.portraitAlt': "ミラノ中央駅のホームに立つジャック。隣には赤い高速列車、両手にダッフルバッグ、頭上には駅のアーチ屋根。",
@@ -1094,7 +1094,7 @@
 
       'about.title': 'CHI SONO',
       'about.statement': "Sono un UX designer e studio alla Bradley University. L’obiettivo è fare cose <b>per gli altri</b>. Non si tratta di essere ostentati, ma di usare la <b>ricerca</b> per creare <b>progetti verificabilmente riusciti</b>.",
-      'about.hook': "Ho vissuto in tre continenti.<br>Così ho imparato quanto contano prospettiva e cultura nel design.",
+      'about.hook': "<b>Ho vissuto in tre continenti.</b> Così ho imparato quanto contano prospettiva e cultura nel design.",
       'about.stat.nowValue': "Milano",
       'about.portraitLink': "Altro su Jack",
       'about.portraitAlt': "Jack su un binario di Milano Centrale, un treno ad alta velocità rosso accanto a lui e un borsone tra le mani, sotto le volte della stazione.",
