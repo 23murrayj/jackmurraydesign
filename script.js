@@ -1570,7 +1570,7 @@ function renderCaseStudy(data) {
    between sections. Below 1440 the order and look stay the same.
 
    In order: the opening (title, statements, chips, then the mockup over a
-   black band), the sticky section bar, How it went, The old page, 1. Research,
+   black band), the sticky section bar, Process, The old page, 1. Research,
    2. Planning, 3. Team version, 4. My redesign (side by side, section by
    section, phone screens), 5. Testing the two pages, Figma files and Next
    steps. A section runs until the next bar link's section starts.
@@ -1612,7 +1612,7 @@ const BD_PIC = {
 };
 
 const BD_SECTIONS = [
-  ['how', 'How it went'], ['old', 'The old page'], ['research', 'Research'],
+  ['how', 'Process'], ['old', 'The old page'], ['research', 'Research'],
   ['planning', 'Planning'], ['team', 'Team version'], ['redesign', 'My redesign'],
   ['compare', 'Testing'], ['figma', 'Figma files'],
 ];
@@ -1671,17 +1671,17 @@ function renderBradleyStudy(data) {
   const bar = '<nav class="bd-bar" data-bd-bar aria-label="Case study sections">'
     + '<button type="button" class="bd-bar-back" data-bd-back><span aria-hidden="true">←</span>'
       + '<span class="bd-back-t" data-i18n="project.back">' + escapeAttr(T.t('project.back') || '') + '</span></button>'
-    + '<button type="button" class="bd-bar-menu" aria-expanded="false" aria-controls="bdMenu" data-bd-menu-btn><span data-bd-title>How it went</span><span aria-hidden="true">▾</span></button>'
+    + '<button type="button" class="bd-bar-menu" aria-expanded="false" aria-controls="bdMenu" data-bd-menu-btn><span data-bd-title>Process</span><span aria-hidden="true">▾</span></button>'
     + '<ul class="bd-menu" id="bdMenu">' + BD_SECTIONS.map((s) => '<li><a href="#bd-' + s[0] + '" data-bd-go="' + s[0] + '">' + s[1] + '</a></li>').join('') + '</ul>'
     + '</nav>';
 
   const step = (pic, title, text) => '<li><div class="bd-thumb">' + pic + '</div><h4>' + title + '</h4><p>' + text + '</p></li>';
   const how = bdSec('how',
-    '<h3 class="bd-h">How it went</h3>'
+    '<h3 class="bd-h">Process</h3>'
     + '<div class="bd-steps">'
       + '<div class="bd-steps-team"><p class="bd-span">With my team</p><ol>'
         + step(bdPic('journey', ''), '1. Research', 'We compared 21 university websites, surveyed first-year students and mapped how they pick a college.')
-        + step(bdPic('wfProgram', ''), '2. Planning', 'We used the research to make wireframes and decide what the page needed.')
+        + step(bdPic('wfProgram', ''), '2. Planning', 'We used the research to make wireframes and decide what was most important.')
         + step(bdPic('teamHero', ''), '3. Team version', 'Five of us each designed part of the page, then put it together.')
       + '</ol></div>'
       + '<div class="bd-steps-mine"><p class="bd-span is-mine">On my own</p><ol start="4">'

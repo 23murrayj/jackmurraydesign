@@ -4913,7 +4913,7 @@ sections, labels, captions or intro lines; no em dashes, middle dots, all-caps
 labels above headings or divider lines between sections. English only.
 
 - Order: opening (statements, one row of chips, mockup over a black band with the
-  three fact blocks), sticky section bar with its own back button, How it went,
+  three fact blocks), sticky section bar with its own back button, Process,
   The old page, 1. Research (schools, students, journey map), 2. Planning, 3. Team
   version, 4. My redesign (side by side, section by section, phone screens),
   5. Testing the two pages, Figma files, Next steps.
