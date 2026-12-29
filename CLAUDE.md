@@ -3369,7 +3369,7 @@ The click handler ignores modified clicks on purpose — calling
 `preventDefault` on a cmd-click would quietly remove open-in-new-tab, which
 is most of the point.
 
-**Adding or renaming a project means FIVE files**: `projectData`,
+**Adding or renaming a project means FIVE files** (and its link preview): `projectData`,
 `sitemap.xml`, `llms.txt`, the JSON-LD in `index.html` — and the
 `.gallery-fallback` list inside `#gallery` in `index.html`, which is the
 same six projects written out in markup, write-ups included (see *Machine
@@ -3398,6 +3398,23 @@ it that prints the one command to fix it
 fifth to prove it is current — an id can agree while the words beside it
 are a release out of date, and those words are what a reader without
 JavaScript actually sees.
+
+## Link previews and direct links (2026-12-29)
+
+LinkedIn and iMessage read the served HTML and run no JavaScript, so every
+link has its own file: `tools/write-pages.js` writes `pages/<name>.html`
+(index.html with only the head tags changed) and the rewrites in
+`vercel.json` and `serve.json`. The pre-commit hook runs it and `audit.js`
+checks it. **Never edit `pages/` by hand.** Titles and image alts are
+`SHARE` in script.js; descriptions are each project's short one; /about uses
+the site's. **A new project needs a `SHARE` entry and
+`assets/meta/og-<id>.jpg`** (1200 x 630, Jack's own, used as they are); the
+generator stops without them. Home's tags are written in index.html.
+
+A direct /about or /work/ link shows the page ground, then the page: the head
+script adds `html.direct` (no home skeleton) and `direct-wait` (the cover),
+which the boot block lifts once language and fonts are in. The home page's
+own loading is unchanged.
 
 ## UX rules
 
@@ -4940,7 +4957,7 @@ the company is an official Bradley partner the class was asked to use. The NDA
 is about `operator-coaching` only, and still stands there.
 
 **Card cover:** Jack's mac and phone mockups on Bradley's light blue `#A3BFE0`.
-The site-wide link preview is `assets/meta/og-bradley.jpg`.
+Link previews are one per link (see *Link previews and direct links*).
 
 ## Home screen icons (2026-12-27)
 

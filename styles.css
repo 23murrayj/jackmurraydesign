@@ -601,6 +601,10 @@ a { color: inherit; text-decoration: none; }
   transition: opacity .5s ease, visibility .5s ease;
 }
 .loader.loaded { opacity: 0; visibility: hidden; }
+/* a direct link to a panel: no home skeleton, nothing of the home page */
+html.direct .loader { display: none; }
+html.direct-wait::after { content: ''; position: fixed; inset: 0; z-index: 2147483647; background: var(--white); }
+html.direct-wait .project-overlay, html.direct-wait .about-overlay { transition: none !important; }
 
 /* One shared block. The shimmer is a ::after sweeping across, which is one
    compositor-friendly transform per block rather than animating a gradient's

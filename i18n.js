@@ -1232,10 +1232,6 @@
     document.documentElement.lang = current;
     syncJapaneseFont();
     document.title = t('html.title');
-    var ogTitle = document.querySelector('meta[property="og:title"]');
-    var ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogTitle) ogTitle.setAttribute('content', t('html.title'));
-    if (ogDesc) ogDesc.setAttribute('content', t('html.description'));
   }
 
   /* Noto Sans JP is ~1 MB across 48 subset files and nothing outside

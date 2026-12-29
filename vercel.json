@@ -43,11 +43,43 @@
   ],
   "rewrites": [
     {
-      "source": "/work/:slug",
-      "destination": "/index.html"
+      "source": "/about",
+      "destination": "/pages/about.html"
     },
     {
-      "source": "/about",
+      "source": "/work/bradley-redesign",
+      "destination": "/pages/bradley-redesign.html"
+    },
+    {
+      "source": "/work/pot-clip",
+      "destination": "/pages/pot-clip.html"
+    },
+    {
+      "source": "/work/operator-coaching",
+      "destination": "/pages/operator-coaching.html"
+    },
+    {
+      "source": "/work/fuse-partners-in-crime",
+      "destination": "/pages/fuse-partners-in-crime.html"
+    },
+    {
+      "source": "/work/easter-riverside",
+      "destination": "/pages/easter-riverside.html"
+    },
+    {
+      "source": "/work/monmouth-retreat",
+      "destination": "/pages/monmouth-retreat.html"
+    },
+    {
+      "source": "/work/oasis-journey",
+      "destination": "/pages/oasis-journey.html"
+    },
+    {
+      "source": "/work/sandcastles",
+      "destination": "/pages/sandcastles.html"
+    },
+    {
+      "source": "/work/:slug",
       "destination": "/index.html"
     }
   ]

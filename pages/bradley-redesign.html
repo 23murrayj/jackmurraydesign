@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bradley Program Page | Jack Murray</title>
+
+<!-- SEARCH + SHARING
+     og:* build the preview card that LinkedIn, iMessage, Slack and WhatsApp
+     render when this link is pasted; without og:image they fall back to a grey
+     box. name="description" is the separate one Google reads for its snippet.
+     og:url and the canonical have to be absolute, so they carry the real
+     domain rather than a relative path. -->
+<meta name="description" content="A scannable, student-first page for Bradley’s new Graphic and UX Design major.">
+<meta name="author" content="Jack Murray">
+<!-- These paint the browser chrome (the address bar on mobile) and must
+     match the page ground exactly, or the bar sits a shade off the top of
+     the page. They are literal values because a meta tag cannot read a CSS
+     custom property - so they have to be updated by hand whenever --white
+     changes. They were missed in the repalette and still held the previous
+     ivory and near-black, were missed AGAIN at ivory -> sand, and AGAIN at
+     sand -> this one. Three times, which is enough to call it a property of
+     the file and not bad luck: this line holds --white's value and nothing
+     else, so change it in the SAME edit that changes --white. -->
+<meta name="theme-color" content="#F0ECE1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111117" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://jackmurraydesign.com/work/bradley-redesign">
+
+<meta property="og:title" content="Bradley Program Page | Jack Murray">
+<meta property="og:description" content="A scannable, student-first page for Bradley’s new Graphic and UX Design major.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jackmurraydesign.com/work/bradley-redesign">
+<meta property="og:site_name" content="Jack Murray">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jackmurraydesign.com/assets/meta/og-bradley-redesign.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The redesigned Bradley program page on a laptop and a phone.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bradley Program Page | Jack Murray">
+<meta name="twitter:description" content="A scannable, student-first page for Bradley’s new Graphic and UX Design major.">
+<meta name="twitter:image" content="https://jackmurraydesign.com/assets/meta/og-bradley-redesign.jpg">
+<meta name="twitter:image:alt" content="The redesigned Bradley program page on a laptop and a phone.">
+
+<!-- For automated readers. /llms.txt is the long version in Jack's own
+     words; the JSON-LD below is the structured half, and the two must stay in
+     step with each other and with the page. Neither says anything that is not
+     already visible on the site: nothing is hidden text aimed at crawlers, and
+     there is deliberately no sr-only block, because a pitch written for
+     machines has no business being read aloud to someone using a screen
+     reader. -->
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Site summary for automated readers">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://jackmurraydesign.com/#jack",
+      "name": "Jack Murray",
+      "jobTitle": "UX Designer",
+      "description": "UX design student at Bradley University, on exchange at NABA in Milan. Research-led interface work, plus identity systems, photography and 3D animation.",
+      "url": "https://jackmurraydesign.com/",
+      "knowsLanguage": [
+        "en",
+        "es",
+        "ja",
+        "it"
+      ],
+      "knowsAbout": [
+        "User experience design",
+        "User research",
+        "Usability testing",
+        "Interface design",
+        "Brand and identity systems",
+        "Typography",
+        "VR interface design",
+        "Photography",
+        "Motion and 3D animation",
+        "HTML and CSS"
+      ],
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Bradley University",
+          "description": "BS in User Experience Design, 2023-2027. GPA 3.6, Dean’s List."
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Nuova Accademia di Belle Arti (NABA), Milan",
+          "description": "Study abroad in UX and product design, autumn 2026."
+        }
+      ],
+      "award": "Best Research Award, Advanced Interaction Design (Bradley University)",
+      "seeks": {
+        "@type": "Demand",
+        "name": "Freelance UX work now; internships or full-time UX roles toward May 2027"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jackmurraydesign.com/#site",
+      "url": "https://jackmurraydesign.com/",
+      "name": "Jack Murray · UX Designer",
+      "description": "UX design portfolio: six case studies across UX research, identity systems, VR interface design, photography and 3D animation. Built as a static site with no framework, in four languages, audited for WCAG AA in both themes.",
+      "inLanguage": [
+        "en",
+        "es",
+        "ja",
+        "it"
+      ],
+      "author": {
+        "@id": "https://jackmurraydesign.com/#jack"
+      },
+      "creator": {
+        "@id": "https://jackmurraydesign.com/#jack"
+      },
+      "about": "Research-led UX and interface design, and identity systems applied across real surfaces."
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://jackmurraydesign.com/#work",
+      "name": "Selected Projects",
+      "isPartOf": {
+        "@id": "https://jackmurraydesign.com/#site"
+      },
+      "hasPart": [
+        {
+          "@type": "CreativeWork",
+          "name": "Operator Coaching Interface",
+          "about": "Adaptive coaching interface for heavy equipment operators.",
+          "description": "Best Research Award winner. In my Advanced Interaction Design course at Bradley, I worked in a three-person team partnered with a Fortune 500 company to design an adaptive coaching interface for heavy equipment operators.\n\nI got my hands on every part of the process: research, user flows, wireframes, Figma prototypes, and usability testing with 5 participants. We met with the company’s UX team for 7 weeks, went through 2 rounds of iteration based on their feedback and our testing, and wrapped up with an on-site visit to their offices.\n\nCompleted for a Fortune 500 heavy equipment manufacturer. Branding has been removed for confidentiality.",
+          "creator": {
+            "@id": "https://jackmurraydesign.com/#jack"
+          },
+          "genre": "UX research and design",
+          "datePublished": "2025",
+          "url": "https://jackmurraydesign.com/work/operator-coaching"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Partners in Crime",
+          "about": "Asymmetric VR and PC co-op heist built by a 17-person team for Bradley’s FUSE program and exhibited at the Peoria Riverfront Museum.",
+          "description": "A two-player co-op experience played across VR and PC, built by a 17-person team for Bradley’s FUSE program and showcased publicly at the Peoria Riverfront Museum.\n\nThe two players never see the same thing: one is inside the manor in VR, while the other reads the floor plan and camera feeds on PC.\n\nI was part of the small group that came up with the original idea before it grew into a full team project. From there I focused on the VR side: I designed the VR interface and built particle and visual effects in Unity to help players understand what was happening in the game. I also advised on the PC menus and worked with game designers, programmers, and artists to take it from concept to a playable game.",
+          "creator": {
+            "@id": "https://jackmurraydesign.com/#jack"
+          },
+          "genre": "VR interface design and visual effects",
+          "url": "https://jackmurraydesign.com/work/fuse-partners-in-crime"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Pot Clip",
+          "about": "Designed, hand-sculpted, digitally modeled, and tested.",
+          "description": "The brief was a ten-centimetre cube: design a piece of kitchenware in the spirit of Alessi, close enough that you could believe you’d found it in a shop. I started at the Alessi store in Milan, looking at what they actually make — small silver objects, simple, almost always some everyday ritual made slightly better. Then I cooked more than usual and waited for something to annoy me.\n\nWhat annoyed me was the spoon. There’s no clean place to put it down: the counter gets messy, and balancing it on the rim means it slides or drops in. Rests for this exist, but most clip in one spot and hold one thing. Mine is two independent supports that sit on the rim and slide along it, so the gap sets itself to whatever you’re holding — a wide wooden spoon or a thin metal fork. The best part came out of where it sits rather than what it looks like: resting above the pot means the drips go back into the pot, and there’s no second object taking up counter space and needing washing afterwards.\n\nThe shape came off a page of \"how might we\" questions — how to grip several pot sizes snugly, how to keep the top usable when the whole thing sits at an angle. From there: paper profiles cut and held against a pot, then the physical one, sculpted from dense modelling foam in the shop, built up with coats and sprayed to read as metal. It’s an appearance model, not a working part. The digital model came last, built from the finished object rather than ahead of it, and it’s what the posters are rendered from.\n\nIt isn’t resolved, and most of what’s wrong with it is physical. In real metal, clipped to a hot pot, these would get too hot to move with bare hands. Pot rims aren’t standardised — thin, thick, rolled, flared, some with pouring lips — so one clip profile won’t grip them all, and the grip is friction only. The top is flat enough that a round handle could still roll. And it’s two objects where the thing already on the market is one. Knowing that list is most of what the project gave me; a next version would start from the heat and the rim profile rather than from the shape.\n\nThis was a student project at NABA in Milan. It is not affiliated with Alessi and was not commissioned or reviewed by the company. Alessi served as the reference brand for the assignment, and the posters are an original concept campaign developed for this project.",
+          "creator": {
+            "@id": "https://jackmurraydesign.com/#jack"
+          },
+          "genre": "Product design",
+          "datePublished": "2026",
+          "url": "https://jackmurraydesign.com/work/pot-clip"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Easter at Riverside",
+          "about": "One event identity across two services, from invitation cards to a banner on the side of the building.",
+          "description": "Easter at Riverside is the identity for one weekend and two services: Good Friday on the 18th, Easter Sunday on the 20th. An open sky, an orange sun coming up through the clouds, and a serif with enough weight to hold a scripture line above it. The blue is the exact color we painted the church’s worship piano.\n\nTwo services with opposite feelings, one construction. Good Friday is the same wordmark and the same circle turned down into black and white, storm clouds instead of open sky and the sun gone cold behind the type. They run side by side on a single banner on the wall outside, so you read the turn from one to the other on your way in. That pairing is the piece I would keep.\n\nThen it had to survive the surfaces. The banner is read from across a parking lot. The invitation card is held in one hand. The photo wall was the one that changed how I thought about it: its whole job is to be stood in front of, so everything came off it except the lockup, set high enough that a dozen people shoulder to shoulder still leave it readable. A graphic designed to be half covered.",
+          "creator": {
+            "@id": "https://jackmurraydesign.com/#jack"
+          },
+          "genre": "Event identity",
+          "datePublished": "2025",
+          "url": "https://jackmurraydesign.com/work/easter-riverside"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Sandcastles",
+          "about": "Sermon series identity applied across stage screens, social and print.",
+          "description": "Sandcastles is the identity for a summer in the Psalms: all 150, ten a week for fifteen weeks. The brief arrived as just a couple of sentences for me to build off of.\n\nSandcastles is a word about kids at a beach, and the Psalms are not light reading. The job was a playfulness that still held the weight: a sandcastle under a low sun, built on the one thing everybody knows the tide is coming for. It took many collage versions and more typefaces than I’d like to admit, narrowed as often by commercial licensing as by tone. The wordmark changed before it shipped: the creative director swapped the brush script for serif capitals.\n\nFrom there it had to hold everywhere it went: a stage screen above a full auditorium, thumbnails and social posts, printed posters and handouts, a bookmark two inches wide. How much each one says depends on how long anyone actually looks at it. On the screen it’s the wordmark and not much else. On the bookmark, the one piece someone would open every day for three months, it’s the whole fifteen-week schedule.",
+          "creator": {
+            "@id": "https://jackmurraydesign.com/#jack"
+          },
+          "genre": "Series identity",
+          "url": "https://jackmurraydesign.com/work/sandcastles"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Monmouth Retreat",
+          "about": "Candid photography from a worship team’s retreat in Monmouth, Illinois.",
+          "description": "I photographed a musical retreat for a worship team in Monmouth, IL. This retreat was full of life and deep emotion, and I aimed to capture that energy through candid moments, both individual and group interactions.\n\nThe changing light was the editing problem. Frame by frame the set would not have held together, so I graded the whole gallery toward one feel rather than letting each image be its own best version.",
+          "creator": {
+            "@id": "https://jackmurraydesign.com/#jack"
+          },
+          "genre": "Photography",
+          "datePublished": "2025",
+          "url": "https://jackmurraydesign.com/work/monmouth-retreat"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Journey to the Oasis",
+          "about": "3D animated short built across Maya, Blender and ZBrush for a course at Otis College.",
+          "description": "Journey to the Oasis is a 3D animated short made for a 3D animation course at Otis College of Art and Design. A lone alien, Leedo, tears through desert ruins in a low-slung ship, clears a wide gap in slow motion, and steps out in front of a gleaming city. The film ends panning off him into the sun. There’s no dialogue, just wind and a short score.\n\nIt was built across Maya, Blender and ZBrush. The call that set the schedule was rendering in Cycles rather than Eevee, for the quality it gave this piece: the final pass took three full days. It closed out the course as my final project.",
+          "creator": {
+            "@id": "https://jackmurraydesign.com/#jack"
+          },
+          "genre": "3D animation",
+          "url": "https://jackmurraydesign.com/work/oasis-journey"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Bradley Program Page",
+          "about": "A redesign of the program page for Bradley University’s Graphic and UX Design major.",
+          "description": "Bradley’s UX major is becoming Graphic and UX Design. I redesigned its program page so students can see what they’ll study, what it costs and how to apply in one place.\n\nWe surveyed first-year Bradley students, and only six answered, so I used the results as a starting point. Our team version was graded, and I then reworked the whole page on my own and designed three key sections for phones. I haven’t run a full test with students yet.\n\nA student project at Bradley University. Bradley didn’t commission it, and it isn’t live on its website. Team: Andrew, Jessie, Caitlin, Charlie and Jack Murray.",
+          "creator": {
+            "@id": "https://jackmurraydesign.com/#jack"
+          },
+          "genre": "UX/UI",
+          "url": "https://jackmurraydesign.com/work/bradley-redesign"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="/assets/meta/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/meta/apple-touch-icon.png?v=7ccf8b3d">
+<meta name="apple-mobile-web-app-title" content="Jack Murray">
+<link rel="manifest" href="/site.webmanifest">
+
+<!-- Fonts are self-hosted from assets/fonts; the @font-face rules are at the
+     top of styles.css. No preconnect because there is no third party left to
+     connect to. Noto Sans JP still carries the Japanese glyphs none of the
+     three display faces contain, but i18n.js now attaches its stylesheet only
+     when Japanese is chosen - it was 119 KB of render-blocking CSS on every
+     visit otherwise. -->
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-black-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=2b1b4840">
+
+<!-- Fourteen blocks on this page carry .reveal, which starts them at
+     opacity: 0 and waits for JavaScript to add .in-view as they scroll into
+     view. If that script never runs - a content blocker, a failed request,
+     a syntax error from a future edit - those blocks stay invisible
+     forever: both about columns, the stats, all three section headings, the
+     filters and the whole contact form. What is left looks like a hero and
+     then nothing, which reads as "I have seen this site" rather than as
+     broken, so nobody would even report it.
+     A browser with JavaScript enabled does not parse what is inside
+     <noscript> at all - the CSS below never reaches the stylesheet and
+     changes nothing about what anyone normally sees. With it disabled the
+     content is simply there, unanimated.
+     After the stylesheet on purpose: same specificity as the .reveal rule
+     it overrides, so it has to win on source order. -->
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+
+<!-- THEME, BEFORE THE FIRST PAINT.
+     script.js is deferred, so applyTheme() ran after the page had already
+     painted in the default light palette. A reader who had chosen dark - or
+     whose OS asks for it - got a light page for one frame, and then every
+     element carrying a colour or background transition spent 250ms fading
+     from the light value to the dark one. The whole page visibly changed
+     its mind on every single load.
+     Setting the attribute here, in a blocking inline script above <body>,
+     means dark IS the initial computed value: nothing transitions, because
+     nothing changes. applyTheme() later sets the same value and is a no-op.
+     Inline and blocking on purpose - an external or deferred file is exactly
+     the thing that caused this. It reads the same key and the same OS
+     preference as script.js, in the same order; keep the two in step.
+     try/catch because localStorage throws outright in some privacy modes,
+     and a theme is never worth taking the page down for. -->
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('jm-theme');
+      var theme = saved
+        || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+    // opening /about or a /work/ link: plain page colour, then the page, with
+    // no home skeleton (see "direct" in styles.css). The timeout is the way
+    // out if script.js never runs.
+    if (/^\/(about|work\/[\w-]+)\/?$/.test(location.pathname)) {
+      var root = document.documentElement;
+      root.classList.add('direct', 'direct-wait');
+      setTimeout(function () { root.classList.remove('direct-wait'); }, 4000);
+    }
+  })();
+</script>
+</head>
+<body class="is-loading">
+
+<!-- Skip link: first tab stop on the page. Visually hidden until focused
+     (see .skip-link in styles.css) so it costs sighted users nothing, but
+     lets keyboard and screen-reader users jump the nav + filter row. -->
+<a href="#main" class="skip-link" data-i18n="a11y.skip">Skip to main content</a>
+
+<!-- LOADER -->
+<!-- A skeleton of the page rather than a splash over it. The name-and-bar
+     version was a thing to look at WHILE waiting; this is the shape of what is
+     arriving - nav, headline, badge, tagline, button, cards - so the first
+     paint already has the page's structure and nothing lurches when the real
+     content takes its place. There is also no fake progress bar any more: it
+     was filling at a random rate unconnected to anything loading, which is a
+     progress indicator that lies.
+
+     aria-hidden and inert: it is scaffolding. A screen reader announcing a
+     stack of empty boxes is noise, and nothing in here is reachable. -->
+<div class="loader" id="loader" aria-hidden="true" inert>
+  <!-- Three children, because .nav is space-between with three children:
+       wordmark, links, controls. The links bar used to live inside the right
+       group, which put it 447px right of where the page draws it. -->
+  <div class="sk-nav">
+    <div class="sk sk-logo"></div>
+    <div class="sk sk-links"></div>
+    <!-- language button, theme switch, hamburger. The switch is a TRACK, 84
+         wide against the button's 40 - three equal squares here drew a
+         control the page does not have and put the other two 14px off. -->
+    <div class="sk-nav-right">
+      <div class="sk sk-sq"></div>
+      <div class="sk sk-switch"></div>
+      <div class="sk sk-sq sk-burger"></div>
+    </div>
+  </div>
+  <div class="sk-hero">
+    <div class="sk-hero-grid">
+      <div class="sk-name">
+        <div class="sk sk-title"></div>
+        <div class="sk sk-title sk-title-2"></div>
+      </div>
+      <div class="sk-side">
+        <div class="sk sk-badge"></div>
+        <div class="sk sk-line"></div>
+        <div class="sk sk-cta"></div>
+      </div>
+    </div>
+  </div>
+  <!-- The work band. This used to stop at the hero, which was right while
+       .hero was 80vh and the hero WAS the first screen. At 66vh the first
+       screen also carries SELECTED PROJECTS, the filter row and the top of
+       two cards, and leaving them out meant the top of the page dissolved
+       out of grey blocks while the bottom third faded up out of nothing. -->
+  <div class="sk-work">
+    <div class="sk-head"><div class="sk sk-h2"></div></div>
+    <!-- five chips: ALL, UX/UI, GRAPHICS, PHOTOGRAPHY, MOTION. Widths are
+         multiples of their own font-size, the same way the title bars are -
+         see .sk-chip. -->
+    <div class="sk-filters">
+      <div class="sk sk-chip"></div>
+      <div class="sk sk-chip"></div>
+      <div class="sk sk-chip"></div>
+      <div class="sk sk-chip"></div>
+      <div class="sk sk-chip"></div>
+      <div class="sk sk-chip"></div>
+    </div>
+    <div class="sk-cards">
+      <div class="sk sk-card"></div>
+      <div class="sk sk-card"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="noise"></div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <!-- href="/" and not "#top": a fragment leaves /#top in the address bar,
+       so anyone who clicks home and then copies the URL shares a link with a
+       stale anchor on it. The click is intercepted in SECTION 07 and handled
+       as a route, which scrolls to the top without touching the URL. -->
+  <a href="/" class="nav-logo">JM<span class="dot" aria-hidden="true"></span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#work" data-i18n="nav.projects">PROJECTS</a>
+    <a href="#about" id="navAboutLink" data-i18n="nav.about">ABOUT</a>
+    <a href="#contact" data-i18n="nav.contact">CONTACT</a>
+  </div>
+  <div class="nav-right">
+    <div class="lang-control">
+      <button class="lang-toggle" id="langToggle" data-i18n-aria="nav.aria.language" aria-label="Choose language" data-i18n-tip="nav.aria.language" data-tip="Choose language" aria-haspopup="true" aria-expanded="false">
+        <!-- The translate mark - a Latin A beside a CJK glyph - rather than
+             a globe. A globe means world or internet; this one means
+             LANGUAGE, and it is the mark people already know from Google
+             Translate and every phone keyboard switcher.
+             Which language is on is answered by the menu, where the current
+             option is marked and carries aria-current, so the state lives in
+             one place instead of being half-told on the button. The #langCode
+             span is gone with it; i18n.js already null-checks that node. -->
+        <svg class="lang-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path>
+        </svg>
+      </button>
+      <div class="lang-menu" id="langMenu">
+        <button class="lang-option" data-lang="en" type="button" lang="en">ENGLISH</button>
+        <button class="lang-option" data-lang="es" type="button" lang="es">ESPAÑOL</button>
+        <button class="lang-option" data-lang="ja" type="button" lang="ja">日本語</button>
+        <button class="lang-option" data-lang="it" type="button" lang="it">ITALIANO</button>
+      </div>
+    </div>
+    <!-- A switch, not a button. The single swapping glyph said what you
+         would GET but never what was ON, and a lone icon in a square reads
+         as decoration - people were not pressing it. A track with both ends
+         drawn shows the choice and the current position at once.
+         role="switch" + aria-checked carries that to a screen reader, which
+         a plain button could not. Both icons are permanent, so the script no
+         longer rewrites any text in here. -->
+    <button class="theme-switch" id="themeToggle" role="switch" aria-checked="false" data-i18n-aria="nav.aria.theme" aria-label="Dark / light mode" data-i18n-tip="nav.aria.theme" data-tip="Dark / light mode">
+      <span class="theme-switch-track" aria-hidden="true">
+        <svg class="theme-switch-ico is-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" focusable="false">
+          <circle cx="12" cy="12" r="4.4"></circle>
+          <path d="M12 1.6v2.4M12 20v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M1.6 12h2.4M20 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"></path>
+        </svg>
+        <svg class="theme-switch-ico is-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+          <path d="M20.5 14.3A8.6 8.6 0 1 1 9.7 3.5a6.9 6.9 0 0 0 10.8 10.8z"></path>
+        </svg>
+        <span class="theme-switch-knob"></span>
+      </span>
+    </button>
+    <button class="nav-toggle" id="navToggle" data-i18n-aria="nav.aria.open" aria-label="Open menu" aria-controls="phoneMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+
+  <!-- THE PHONE MENU (760px and down). The links and the theme switch are
+       MOVED in here by script.js rather than written twice, so there is one
+       set of each. The email is copied from the contact section for the same
+       reason. Inside <nav> so the menu button can stay on top of the drawer
+       and become its close button. -->
+  <div class="pm-scrim" id="navOverlay"></div>
+  <div class="pm" id="phoneMenu" role="dialog" data-i18n-aria="menu.label" aria-label="Menu" inert>
+    <div class="pm-scroll">
+      <div id="pmLinks"></div>
+      <div class="pm-row pm-row-first">
+        <span class="pm-label" data-i18n="menu.language">LANGUAGE</span>
+        <button class="pm-lang" id="pmLang" type="button" aria-expanded="false" aria-controls="pmList"><span id="pmLangName">English</span><span class="pm-caret" aria-hidden="true">▼</span></button>
+      </div>
+      <div class="pm-list" id="pmList">
+        <div class="pm-list-inner">
+          <button class="lang-option" data-lang="en" type="button" lang="en">English</button>
+          <button class="lang-option" data-lang="es" type="button" lang="es">Español</button>
+          <button class="lang-option" data-lang="ja" type="button" lang="ja">日本語</button>
+          <button class="lang-option" data-lang="it" type="button" lang="it">Italiano</button>
+        </div>
+      </div>
+      <div class="pm-row">
+        <span class="pm-label" id="pmThemeLabel" data-i18n="menu.light">LIGHT MODE</span>
+        <span id="pmTheme"></span>
+      </div>
+      <div class="pm-foot">
+        <span class="pm-email" id="pmEmail"></span>
+        <button class="pm-copy" id="pmCopy" type="button" data-i18n="contact.copy">COPY</button>
+      </div>
+      <p class="sr-only" id="pmStatus" aria-live="polite"></p>
+    </div>
+  </div>
+</nav>
+
+
+<!-- MAIN LANDMARK — also the skip-link target. tabindex="-1" lets it
+     receive programmatic focus from the skip link without becoming a
+     tab stop of its own. -->
+<main id="main" tabindex="-1">
+
+<!-- HERO -->
+<!-- tabindex="-1" so the home links can move focus here the way a #top
+     fragment used to; keyboard users would otherwise be scrolled to the top
+     with focus left at the bottom of the page. id="top" stays so any #top
+     link already in the wild still works. -->
+<header class="hero" id="top" tabindex="-1">
+  <div class="hero-shapes" id="heroShapes" aria-hidden="true"></div>
+  <div class="hero-grid">
+    <h1 class="hero-name">
+      <span class="line">JACK</span>
+      <span class="line">MURRAY<span class="accent">.</span></span>
+    </h1>
+    <div class="hero-side">
+      <a href="#contact" class="badge-available">
+        <span class="badge-dot"></span>
+        <span data-i18n="hero.badge">LET’S MAKE SOMETHING</span>
+      </a>
+      <!-- A standing headline, not a typewriter. The cycling version spent
+           most of its life showing a half-written sentence, so the one line
+           that says what Jack actually does was never fully on screen when
+           someone first looked - and it could not be read at a glance at all.
+           Stated once, it anchors the column and gives the right side
+           something with enough weight to hold its own against the name. -->
+      <!-- No full stop. The name above ends in one, in coral, and it is the
+           page's one piece of punctuation-as-graphic; a second period 150px
+           below it made that read as a habit rather than a mark. -->
+      <p class="hero-role" data-i18n-html="hero.role">User Experience &amp;<br>Visual Designer</p>
+      <a href="#work" class="btn-block" data-i18n="hero.cta">VIEW PROJECTS</a>
+    </div>
+  </div>
+  <!-- The hero marquee used to sit here: a full-bleed ink band scrolling
+       UX/UI ✦ WEBSITES ✦ BRAND SYSTEMS ✦ PHOTOGRAPHY ✦ MOTION at 55px/s.
+       It was the single most template-looking thing on the page - an
+       infinite strip of service words is the component every generated
+       portfolio ships, and the words themselves were category labels any
+       designer could have written. The hero-grid's own 6px full-bleed rule
+       is the seam now, which is what the band was there to be.
+       Markup, CSS and restore notes: docs/hero-marquee.html -->
+</header>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="section-head reveal">
+    <h2 data-i18n="work.title">SELECTED PROJECTS</h2>
+    <!-- Three marks, one lit: which of the three chapters you are in. See
+         .section-marks in styles.css for why the words went. -->
+    <div class="section-marks" aria-hidden="true"><span class="is-here"></span><span></span><span></span></div>
+  </div>
+
+  <!-- role=group + a label, so the set announces as one thing rather than
+       five loose buttons appearing between the heading and the grid.
+       aria-pressed rather than role=radio: radio would be the tighter match
+       for "exactly one at a time", but it also commits to arrow-key
+       navigation between the options, and a half-implemented radiogroup is
+       worse for a screen-reader user than honest toggle buttons. The class
+       alone told nobody which filter was on - that state was visible only as
+       a fill, which is the same bug the language menu was fixed for. -->
+  <div class="filters reveal" id="filters" role="group" data-i18n-aria="filter.aria" aria-label="Filter projects by category">
+    <!-- Only categories that actually have projects get a button: a filter
+         that leads to an empty grid reads as a broken site, not an empty one.
+         BRANDING and WEB are sitting in i18n.js ready for when there's work
+         to put under them. Order leads with UX/UI, which is the positioning
+         the hero and the about page both claim. -->
+    <button class="filter-btn active" aria-pressed="true" data-filter="ALL" data-i18n="filter.ALL">ALL</button>
+    <button class="filter-btn" aria-pressed="false" data-filter="UX/UI" data-i18n="filter.UX/UI">UX/UI</button>
+    <button class="filter-btn" aria-pressed="false" data-filter="PRODUCT" data-i18n="filter.PRODUCT">PRODUCT</button>
+    <button class="filter-btn" aria-pressed="false" data-filter="GRAPHICS" data-i18n="filter.GRAPHICS">GRAPHICS</button>
+    <button class="filter-btn" aria-pressed="false" data-filter="PHOTOGRAPHY" data-i18n="filter.PHOTOGRAPHY">PHOTOGRAPHY</button>
+    <button class="filter-btn" aria-pressed="false" data-filter="MOTION" data-i18n="filter.MOTION">MOTION / 3D</button>
+  </div>
+  <!-- Filtering is a visual change with nothing to hear: the grid goes from
+       six cards to one and a screen-reader user gets silence. This says how
+       many are left. role=status is polite, so it waits for a pause rather
+       than interrupting, and it is the only thing on the page that needs to
+       be announced without being seen. -->
+  <p class="sr-only" id="filterStatus" role="status" aria-live="polite"></p>
+
+  <div class="gallery" id="gallery">
+    <!-- renderGallery() in script.js REPLACES everything inside this div with
+         the real cards, built from projectData. What is written out below is
+         the same six projects, in the same order, with the same titles, the
+         same one-line descriptions AND the same long-form write-ups the
+         project panels show - so the markup says what the work is, and what
+         each piece of it was, before any script has run.
+         GENERATED, NOT TYPED: node tools/write-fallback.js rewrites this
+         block from projectData and the English strings in i18n.js, and
+         tools/audit.js fails if what is here is not what that tool would
+         write today. It is not a build step - nothing runs at deploy and
+         nothing runs in the browser; it writes a block of static HTML for
+         you, the way tools/field-shuffle.js writes a block of script.js.
+         WHY IT IS HERE AND NOT A COMMENT. The gallery was JS-only, which made
+         the six project names absent from the document: anything that reads
+         the HTML rather than running it - an AI asked to look at the site, a
+         crawler that does not execute scripts, a reader with JS blocked - got
+         a page whose SELECTED PROJECTS section was literally empty. The
+         JSON-LD and llms.txt named the projects and the page itself did not.
+         That is not a theoretical audience. Independent testing (Vercel/MERJ,
+         Dec 2024, re-tested since) found GPTBot, OAI-SearchBot,
+         ChatGPT-User, ClaudeBot, PerplexityBot, Meta-ExternalAgent and
+         Bytespider all fetch pages WITHOUT executing JavaScript; Googlebot
+         and Applebot render, so Google saw this site and the AI crawlers did
+         not. llms.txt is not the backstop it looks like either - Ahrefs
+         scanned 137k sites in May 2026 and 97% of llms.txt files were never
+         requested at all, and Google has said it does not affect Search.
+         The HTML is the thing that gets read. So it goes in the HTML.
+         Same rule as the about-section counters: MARKUP HOLDS THE TRUTH, JS
+         HOLDS THE PRESENTATION. Not a <noscript> block, deliberately - most
+         HTML-to-text extractors strip noscript along with script and style,
+         so the readers this is for would never have seen it. And not hidden
+         with CSS either: this is the same text the site shows, so it is
+         allowed to be visible, and hidden duplicate text aimed at crawlers is
+         exactly what the machine-readers rule in CLAUDE.md forbids - and what
+         search engines treat as cloaking. The line there is content that
+         DIFFERS, not content delivered twice; every word below is on the site
+         at the /work/<id> URL it links to.
+         Nobody sees it in a normal browser anyway: the loading skeleton is a
+         fixed full-viewport overlay and script.js is a blocking script at the
+         end of <body>, so the swap happens behind the loader.
+         IT IS A FIFTH FILE TO KEEP IN STEP. Adding, renaming or cutting a
+         project means projectData, sitemap.xml, llms.txt, the JSON-LD above
+         and this list. tools/audit.js checks all five agree.
+         -->
+    <ul class="gallery-fallback">
+      <li>
+        <a href="/work/bradley-redesign">
+          <span class="gallery-fallback-cat">UX/UI</span>
+          <span class="gallery-fallback-title">BRADLEY PROGRAM PAGE</span>
+          <span class="gallery-fallback-desc">A scannable, student-first page for Bradley’s new Graphic and UX Design major.</span>
+        </a>
+        <p class="gallery-fallback-body">Bradley’s UX major is becoming Graphic and UX Design. I redesigned its program page so students can see what they’ll study, what it costs and how to apply in one place.</p>
+        <p class="gallery-fallback-body">We surveyed first-year Bradley students, and only six answered, so I used the results as a starting point. Our team version was graded, and I then reworked the whole page on my own and designed three key sections for phones. I haven’t run a full test with students yet.</p>
+        <p class="gallery-fallback-body">A student project at Bradley University. Bradley didn’t commission it, and it isn’t live on its website. Team: Andrew, Jessie, Caitlin, Charlie and Jack Murray.</p>
+      </li>
+      <li>
+        <a href="/work/pot-clip">
+          <span class="gallery-fallback-cat">PRODUCT</span>
+          <span class="gallery-fallback-title">POT CLIP</span>
+          <span class="gallery-fallback-desc">Designed, hand-sculpted, digitally modeled, and tested.</span>
+        </a>
+        <p class="gallery-fallback-body">The brief was a ten-centimetre cube: design a piece of kitchenware in the spirit of Alessi, close enough that you could believe you’d found it in a shop. I started at the Alessi store in Milan, looking at what they actually make — small silver objects, simple, almost always some everyday ritual made slightly better. Then I cooked more than usual and waited for something to annoy me.</p>
+        <p class="gallery-fallback-body">What annoyed me was the spoon. There’s no clean place to put it down: the counter gets messy, and balancing it on the rim means it slides or drops in. Rests for this exist, but most clip in one spot and hold one thing. Mine is two independent supports that sit on the rim and slide along it, so the gap sets itself to whatever you’re holding — a wide wooden spoon or a thin metal fork. The best part came out of where it sits rather than what it looks like: resting above the pot means the drips go back into the pot, and there’s no second object taking up counter space and needing washing afterwards.</p>
+        <p class="gallery-fallback-body">The shape came off a page of "how might we" questions — how to grip several pot sizes snugly, how to keep the top usable when the whole thing sits at an angle. From there: paper profiles cut and held against a pot, then the physical one, sculpted from dense modelling foam in the shop, built up with coats and sprayed to read as metal. It’s an appearance model, not a working part. The digital model came last, built from the finished object rather than ahead of it, and it’s what the posters are rendered from.</p>
+        <p class="gallery-fallback-body">It isn’t resolved, and most of what’s wrong with it is physical. In real metal, clipped to a hot pot, these would get too hot to move with bare hands. Pot rims aren’t standardised — thin, thick, rolled, flared, some with pouring lips — so one clip profile won’t grip them all, and the grip is friction only. The top is flat enough that a round handle could still roll. And it’s two objects where the thing already on the market is one. Knowing that list is most of what the project gave me; a next version would start from the heat and the rim profile rather than from the shape.</p>
+        <p class="gallery-fallback-body">This was a student project at NABA in Milan. It is not affiliated with Alessi and was not commissioned or reviewed by the company. Alessi served as the reference brand for the assignment, and the posters are an original concept campaign developed for this project.</p>
+      </li>
+      <li>
+        <a href="/work/operator-coaching">
+          <span class="gallery-fallback-cat">UX/UI</span>
+          <span class="gallery-fallback-title">OPERATOR COACHING INTERFACE</span>
+          <span class="gallery-fallback-desc">Adaptive coaching interface for heavy equipment operators.</span>
+        </a>
+        <p class="gallery-fallback-body">Best Research Award winner. In my Advanced Interaction Design course at Bradley, I worked in a three-person team partnered with a Fortune 500 company to design an adaptive coaching interface for heavy equipment operators.</p>
+        <p class="gallery-fallback-body">I got my hands on every part of the process: research, user flows, wireframes, Figma prototypes, and usability testing with 5 participants. We met with the company’s UX team for 7 weeks, went through 2 rounds of iteration based on their feedback and our testing, and wrapped up with an on-site visit to their offices.</p>
+        <p class="gallery-fallback-body">Completed for a Fortune 500 heavy equipment manufacturer. Branding has been removed for confidentiality.</p>
+      </li>
+      <li>
+        <a href="/work/fuse-partners-in-crime">
+          <span class="gallery-fallback-cat">UX/UI</span>
+          <span class="gallery-fallback-title">PARTNERS IN CRIME</span>
+          <span class="gallery-fallback-desc">Asymmetric VR and PC co-op heist, shown at the Peoria Riverfront Museum.</span>
+        </a>
+        <p class="gallery-fallback-body">A two-player co-op experience played across VR and PC, built by a 17-person team for Bradley’s FUSE program and showcased publicly at the Peoria Riverfront Museum.</p>
+        <p class="gallery-fallback-body">The two players never see the same thing: one is inside the manor in VR, while the other reads the floor plan and camera feeds on PC.</p>
+        <p class="gallery-fallback-body">I was part of the small group that came up with the original idea before it grew into a full team project. From there I focused on the VR side: I designed the VR interface and built particle and visual effects in Unity to help players understand what was happening in the game. I also advised on the PC menus and worked with game designers, programmers, and artists to take it from concept to a playable game.</p>
+      </li>
+      <li>
+        <a href="/work/easter-riverside">
+          <span class="gallery-fallback-cat">GRAPHICS</span>
+          <span class="gallery-fallback-title">EASTER AT RIVERSIDE</span>
+          <span class="gallery-fallback-desc">One identity across two services, from invitation cards to a banner on the side of the building.</span>
+        </a>
+        <p class="gallery-fallback-body">Easter at Riverside is the identity for one weekend and two services: Good Friday on the 18th, Easter Sunday on the 20th. An open sky, an orange sun coming up through the clouds, and a serif with enough weight to hold a scripture line above it. The blue is the exact color we painted the church’s worship piano.</p>
+        <p class="gallery-fallback-body">Two services with opposite feelings, one construction. Good Friday is the same wordmark and the same circle turned down into black and white, storm clouds instead of open sky and the sun gone cold behind the type. They run side by side on a single banner on the wall outside, so you read the turn from one to the other on your way in. That pairing is the piece I would keep.</p>
+        <p class="gallery-fallback-body">Then it had to survive the surfaces. The banner is read from across a parking lot. The invitation card is held in one hand. The photo wall was the one that changed how I thought about it: its whole job is to be stood in front of, so everything came off it except the lockup, set high enough that a dozen people shoulder to shoulder still leave it readable. A graphic designed to be half covered.</p>
+      </li>
+      <li>
+        <a href="/work/monmouth-retreat">
+          <span class="gallery-fallback-cat">PHOTOGRAPHY</span>
+          <span class="gallery-fallback-title">MONMOUTH RETREAT</span>
+          <span class="gallery-fallback-desc">Candid photography from a worship team’s retreat in Monmouth.</span>
+        </a>
+        <p class="gallery-fallback-body">I photographed a musical retreat for a worship team in Monmouth, IL. This retreat was full of life and deep emotion, and I aimed to capture that energy through candid moments, both individual and group interactions.</p>
+        <p class="gallery-fallback-body">The changing light was the editing problem. Frame by frame the set would not have held together, so I graded the whole gallery toward one feel rather than letting each image be its own best version.</p>
+      </li>
+      <li>
+        <a href="/work/oasis-journey">
+          <span class="gallery-fallback-cat">MOTION</span>
+          <span class="gallery-fallback-title">JOURNEY TO THE OASIS</span>
+          <span class="gallery-fallback-desc">3D animated short created as an early motion and storytelling project.</span>
+        </a>
+        <p class="gallery-fallback-body">Journey to the Oasis is a 3D animated short made for a 3D animation course at Otis College of Art and Design. A lone alien, Leedo, tears through desert ruins in a low-slung ship, clears a wide gap in slow motion, and steps out in front of a gleaming city. The film ends panning off him into the sun. There’s no dialogue, just wind and a short score.</p>
+        <p class="gallery-fallback-body">It was built across Maya, Blender and ZBrush. The call that set the schedule was rendering in Cycles rather than Eevee, for the quality it gave this piece: the final pass took three full days. It closed out the course as my final project.</p>
+      </li>
+      <li>
+        <a href="/work/sandcastles">
+          <span class="gallery-fallback-cat">GRAPHICS</span>
+          <span class="gallery-fallback-title">SANDCASTLES</span>
+          <span class="gallery-fallback-desc">Sermon series identity applied across stage screens, social, and print.</span>
+        </a>
+        <p class="gallery-fallback-body">Sandcastles is the identity for a summer in the Psalms: all 150, ten a week for fifteen weeks. The brief arrived as just a couple of sentences for me to build off of.</p>
+        <p class="gallery-fallback-body">Sandcastles is a word about kids at a beach, and the Psalms are not light reading. The job was a playfulness that still held the weight: a sandcastle under a low sun, built on the one thing everybody knows the tide is coming for. It took many collage versions and more typefaces than I’d like to admit, narrowed as often by commercial licensing as by tone. The wordmark changed before it shipped: the creative director swapped the brush script for serif capitals.</p>
+        <p class="gallery-fallback-body">From there it had to hold everywhere it went: a stage screen above a full auditorium, thumbnails and social posts, printed posters and handouts, a bookmark two inches wide. How much each one says depends on how long anyone actually looks at it. On the screen it’s the wordmark and not much else. On the bookmark, the one piece someone would open every day for three months, it’s the whole fifteen-week schedule.</p>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Optional extra, off by default. Absolutely positioned over this
+       section, so it sits last here rather than first: among siblings its
+       place changes nothing visually, and it keeps the section's document
+       order as heading, filters, cards. Inert and empty until opened. -->
+  <div class="chaos-work-cover" id="chaosWorkCover" inert aria-hidden="true">
+    <button class="chaos-play-btn-large" id="chaosPlayBtn" type="button" data-i18n="egg.playpong"></button>
+  </div>
+
+  </section>
+
+<!-- PROJECT DETAIL OVERLAY -->
+<div class="project-overlay" id="projectOverlay" role="dialog" aria-modal="true" aria-labelledby="projectTitle" tabindex="-1">
+  <div class="project-detail">
+    <!-- The bar is what keeps scrolling prose from running under the button:
+         on the short pages it is a solid band that sticks with it. On the case
+         study it is display: contents and the button sticks by itself. -->
+    <div class="project-bar">
+      <button class="project-back" id="projectBack" data-i18n="project.back">← ALL PROJECTS</button>
+    </div>
+    <!-- Empty slot. A project carrying a `model` in projectData gets a
+         turntable here, above the photographs and in no frame at all.
+         renderProjectStage fills it; collapsed for everything else. -->
+    <div class="project-stage" id="projectStage"></div>
+    <!-- Empty slot. A project carrying `caseStudy` in projectData has its
+         whole page built in here by renderCaseStudy - masthead, summary
+         cards, a sticky table of contents and the sections - and .project-media
+         and .project-body are hidden for it. Opt-in per project, the same way
+         `titleTop` is: there is ONE overlay behind all seven case studies, so
+         anything tried on one has to be a flag or it lands on all of them.
+         Collapsed (:empty) for everything else. -->
+    <div class="project-case" id="projectCase"></div>
+    <!-- ORDER IS THE READING ORDER: identity first, then the media. The grid
+         in styles.css places both by area, so this is what a screen reader,
+         a crawler and the Tab key see as well as what the eye sees. -->
+    <div class="project-body">
+      <div class="project-tags" id="projectTags"><span class="project-cat" id="projectCat"></span></div>
+      <h2 id="projectTitle"></h2>
+      <p class="project-desc" id="projectDesc"></p>
+      <!-- long-form write-up. Hidden entirely when a project has no
+           proj.<id>.body key, so shorter entries don't leave a gap. -->
+      <div class="project-body-copy" id="projectBody" hidden></div>
+      <div class="project-meta">
+        <div><span class="meta-label" data-i18n="project.type">TYPE</span><span id="projectType"></span></div>
+        <div><span class="meta-label" data-i18n="project.year">YEAR</span><span id="projectYear"></span></div>
+        <div><span class="meta-label" data-i18n="project.role">ROLE</span><span id="projectRole"></span></div>
+      </div>
+    </div>
+    <div class="project-media" id="projectMedia"></div>
+    <!-- Next project, filled by fillProjectDetail for every layout but the
+         case study (which carries its own beside the disclaimer). -->
+    <div class="project-foot" id="projectFoot"></div>
+  </div>
+</div>
+
+<!-- IMAGE LIGHTBOX — click-to-zoom for project media -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" data-i18n-aria="a11y.lightbox" aria-label="Enlarged image">
+  <button class="lightbox-close" id="lightboxClose" type="button" data-i18n-aria="a11y.close" aria-label="Close">✕</button>
+  <!-- The arrows and the counter only appear for an image that belongs to a
+       SET: the case study's Process and Posters runs. Everything else opens
+       on its own and the lightbox shows neither, which is why these are
+       hidden by default and revealed by .is-group rather than the other way
+       round. The glyphs are decorative - each button is named by its
+       aria-label, so a screen reader says "Previous image", not
+       "leftwards arrow". -->
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" data-i18n-aria="a11y.prevImage" aria-label="Previous image"><span aria-hidden="true">←</span></button>
+  <img class="lightbox-img" id="lightboxImg" alt="">
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" data-i18n-aria="a11y.nextImage" aria-label="Next image"><span aria-hidden="true">→</span></button>
+  <p class="lightbox-counter" id="lightboxCounter" aria-hidden="true"></p>
+  <p class="lightbox-caption" id="lightboxCaption"></p>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-head reveal">
+    <h2 id="aboutTitle" tabindex="0" role="button" data-i18n="about.title">ABOUT</h2>
+    <!-- Three marks, one lit: which of the three chapters you are in. See
+         .section-marks in styles.css for why the words went. -->
+    <div class="section-marks" aria-hidden="true"><span></span><span class="is-here"></span><span></span></div>
+  </div>
+  <!-- Two columns, not three. Three put the statement and the stats side by
+       side at the same height, so the eye crossed the full width three times
+       (left heading, far-right stats, back to the middle for the copy, left
+       again for the button) and the brightest thing on screen was four
+       numbers that lead nowhere. Now there is one column to read, top to
+       bottom, with the photo panel as a fixed anchor beside it. -->
+  <div class="about-grid">
+    <div class="about-intro">
+      <p class="about-statement reveal" data-i18n-html="about.statement">
+        I’m a UX designer studying at Bradley University. The goal is making things
+        <b>for others</b>. It’s not about being ostentatious, it’s about using
+        <b>research</b> to create <b>verifiably successful designs</b>.
+      </p>
+      <!-- The stats sit between the statement and the hook on purpose: "3
+           countries" and "Milan" are the setup, and the hook sentence is the
+           payoff. Read in the other order they were just trivia. -->
+      <!-- The numbers are written out here, not left at 0 for the counter to
+           fill in. The count-up only runs when the row scrolls into view, so
+           anything reading the HTML - a crawler, an AI summarising the page,
+           a browser with JS off - used to see four stats whose value was
+           literally zero. script.js zeroes them before the first paint and
+           counts up from there, so nothing changes on screen. -->
+      <div class="about-stats reveal">
+        <div class="stat">
+          <span class="stat-num" data-count="4" data-suffix="">4</span>
+          <span class="stat-label" data-i18n="about.stat.years">Years in UX</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="18" data-suffix="+">18+</span>
+          <span class="stat-label" data-i18n="about.stat.projects">Projects across 5 disciplines</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="35" data-suffix="">35</span>
+          <span class="stat-label" data-i18n="about.stat.countries">Countries visited</span>
+        </div>
+        <!-- the one stat that is about now rather than about the past, and the
+             only one that keeps the accent. See .stat.is-now in styles.css -->
+        <div class="stat is-now">
+          <span class="stat-num" data-i18n="about.stat.nowValue">Milan</span>
+          <span class="stat-label" data-i18n="about.stat.now">Currently based</span>
+        </div>
+      </div>
+      <!-- A full-height panel rather than a box inside the text grid. Two
+           photos squeezed into the reading column's height gave them a 2.09:1
+           slot cut from a 0.56:1 source - a 3.7x ratio mismatch, which is
+           exactly what "weirdly cropped" looks like. One photo in a slot the
+           height of the whole section is ~0.58:1, the file's own shape, so
+           nothing is cropped at all. It is absolutely positioned against
+           .about, so it costs the section no height - and because neither
+           .about-grid nor .about-intro is positioned, living inside them
+           changes nothing about where it lands on a desktop.
+           It sits here, immediately before the hook, for the phone layout:
+           there the two become a two-column row, photo beside the sentence
+           about three continents, which is the one place in the section where
+           picture and text are saying the same thing.
+           The photo is itself the link to the about page rather than
+           decoration sitting next to one - a face is the strongest pull
+           towards a page about a person. aria-label (not the alt) names the
+           destination: the alt describes the picture, which is not what a
+           screen reader needs to hear about where a link goes. -->
+      <!-- data-tilt-area: the tilt tracks the PANEL, not the photo. On hover
+           the photo pulls in 28px to make room for the rotation, so the ring
+           of ink around it is panel and not photo - without this the pointer
+           crossing into that gap would fire mouseleave on the photo and snap
+           the tilt back to flat while you are still hovering. -->
+      <div class="about-panel reveal" data-tilt-area>
+        <a class="about-portrait" href="#about" id="aboutPortrait" data-tilt
+           data-i18n-aria="about.portraitLink" aria-label="More about Jack">
+          <picture>
+            <source type="image/webp" srcset="/assets/about/jack-centrale.webp">
+            <img src="/assets/about/jack-centrale.jpg" width="918" height="1600"
+                 loading="lazy" decoding="async"
+                 data-i18n-alt="about.portraitAlt"
+                 alt="Jack on a platform at Milano Centrale, a red high-speed train beside him and a duffel bag held in both hands, the station’s arched roof overhead.">
+          </picture>
+        </a>
+      </div>
+      <!-- the turn: it opens a loop the about page closes, and it runs
+           straight into the button with nothing in between -->
+      <p class="about-hook reveal" data-i18n-html="about.hook">
+        <b>I’ve lived on three continents.</b> So I learned that perspective and
+        culture are crucial for design.
+      </p>
+      <!-- One action only. The resume was a terminal click that ended the
+           visit, and it was competing with the thing this section exists to
+           do. It still lives on the about page, where someone who has read
+           the longer story is ready for it. -->
+      <div class="about-cta-row reveal">
+        <button class="about-readmore-btn" id="aboutReadMore" data-i18n="about.readmore">READ MY STORY</button>
+      </div>
+    </div>
+  </div>
+  <!-- The skills marquee used to sit here. All nine of its tags are already
+       on the about page (29 skills in four labelled groups), six were also in
+       the hero marquee that used to follow this section, and the tags are the same object as the CTA - boxed,
+       bordered, uppercase - sitting 14px under it with the motion. It was
+       making the one button we want clicked look like the first of ten.
+       Markup, CSS and restore notes: docs/about-skills-marquee.html -->
+
+</section>
+
+<!-- FULL ABOUT PAGE OVERLAY -->
+<div class="about-overlay" id="aboutOverlay" role="dialog" aria-modal="true" aria-labelledby="aboutPageHeading" tabindex="-1">
+  <div class="about-shell">
+    <div class="about-bar"><button class="about-back" id="aboutBack" data-i18n="aboutpage.back">← BACK</button></div>
+  <div class="about-page">
+
+    <div class="about-page-top">
+      <!-- The frame is the grid item, not the photo. An <img> contributes its
+           own intrinsic height to the row, so on a wide screen the picture set
+           the row height instead of the text and hung below the button. -->
+      <div class="about-photo-frame">
+        <!-- data-src, not src. These three photos are 1.6MB between them and
+             they live in an overlay nobody has opened yet - but a closed
+             overlay sits at translateY(100%), one viewport down, which is
+             inside the range loading="lazy" fetches, so all three downloaded
+             on the home page. openAboutPage() swaps them in. The width and
+             height stay here so the panel reserves the right space the moment
+             it opens. -->
+        <picture>
+          <source type="image/webp" data-srcset="/assets/about/jack-portrait.webp">
+          <img class="about-photo" data-src="/assets/about/jack-portrait.jpg"
+               width="900" height="1871" loading="lazy" decoding="async"
+               data-i18n-alt="aboutpage.photoAlt"
+               alt="Jack with a camera in a Milan palazzo courtyard, red threads strung between the arches behind him.">
+        </picture>
+      </div>
+      <div class="about-page-intro">
+        <h2 id="aboutPageHeading" data-i18n="aboutpage.heading">HI, I’M JACK.</h2>
+        <!-- p1 carries data-i18n-html, not data-i18n: apply() assigns textContent
+             for data-i18n, so the anchor would print as literal angle brackets in
+             every language the moment the switcher ran. The link lives in all four
+             translations for the same reason - apply() replaces this whole
+             paragraph, so markup that exists only here would not survive a
+             language switch. -->
+        <p data-i18n-html="aboutpage.p1">
+          I’ve been the outsider trying to figure out how things work many times.
+          Five years at an international school in Yokohama, where I picked up
+          Japanese, and now I’m in Milan for a semester. It taught me that if
+          something only makes sense to me, it’s not done yet. So I do the
+          research, make every choice on purpose, and <a class="prose-link" href="#work" data-open-project="bradley-redesign">test with real people</a>
+          before I call anything finished.
+        </p>
+        <p data-i18n="aboutpage.p2">
+          I started with Cool Math Games, making logos on whatever free site let me
+          export, and building Wix websites for school projects even when nobody
+          asked. Now, I’m doing user research, brand systems, and prototyping.
+          Same instincts, just with better tools.
+        </p>
+        <p data-i18n="aboutpage.p3">
+          Away from the screen, you’ll find me on a hiking trail, basketball
+          court, or playing a card game with my friends.
+        </p>
+        <p data-i18n="aboutpage.p4">
+          Faith is also a big part of who I am. Easter at Riverside is one of my
+          favorite projects, mostly because of the team: kind, incredibly
+          knowledgeable people who let me soak up everything they knew about their
+          field when they absolutely didn’t have to.
+        </p>
+        <!-- Opens the PDF in a tab rather than downloading it, same as the
+             resume row in the contact list: someone can read it without
+             committing a file to their machine, and still save it from the
+             viewer. The arrow matches that list's outward-link convention. -->
+        <a class="cv-btn" href="/assets/docs/jack-murray-resume.pdf?v=1d14a984"
+           target="_blank" rel="noopener"
+           data-i18n="about.resume">VIEW MY OFFICIAL RESUME ↗︎</a>
+      </div>
+    </div>
+
+    <!-- Paired at matched height: flex-grow is each image's own aspect ratio
+         with a zero basis, so the widths divide in that proportion and
+         width/ratio lands on the same height for both. Change either photo and
+         they still line up. -->
+    <div class="about-photos">
+      <!-- the sizing class goes on the <picture>, not the <img>: these two are
+           flex items here and grid items under 760, and the element that IS
+           the item has to be the one carrying flex/grid/aspect-ratio. -->
+      <picture class="wide">
+        <source type="image/webp" data-srcset="/assets/about/jack-hiking.webp">
+        <img data-src="/assets/about/jack-hiking.jpg" width="1600" height="900"
+             loading="lazy" decoding="async"
+             data-i18n-alt="aboutpage.bandAlt"
+             alt="Jack on a grassy ridge in the Dolomites with jagged peaks behind him.">
+      </picture>
+      <picture class="square">
+        <source type="image/webp" data-srcset="/assets/about/jack-easter-team.webp">
+        <img data-src="/assets/about/jack-easter-team.jpg" width="1400" height="1365"
+             loading="lazy" decoding="async"
+             data-i18n-alt="aboutpage.teamAlt"
+             alt="Jack and the Riverside creative team in front of the printed Easter at Riverside photo wall.">
+      </picture>
+    </div>
+
+
+
+    <div class="about-timeline-section">
+      <h3 class="about-page-subhead" data-i18n="aboutpage.timeline">TIMELINE</h3>
+      <ul class="about-timeline">
+        <!-- NEXT leads: a newest-first timeline puts the future above the most
+             recent past. The tl.N keys are explicit per row, so display order is
+             free and nothing needs renumbering. is-next hollows the dot. -->
+        <li class="is-next">
+          <span class="tl-ping" aria-hidden="true"></span>
+          <span class="timeline-year" data-i18n="tl.6.year">NEXT</span>
+          <span class="timeline-role" data-i18n="tl.6.role">Final year at Bradley!</span>
+          <span class="timeline-desc" data-i18n="tl.6.desc">Back in Peoria, IL in January, finishing the degree in May 2027, then grad school. Open to freelance now, and to internships or full-time work along the way.</span>
+        </li>
+        <li>
+          <span class="timeline-year" data-i18n="tl.1.year">AUG – DEC 2026</span>
+          <span class="timeline-role" data-i18n="tl.1.role">Study abroad at NABA, Milan</span>
+          <span class="timeline-desc" data-i18n="tl.1.desc">UX and product design at Nuova Accademia di Belle Arti.</span>
+        </li>
+        <li>
+          <span class="timeline-year" data-i18n="tl.2.year">2025 – NOW</span>
+          <span class="timeline-role" data-i18n="tl.2.role">Real estate photographer at Jubilee Media</span>
+          <span class="timeline-desc" data-i18n="tl.2.desc">Shooting residential listings on location, handling lighting, composition, and framing for each property.</span>
+        </li>
+        <li>
+          <span class="timeline-year" data-i18n="tl.3.year">2024 – 2026</span>
+          <span class="timeline-role" data-i18n="tl.3.role">Tech and Creative Team at Riverside Community Church</span>
+          <span class="timeline-desc" data-i18n="tl.3.desc">Live production for weekly services: sound, lighting, cameras, livestream, and slides. Plus design, branding, and photography for events.</span>
+        </li>
+        <li>
+          <span class="timeline-year" data-i18n="tl.4.year">2023 – 2027</span>
+          <span class="timeline-role" data-i18n="tl.4.role">UX Design at Bradley University</span>
+          <span class="timeline-desc" data-i18n="tl.4.desc">BS in User Experience Design, GPA 3.6. Dean’s List.</span>
+        </li>
+        <li>
+          <span class="timeline-year" data-i18n="tl.5.year">2022</span>
+          <span class="timeline-role" data-i18n="tl.5.role">Summer program at Otis College</span>
+          <span class="timeline-desc" data-i18n="tl.5.desc">3D design and animation, which is where Journey to the Oasis came from.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="about-skills-section">
+      <h3 class="about-page-subhead" data-i18n="aboutpage.skills">SKILLS</h3>
+      <div class="skill-group">
+        <h4 class="skill-group-label" data-i18n="skills.design">EXPERIENCE DESIGN</h4>
+        <div class="about-skill-tags">
+          <span class="lead">UX Design</span><span>UI Design</span><div class="tag-pair"><span>Interaction Design</span><span>Product Design</span></div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4 class="skill-group-label" data-i18n="skills.visual">VISUAL DESIGN</h4>
+        <div class="about-skill-tags">
+          <span class="lead">Graphic Design</span><span>Brand Identity</span><span>Typography</span><div class="tag-pair"><span>Photography</span><span>Color Grading</span></div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4 class="skill-group-label" data-i18n="skills.motion">MOTION &amp; 3D</h4>
+        <div class="about-skill-tags">
+          <span class="lead">Motion Design</span><div class="tag-pair"><span>3D Modeling</span><span>3D Animation</span></div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4 class="skill-group-label" data-i18n="skills.research">RESEARCH</h4>
+        <div class="about-skill-tags">
+          <span class="lead">Usability Testing</span><span>User Research</span><div class="tag-pair"><span>Wireframing</span><span>Prototyping</span></div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4 class="skill-group-label" data-i18n="skills.build">BUILD</h4>
+        <div class="about-skill-tags">
+          <span class="lead">HTML</span><span>CSS</span><span>Java</span>
+          <span>WordPress</span><span>GitHub</span><div class="tag-pair"><span>Vercel</span><span>Automation</span></div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4 class="skill-group-label" data-i18n="skills.tools">TOOLS</h4>
+        <div class="about-skill-tags">
+          <span class="lead">Figma</span><span>Photoshop</span><span>Illustrator</span>
+          <span>Premiere Pro</span><span>Blender</span><span>Unity</span>
+          <span>Autodesk Maya</span>
+          <div class="tag-pair"><span>Claude Code</span><span>Codex</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- the end of the page: where someone who has read all of it goes next -->
+    <div class="about-end">
+      <a class="cv-btn" href="/#contact" data-about-contact data-i18n="aboutpage.contact">GET IN TOUCH →</a>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- MAGNETIC TYPOGRAPHY -->
+<section class="magnetic-section reveal" id="magneticSection">
+  <div class="magnetic-text" id="magneticText" data-i18n-aria="magnetic.aria" aria-label="Let’s make something."></div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-head reveal">
+    <h2 data-i18n="contact.title">CONTACT</h2>
+    <!-- Three marks, one lit: which of the three chapters you are in. See
+         .section-marks in styles.css for why the words went. -->
+    <div class="section-marks" aria-hidden="true"><span></span><span></span><span class="is-here"></span></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-right reveal">
+      <!-- data-i18n, not data-i18n-html: the line carries no markup now. It
+           was "GOT AN IDEA?<br>LET'S TALK!" with a hard break in the middle. -->
+      <h3 class="contact-statement" data-i18n="contact.statement">Say Hello!</h3>
+      <div class="contact-email-row">
+        <span class="contact-email-text" id="contactEmailText">23jmurr@gmail.com</span>
+        <button class="copy-email-btn" id="copyEmailBtn" type="button" data-i18n="contact.copy">COPY</button>
+      </div>
+      <div class="contact-socials-big">
+        <a href="https://www.linkedin.com/in/jack-murray-6048962a4" target="_blank" rel="noopener" class="social-link">
+          <span class="social-link-left">
+            <span class="social-link-text">LINKEDIN</span>
+            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </span>
+          <span class="social-link-arrow" aria-hidden="true">↗︎</span>
+        </a>
+        <a href="https://www.instagram.com/jack.e.murray/" target="_blank" rel="noopener" class="social-link">
+          <span class="social-link-left">
+            <span class="social-link-text">INSTAGRAM</span>
+            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.374-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.374-.899.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.439.645 1.439 1.439z"/></svg>
+          </span>
+          <span class="social-link-arrow" aria-hidden="true">↗︎</span>
+        </a>
+        <!-- Sits in the social list rather than beside the email, because this
+             list already means "where to find out more about me". It is ABOVE
+             GitHub on purpose: this list is read top down and the resume is the
+             thing an employer came for, where GitHub is supporting evidence -
+             it was last of four, under three social profiles, which is a
+             ranking nobody intended. Same row pattern, so it costs the section
+             no new furniture. It opens the PDF in a new tab
+             rather than downloading it: someone can read it without committing
+             a file to their machine, and still save it from the viewer. That
+             also makes it an outward link like the other three, so the whole
+             list shares one arrow. -->
+        <a href="/assets/docs/jack-murray-resume.pdf?v=1d14a984" target="_blank" rel="noopener" class="social-link">
+          <span class="social-link-left">
+            <span class="social-link-text" data-i18n="contact.resume">RESUME</span>
+            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2.5L17.5 8H14V4.5zM8 13h8v1.5H8V13zm0 3.5h8V18H8v-1.5zM8 9.5h3V11H8V9.5z"/></svg>
+          </span>
+          <span class="social-link-arrow" aria-hidden="true">↗︎</span>
+        </a>
+        <a href="https://github.com/23murrayj" target="_blank" rel="noopener" class="social-link">
+          <span class="social-link-left">
+            <span class="social-link-text">GITHUB</span>
+            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </span>
+          <span class="social-link-arrow" aria-hidden="true">↗︎</span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-left">
+      <!-- script.js intercepts the submit and posts these fields to
+           /api/contact (see api/contact.js), so method and action are only
+           here as the no-JavaScript path. The honeypot below is checked in
+           both places: on the client to save a round trip, and again in the
+           function, because a bot posting straight to the endpoint never runs
+           the client check at all. -->
+      <form class="contact-form reveal" id="contactForm"
+            name="contact" method="POST" action="/api/contact">
+        <!-- honeypot: invisible to real visitors, but bots that auto-fill
+             every field will fill this one too — if it's non-empty on
+             submit we silently drop the request client-side -->
+        <input type="text" name="_honeypot" id="cf-honeypot" class="honeypot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-row">
+          <label for="cf-name" data-i18n="form.name">NAME</label>
+          <input id="cf-name" type="text" name="name" autocomplete="name" placeholder="Your name" data-i18n-placeholder="form.name.ph" required>
+        </div>
+        <div class="form-row">
+          <label for="cf-email" data-i18n="form.email">EMAIL</label>
+          <input id="cf-email" type="email" name="email" autocomplete="email" placeholder="you@email.com" data-i18n-placeholder="form.email.ph" required>
+        </div>
+        <div class="form-row">
+          <label for="cf-message" data-i18n="form.message">MESSAGE</label>
+          <textarea id="cf-message" name="message" rows="5" placeholder="Tell me what you're working on..." data-i18n-placeholder="form.message.ph" required></textarea>
+        </div>
+        <button type="submit" class="form-submit" id="formSubmit" data-i18n="form.submit">SEND MESSAGE →</button>
+        <!-- role="status" + aria-live: the submit result is otherwise
+             announced to nobody, since nothing about the page changes
+             focus or navigates on submit -->
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+  <!-- .contact-bottom used to sit here: an empty div whose only effect was a
+       3px ink rule across the band and 20px of coral under it. It was the
+       divider above <p class="contact-loc">BASED IN ILLINOIS - AVAILABLE
+       ANYWHERE</p>; the line went and the container stayed, so the rule was
+       separating the form from nothing. The section's own 50px of bottom
+       padding is the gap to the footer now. -->
+</section>
+
+</main>
+
+<footer class="footer">
+  <!-- Most of the work named here is invisible by design - a reader who
+       needs none of it never finds out it was done, and the two toggles that
+       do have controls are a moon and a two-letter code in the corner. This
+       is not here to make anyone press them: it is here because on a
+       portfolio the work only counts if someone can see it was done. Set
+       quietly - a credit line, not a boast. -->
+  <p class="footer-built" data-i18n="footer.built">Four languages  ·  Dark &amp; light  ·  AA contrast  ·  Keyboard navigation  ·  Reduced motion</p>
+  <div class="footer-row">
+    <span>© 2026 JACK MURRAY <button class="egg-trigger" id="eggTrigger" data-i18n-aria="a11y.eggTrigger" aria-haspopup="true" aria-expanded="false">✦</button></span>
+    <span class="live-clock" id="liveClock">00:00:00</span>
+    <a href="/" class="back-top" data-i18n="footer.backtotop">BACK TO TOP ↑</a>
+  </div>
+</footer>
+
+<!-- Optional extras, off by default. Every block below carries inert and
+     aria-hidden until its own trigger opens it, and none of their labels is
+     in this file - they come from i18n.js at runtime. Keep both of those
+     true if you edit anything here; CLAUDE.md explains why under "Machine
+     readers are an audience". -->
+
+<div class="egg-menu" id="eggMenu" inert aria-hidden="true">
+  <button id="eggMenuStickers" type="button" data-i18n="egg.stickers"></button>
+  <!-- the warning is inside the button, so it is part of the accessible name
+       and gets read out before anyone can activate it. Both strings live in
+       their own spans because I18N.apply() overwrites textContent — putting
+       data-i18n on the button itself would wipe the warning. -->
+  <button id="eggMenuChaos" type="button">
+    <span data-i18n="egg.chaos"></span>
+    <span class="egg-warn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3 2 20h20L12 3Z"/><path d="M12 9.6v4.4"/><path d="M12 17.3h.01"/>
+      </svg>
+      <span data-i18n="egg.chaosWarn"></span>
+    </span>
+  </button>
+</div>
+
+<div class="sticker-tray" id="stickerTray" inert aria-hidden="true">
+  <span class="sticker-tray-label" data-i18n="egg.dragsticker"></span>
+  <div class="sticker-pack" id="stickerPack">
+    <div class="sticker">🎨</div>
+    <div class="sticker">✂️</div>
+    <div class="sticker">📐</div>
+    <div class="sticker">⭐</div>
+    <div class="sticker">✏️</div>
+    <div class="sticker">🖌️</div>
+  </div>
+  <button class="sticker-tray-close" id="stickerTrayClose" data-i18n="egg.close"></button>
+</div>
+<div class="sticker-trash" id="stickerTrash" inert aria-hidden="true">🗑</div>
+
+<button class="chaos-stop-btn" id="chaosStopBtn" type="button" inert aria-hidden="true"><span data-i18n="egg.stopchaos"></span> <span id="chaosCountdown">30</span>s</button>
+<div class="pong-window" id="pongWindow" inert aria-hidden="true">
+  <div class="pong-header">
+    <span data-i18n="pong.title"></span>
+    <button id="pongClose" type="button" aria-label="Close">✕</button>
+  </div>
+  <div class="pong-canvas-wrap">
+    <canvas id="pongCanvas" width="480" height="320"></canvas>
+    <div class="pong-end" id="pongEnd">
+      <span class="pong-end-msg" id="pongEndMsg"></span>
+      <button id="pongRematch" type="button" data-i18n="pong.rematch"></button>
+    </div>
+  </div>
+  <div class="pong-footer" data-i18n="pong.controls"></div>
+</div>
+
+<!-- i18n.js must load first: script.js reads window.I18N when it builds
+     the typewriter and the magnetic headline -->
+<script src="/i18n.js?v=b94817e8"></script>
+<script src="/script.js?v=11f0ee3d"></script>
+</body>
+</html>

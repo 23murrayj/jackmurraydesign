@@ -87,4 +87,13 @@ MSG
 refresh tools/write-fallback.js index.html "the project list"
 refresh tools/asset-rev.js      script.js  "the asset ?v= hashes"
 refresh tools/asset-rev.js      index.html "the resume ?v= hash"
+# The page per link. Last, because each is a copy of index.html as the steps
+# above leave it. pages/ is wholly generated, so it is always safe to stage.
+if [ -f tools/write-pages.js ]; then
+  node tools/write-pages.js >/dev/null || {
+    echo "pre-commit: tools/write-pages.js failed - commit stopped." >&2
+    exit 1
+  }
+  git add pages vercel.json serve.json
+fi
 exit 0

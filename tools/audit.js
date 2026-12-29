@@ -206,6 +206,13 @@ console.log('\n— the project list agrees everywhere');
   }
   say('gallery-fallback is what write-fallback.js would write', fbOk, fbMsg);
 
+  // every link is served its own head tags, from a generated copy of index.html
+  let pagesOk = true, pagesMsg = '';
+  try {
+    execFileSync(process.execPath, [path.join(__dirname, 'write-pages.js'), '--check'], { stdio: 'pipe' });
+  } catch (e) { pagesOk = false; pagesMsg = String(e.stdout || e.message).trim(); }
+  say('every link has a current page', pagesOk, pagesMsg);
+
   // Its ids still go through the same comparison as everything else, so a
   // project missing from the list is reported beside a project missing from
   // the sitemap rather than only as "stale".

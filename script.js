@@ -2534,6 +2534,52 @@ function closeProject() {
    and collapses them straight back into one page.
    Re-run on language change too (see T.onChange), or a visitor who switches
    language with a panel open keeps the previous language's title. */
+/* link previews: [preview title, image alt]. The image is
+   /assets/meta/og-<key>.jpg. tools/write-pages.js reads this, so keep it
+   plain JSON between the braces. */
+const SHARE = {
+  "home": [
+    "Jack Murray, UX and Visual Designer",
+    "The name Jack Murray above the words User Experience & Visual Designer."
+  ],
+  "about": [
+    "About Jack Murray",
+    "Jack Murray on a train platform in Milan."
+  ],
+  "bradley-redesign": [
+    "Bradley Program Page | Jack Murray",
+    "The redesigned Bradley program page on a laptop and a phone."
+  ],
+  "pot-clip": [
+    "Pot Clip | Jack Murray",
+    "A silver utensil clip on a red background with drawn kitchen utensils."
+  ],
+  "operator-coaching": [
+    "Operator Coaching Interface | Jack Murray",
+    "Three teammates working on laptops around a table."
+  ],
+  "fuse-partners-in-crime": [
+    "Partners in Crime | Jack Murray",
+    "The Partners in Crime game title on a purple background."
+  ],
+  "easter-riverside": [
+    "Easter at Riverside | Jack Murray",
+    "Easter at Riverside artwork with type over clouds and an orange sun."
+  ],
+  "monmouth-retreat": [
+    "Monmouth Retreat | Jack Murray",
+    "A guitarist playing during the Monmouth retreat."
+  ],
+  "oasis-journey": [
+    "Journey to the Oasis | Jack Murray",
+    "A 3D desert scene with marble rings and towers."
+  ],
+  "sandcastles": [
+    "Sandcastles | Jack Murray",
+    "Sandcastles artwork: a sandcastle held in a hand under an orange sun."
+  ]
+};
+
 function applyRouteMeta(r) {
   const base = T.t('html.title') || 'Jack Murray';
   const title = r.kind === 'project' && projectData[r.id]
@@ -2547,8 +2593,16 @@ function applyRouteMeta(r) {
   if (canonical) canonical.href = url;
   const og = document.querySelector('meta[property="og:url"]');
   if (og) og.content = url;
-  const ogTitle = document.querySelector('meta[property="og:title"]');
-  if (ogTitle) ogTitle.content = title;
+  // the preview tags say what the served page for this link says
+  const key = r.kind === 'project' ? r.id : r.kind;
+  const [shareTitle, shareAlt] = SHARE[key] || SHARE.home;
+  const image = 'https://jackmurraydesign.com/assets/meta/og-' + (SHARE[key] ? key : 'home') + '.jpg';
+  for (const [sel, value] of [['meta[property="og:title"]', shareTitle], ['meta[name="twitter:title"]', shareTitle],
+    ['meta[property="og:image"]', image], ['meta[name="twitter:image"]', image],
+    ['meta[property="og:image:alt"]', shareAlt], ['meta[name="twitter:image:alt"]', shareAlt]]) {
+    const el = document.querySelector(sel);
+    if (el) el.content = value;
+  }
   const desc = r.kind === 'project' && projectData[r.id]
     ? T.t('proj.' + r.id + '.desc') || projectData[r.id].desc
     : T.t('html.description');
@@ -6607,5 +6661,10 @@ function stopModelStages() {
   syncToRoute(initial);
   document.addEventListener('DOMContentLoaded', () => {
     applyRouteMeta(routeFromPath(location.pathname));
+    /* a direct link stays behind a plain cover until the panel is built, in
+       its language and its fonts. setTimeout, not rAF: a background tab
+       never paints a frame. */
+    const lift = () => setTimeout(() => document.documentElement.classList.remove('direct-wait'), 50);
+    Promise.race([document.fonts && document.fonts.ready, new Promise((r) => setTimeout(r, 600))]).then(lift, lift);
   });
 }
