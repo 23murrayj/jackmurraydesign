@@ -1678,7 +1678,7 @@ function renderBradleyStudy(data) {
 
   /* a direct child of the page's own block, so it stays stuck to the end */
   const bar = '<nav class="bd-bar" data-bd-bar aria-label="Case study sections">'
-    + '<button type="button" class="bd-bar-back" data-bd-back><span aria-hidden="true">←</span>'
+    + '<button type="button" class="bd-bar-back" data-bd-back><span aria-hidden="true"><svg class="bd-arrow" viewBox="0 0 24 24" focusable="false"><path d="M21 12H5M12 5l-7 7 7 7"/></svg></span>'
       + '<span class="bd-back-t" data-i18n="project.back">' + escapeAttr(T.t('project.back') || '') + '</span></button>'
     + '<button type="button" class="bd-bar-menu" aria-expanded="false" aria-controls="bdMenu" data-bd-menu-btn><span data-bd-title>Process</span><span aria-hidden="true">▾</span></button>'
     + '<ul class="bd-menu" id="bdMenu">' + BD_SECTIONS.map((s) => '<li><a href="#bd-' + s[0] + '" data-bd-go="' + s[0] + '">' + s[1] + '</a></li>').join('') + '</ul>'
