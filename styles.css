@@ -7123,6 +7123,18 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
   .bd-map-table thead td { width: 104px; }
   .bd-map-table thead th { padding: 14px 8px; font-size: 0.875rem; }
 }
+/* desktop: the ten pictures are slices of the one page, so nothing may come
+   between them. The words take no height and only the picture sizes the row;
+   longer words run on beside the next slice. A hovered slice would slide off
+   the page, so it doesn't grow. After the two ranges above, to beat them. */
+@media (min-width: 1001px) {
+  .bd-by-row:not(.is-head) .bd-by-words { height: 0; padding: 0; }
+  .bd-by-words h5 { margin-top: 20px; }
+  /* Everything you’ll need and How to apply sit on short slices: start them
+     higher, so they clear the heading below */
+  .bd-by-row:nth-child(4) h5, .bd-by-row:nth-child(10) h5 { margin-top: 0; }
+  .project-detail .bd-by-pic img:hover { transform: none; }
+}
 
 /* ---- phone screens: three files, each a step higher ---- */
 .bd-phones-part { display: grid; grid-template-columns: minmax(0, 330fr) minmax(0, 850fr); gap: 56px; align-items: center; margin-top: 128px; }

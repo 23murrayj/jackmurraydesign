@@ -4942,10 +4942,13 @@ labels above headings or divider lines between sections. English only.
 - Both wireframes start and end on the same lines: their columns are shaped like
   the pictures. Replace one and check that again.
 - Side-by-side notes sit at percentages of each picture's height.
-- At 1001 to 1380px the section-by-section words are set smaller, so they
-  don't run taller than their picture and open a gap between pictures.
-  "Everything you’ll need" may run slightly taller (Jack's word, 2026-12-29),
-  but never into the next section.
+- **Section by section, 1001px and up: the ten pictures are slices of the one
+  page and must touch** (Jack, 2026-12-31: nothing cut off). The words take no
+  height there, so only the pictures size the rows; words longer than their
+  slice run on beside the next one. After changing any of those words, check no
+  block reaches the heading below, at 1001, 1181 and 1440. A faint line under
+  the red quote is the design's own shadow, not a seam. Below 1001 each words
+  block sits above its own picture.
 - Every picture with a version keeps its "Old page", "Team version" or "My final
   design" label. All large pictures open as one run of 17.
 

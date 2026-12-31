@@ -84,7 +84,7 @@ reduced-motion respected throughout, touch targets at 44px.
 
 ## The numbers in the about section
 
-Four years of UX. 18+ projects. 38 countries visited. Based in Peoria, Illinois.
+Four years studying UX. 18+ projects. 38 countries visited. Based in Peoria, Illinois.
 
 These count up when scrolled into view. Each real figure (4, 18+ and 38) is
 also in the HTML as visually hidden text that never changes, which is what a
