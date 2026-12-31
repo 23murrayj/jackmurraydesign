@@ -7447,6 +7447,12 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
   .bd .bd-asks p b { font-size: 2.5rem; color: var(--accent); margin-right: 4px; }
 }
 
+/* phones: the band behind All projects ends closer under the button */
+@media (max-width: 760px) {
+  .project-detail:not(.is-case) .project-bar,
+  .project-detail.is-case:not(.is-bradley) .project-bar { padding-block: 12px; }
+}
+
 /* the sticky bar on a phone: a drawn arrow, and a touch more room on top */
 .bd-arrow { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3.5; }
 @media (max-width: 760px) {
