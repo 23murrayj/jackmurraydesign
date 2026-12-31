@@ -4209,14 +4209,14 @@ body.is-loading { overflow: hidden; }
      falling off into the corners. The one gradient on the site. The canvas
      clears to nothing, so this shows round the model. To undo, set
      background back to var(--white). */
-  --stage-lit: #FBF9F4;
-  --stage-edge: #CBC2AE;
+  --stage-lit: #F6F3EB;
+  --stage-edge: #DED7C8;
   background: radial-gradient(ellipse 80% 75% at 50% 44%,
     var(--stage-lit) 0%, var(--white) 45%, var(--stage-edge) 100%);
 }
 :root[data-theme="dark"] .cs-stage-slot .project-stage {
-  --stage-lit: #30303D;
-  --stage-edge: #060608;
+  --stage-lit: #21212A;
+  --stage-edge: #0C0C10;
 }
 /* the label now sits on the shaded corner, so it takes a step more contrast */
 .cs-stage-slot .cs-stage-hint { color: color-mix(in srgb, var(--accent-ink) 75%, var(--black)); }
