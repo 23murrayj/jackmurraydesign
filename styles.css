@@ -4577,8 +4577,9 @@ body.is-loading { overflow: hidden; }
 .about-photos .wide { flex: 1.778 1 0; aspect-ratio: 16/9; }
 .about-photos .square { flex: 1.026 1 0; aspect-ratio: 1400/1365; }
 @media (max-width: 760px) {
-  /* The courtyard photo and the team photo sit side by side as a pair, with
-     the bio above them and the Dolomites shot full width below.
+  /* The courtyard photo and the team photo sit side by side as a pair, under
+     the FIRST paragraph so Jack is seen early (2026-12-31), with the rest of
+     the bio after them and the Dolomites shot full width below that.
 
      .about-page-top and .about-photos are siblings but each wraps one of the
      two photos, so neither can reach the other. display: contents dissolves
@@ -4586,7 +4587,8 @@ body.is-loading { overflow: hidden; }
      what lets two pictures from different containers share a row without
      moving either one in the markup (and so without disturbing the desktop
      layout, which still wants the wrappers). order: then puts them in reading
-     order - bio, pair, wide shot - and because the two halves of the pair are
+     order - heading and first paragraph, pair, rest of the bio, wide shot -
+     (the intro is dissolved too, so the pair can sit inside it) and because the two halves of the pair are
      adjacent and claim opposite columns, they land on the same row. */
   /* Columns in the ratio of the two photographs, not 1fr 1fr. Equal columns
      forced both to the same shape, and the only shape that suits both does
@@ -4599,13 +4601,16 @@ body.is-loading { overflow: hidden; }
      photo keeps every one of its twelve people, and the two still line up
      top and bottom. */
   .about-page { display: grid; grid-template-columns: 0.8fr 1.026fr; column-gap: 20px; }
-  .about-page-top, .about-photos { display: contents; }
+  .about-page-top, .about-photos, .about-page-intro { display: contents; }
   /* everything that is not part of the pair runs the full width */
-  .about-page > * { order: 5; grid-column: 1 / -1; }
-  .about-page-intro { order: 1; grid-column: 1 / -1; margin-bottom: 20px; }
-  .about-photo-frame { order: 2; grid-column: 1; position: static; }
-  .about-photos .square { order: 3; grid-column: 2; }
-  .about-photos .wide { order: 4; grid-column: 1 / -1; margin-top: 20px; margin-bottom: 48px; }
+  .about-page > * { order: 6; grid-column: 1 / -1; }
+  .about-page-intro > * { order: 4; grid-column: 1 / -1; }
+  .about-page-intro h2, .about-page-intro h2 + p { order: 1; }
+  /* 6px on top of the paragraph's 18 makes the space above and below match */
+  .about-photo-frame { order: 2; grid-column: 1; position: static; margin: 6px 0 24px; }
+  .about-photos .square { order: 3; grid-column: 2; margin: 6px 0 24px; }
+  .about-page-intro .cv-btn { justify-self: start; margin-bottom: 20px; }
+  .about-photos .wide { order: 5; grid-column: 1 / -1; margin-top: 20px; margin-bottom: 48px; }
 
   /* 4:5 here only. The courtyard frame is 0.481, far narrower than 4:5, so
      this crops top and bottom rather than the sides; 45% holds the window
