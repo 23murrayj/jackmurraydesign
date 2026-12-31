@@ -7451,6 +7451,20 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .lightbox.is-long.is-page { align-items: flex-start; overflow: auto; padding-inline: 0; }
 .lightbox.is-long.is-page .lightbox-img { width: 1000px; max-width: none; }
 
+/* ---- phones: the arrows sit under the photograph, not on it, level with the
+   count and the camera line ---- */
+@media (max-width: 760px) {
+  .lightbox.is-group:not(.is-long) { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-content: center; justify-items: center; align-items: center; gap: 6px 8px; padding-inline: 12px; }
+  .lightbox.is-group:not(.is-long) .lightbox-img { grid-area: 1 / 1 / 2 / -1; margin-bottom: 10px; }
+  .lightbox.is-group:not(.is-long) .lightbox-nav { position: static; transform: none; grid-row: 2 / span 2; }
+  .lightbox.is-group:not(.is-long) .lightbox-prev { grid-column: 1; }
+  .lightbox.is-group:not(.is-long) .lightbox-next { grid-column: 3; }
+  .lightbox.is-group:not(.is-long) .lightbox-counter { grid-area: 2 / 2; }
+  .lightbox.is-group:not(.is-long) .lightbox-caption { grid-area: 3 / 2; text-align: center; }
+  /* a long page scrolls under them, so they hold the bottom corners */
+  .lightbox.is-long .lightbox-nav { top: auto; bottom: calc(16px + env(safe-area-inset-bottom)); transform: none; }
+}
+
 /* ==========================================================================
    DISPLAY WEIGHT: Archivo Black ships ONE face, at 400
    Every h2/h3 here inherits the browser's bold (700), which the engine
