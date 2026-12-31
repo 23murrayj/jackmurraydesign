@@ -4636,6 +4636,11 @@ page will not tell you whether the object still turns.
 
 ### Where it sits
 
+**2026-12-31, Jack's ask (he may undo it):** `FIT_MARGIN` is 1.06 (was 1.22),
+so the object draws about 15% larger, and the case-study box has a studio
+vignette (`--stage-lit` / `--stage-edge`), the one gradient on the site.
+Where older notes below disagree, these are current.
+
 
 - **IT IS NOT A TILE IN THE PHOTO WALL ANY MORE, and that is the point.**
   It was the fourteenth cell of the masonry grid, so it wore the grid's 4px

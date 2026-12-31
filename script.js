@@ -6153,7 +6153,7 @@ function startModelViewer(stage, src) {
      band is handled by the same arithmetic.
      It is recomputed here rather than fixed, so a different export or a
      reshaped stage cannot reintroduce this. */
-  const FIT_MARGIN = 1.22;         // air around it — Jack asked for it smaller in the band
+  const FIT_MARGIN = 1.06;         // air around it. Was 1.22; Jack asked for it larger. Under 1.042 it clips
   let dist = 4.0;                  // until the mesh is loaded and radius is known
   let fitDirty = true;             // forces a refit once the real radius is known
   function size() {
