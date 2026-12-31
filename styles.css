@@ -4607,7 +4607,7 @@ body.is-loading { overflow: hidden; }
   .about-page-intro > * { order: 4; grid-column: 1 / -1; }
   .about-page-intro h2, .about-page-intro h2 + p { order: 1; }
   /* 6px on top of the paragraph's 18 makes the space above and below match */
-  .about-photo-frame { order: 2; grid-column: 1; position: static; margin: 6px 0 24px; }
+  .about-photo-frame { order: 2; grid-column: 1; margin: 6px 0 24px; }
   .about-photos .square { order: 3; grid-column: 2; margin: 6px 0 24px; }
   .about-page-intro .cv-btn { justify-self: start; margin-bottom: 20px; }
   .about-photos .wide { order: 5; grid-column: 1 / -1; margin-top: 20px; margin-bottom: 48px; }
@@ -4616,15 +4616,17 @@ body.is-loading { overflow: hidden; }
      this crops top and bottom rather than the sides; 45% holds the window
      over his head and torso. The team photo beside it keeps its own ratio -
      see the column sizing above. */
-  .about-photo {
-    position: static; height: auto;
-    aspect-ratio: 4/5; object-fit: cover; object-position: 50% 45%;
-  }
+  /* THE FRAMES CARRY THE SHAPE AND BOTH PICTURES SIT ABSOLUTE INSIDE THEM,
+     so a picture cannot push its own frame taller. Sized from the pictures,
+     Safari drew the team photo 9px taller than this one on an iPhone Air. */
+  .about-photo-frame { aspect-ratio: 4/5; align-self: start; }
+  .about-photo { object-position: 50% 45%; }
   .about-photos .square {
-    flex: none; width: 100%;
+    flex: none; width: 100%; position: relative; align-self: start;
     /* its own ratio - nothing cropped at all */
-    aspect-ratio: 1400/1365; object-position: 50% 50%;
+    aspect-ratio: 1400/1365;
   }
+  .about-photos .square img { position: absolute; inset: 0; }
   .about-photos .wide { flex: none; width: 100%; }
 }
 /* No top margin. It was 14px, which was the gap to an "ABOUT JACK" chip
