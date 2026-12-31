@@ -5067,3 +5067,5 @@ last row: the button is a solid `--accent` block flush to the stats rule, the
 photo panel and the section's foot (no padding under it, no shadow, no lift;
 hover changes the fill). The quote has no rule beside it: its first sentence is
 bold in `--paper` and the rest `--muted-ink`. Below 801 the phone layout stays.
+
+**Sandcastles photo order (2026-12-31, Jack):** in the right-hand stack the stage photo is on top and the bookmark is at the bottom. Older notes that say otherwise are history. Alt strings 2 and 3 follow that order.

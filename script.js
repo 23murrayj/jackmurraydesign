@@ -942,13 +942,13 @@ const projectData = {
     // state while the copy claims iteration, so it was promising something it
     // didn't deliver.
     detailImages: [
-      // `stack`: both sit in a column on the RIGHT under the hero, the bookmark
-      // whole and uncropped, the stage photo smaller at its own ratio, with the
+      // `stack`: both sit in a column on the RIGHT under the hero, the stage
+      // photo on top, the bookmark under it whole and uncropped, with the
       // write-up running down the left beside them
-      { src: '/assets/projects/sandcastles/05-reading-plan-whole.jpg?v=4acbefad', w: 1146, h: 1192, stack: 'is-bookmark',
-        full: '/assets/projects/sandcastles/05-reading-plan-full.jpg' },
       { src: '/assets/projects/sandcastles/03-stage.jpg?v=8611f06f', w: 1800, h: 1006, stack: 'is-stage',
-        full: '/assets/projects/sandcastles/03-stage-full.jpg' }
+        full: '/assets/projects/sandcastles/03-stage-full.jpg' },
+      { src: '/assets/projects/sandcastles/05-reading-plan-whole.jpg?v=4acbefad', w: 1146, h: 1192, stack: 'is-bookmark',
+        full: '/assets/projects/sandcastles/05-reading-plan-full.jpg' }
     ]
   },
 };
