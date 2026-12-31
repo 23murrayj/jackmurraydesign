@@ -2978,6 +2978,8 @@ body.is-loading { overflow: hidden; }
   .masonry-item.size-feature,
   .masonry-item.size-wide { grid-column: span 2; grid-row: span 3; }
   .masonry-item.size-tall { grid-column: span 1; grid-row: span 4; }
+  /* 8 rows is 522px, a 2:3 portrait at the full width of a phone */
+  .masonry-item.size-tall.is-phone-full { grid-column: span 2; grid-row: span 8; }
 }
 
 /* ------------------------------------------------------------------------

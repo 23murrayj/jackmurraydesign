@@ -793,7 +793,9 @@ const projectData = {
     // individual portraits, then the emotional peak to close — and sequenced
     // so the three people who appear twice are spread apart rather than
     // clustered at the end. The landscape/portrait pattern is load-bearing:
-    // the row packer needs portraits at 2, 5, 9, 12 and 16 to fill every row.
+    // the row packer needs portraits at 2, 5, 9, 13 and 14 to fill every row.
+    // On a phone `phoneFull` gives one portrait the whole width, so the other
+    // four pair up with no gap. File names keep their old numbers.
     photos: [
       { src: '/assets/projects/monmouth-retreat/01.jpg?v=937e07c7', w: 1800, h: 1200, full: '/assets/projects/monmouth-retreat/01-full.jpg',
         exif: '50mm · f/2.2 · 1/400 s · ISO 2500' },
@@ -811,22 +813,22 @@ const projectData = {
         exif: '50mm · f/2.2 · 1/400 s · ISO 1000' },
       { src: '/assets/projects/monmouth-retreat/08.jpg?v=e42b6597', w: 1800, h: 1200, full: '/assets/projects/monmouth-retreat/08-full.jpg',
         exif: '50mm · f/2.2 · 1/400 s · ISO 2500' },
-      { src: '/assets/projects/monmouth-retreat/09.jpg', w: 800, h: 1200, full: '/assets/projects/monmouth-retreat/09-full.jpg',
+      { src: '/assets/projects/monmouth-retreat/09.jpg', w: 800, h: 1200, phoneFull: true, full: '/assets/projects/monmouth-retreat/09-full.jpg',
         exif: '85mm · f/2 · 1/160 s · ISO 800' },
       { src: '/assets/projects/monmouth-retreat/10.jpg?v=15dc5493', w: 2000, h: 1333, full: '/assets/projects/monmouth-retreat/10-full.jpg',
         exif: '85mm · f/2 · 1/160 s · ISO 400' },
       { src: '/assets/projects/monmouth-retreat/11.jpg?v=fe53d1c6', w: 1800, h: 1200, full: '/assets/projects/monmouth-retreat/11-full.jpg',
         exif: '85mm · f/2 · 1/160 s · ISO 640' },
-      { src: '/assets/projects/monmouth-retreat/12.jpg', w: 843, h: 1200, full: '/assets/projects/monmouth-retreat/12-full.jpg',
-        exif: '50mm · f/2.2 · 1/400 s · ISO 2500' },
       { src: '/assets/projects/monmouth-retreat/13.jpg?v=cd2b2807', w: 2000, h: 1333, full: '/assets/projects/monmouth-retreat/13-full.jpg',
         exif: '85mm · f/2 · 1/160 s · ISO 400' },
+      { src: '/assets/projects/monmouth-retreat/16.jpg', w: 800, h: 1200, full: '/assets/projects/monmouth-retreat/16-full.jpg',
+        exif: '85mm · f/2 · 1/160 s · ISO 400' },
+      { src: '/assets/projects/monmouth-retreat/12.jpg', w: 843, h: 1200, full: '/assets/projects/monmouth-retreat/12-full.jpg',
+        exif: '50mm · f/2.2 · 1/400 s · ISO 2500' },
       { src: '/assets/projects/monmouth-retreat/14.jpg?v=dcaa4db2', w: 2000, h: 1333, full: '/assets/projects/monmouth-retreat/14-full.jpg',
         exif: '85mm · f/2 · 1/160 s · ISO 400' },
       { src: '/assets/projects/monmouth-retreat/15.jpg?v=f9093991', w: 1800, h: 1200, full: '/assets/projects/monmouth-retreat/15-full.jpg',
         exif: '85mm · f/2 · 1/160 s · ISO 500' },
-      { src: '/assets/projects/monmouth-retreat/16.jpg', w: 800, h: 1200, full: '/assets/projects/monmouth-retreat/16-full.jpg',
-        exif: '85mm · f/2 · 1/160 s · ISO 400' },
       { src: '/assets/projects/monmouth-retreat/17.jpg?v=c0214843', w: 2000, h: 1333, full: '/assets/projects/monmouth-retreat/17-full.jpg',
         exif: '85mm · f/2 · 1/160 s · ISO 640' },
       { src: '/assets/projects/monmouth-retreat/18.jpg?v=42db7720', w: 2000, h: 1333, full: '/assets/projects/monmouth-retreat/18-full.jpg',
@@ -2256,7 +2258,7 @@ function renderProjectMedia(data) {
     projectMedia.innerHTML = lift + '<div class="masonry-section">'
       + '<p class="masonry-label" data-i18n="project.selected">' + escapeAttr(T.t('project.selected') || '') + '</p>'
       + '<div class="masonry-wall">' + items.map((entry, i2) =>
-      (lead && i2 === 0) ? '' : `<div class="masonry-item size-${sizes[i2]}">${cell(entry, i2)}</div>`
+      (lead && i2 === 0) ? '' : `<div class="masonry-item size-${sizes[i2]}${entry.phoneFull ? ' is-phone-full' : ''}">${cell(entry, i2)}</div>`
     ).join('') + '</div></div>';
     setupModelStages(projectMedia);
     return;
@@ -5455,6 +5457,11 @@ function openLightbox(img) {
     lbIndex = lbGroup.findIndex((el) => el.dataset.full === img.dataset.full);
   }
   lightbox.classList.remove('is-page');
+  if (groupEl === projectMedia && projectDetailEl.classList.contains('is-masonry')) {
+    const at = (el) => el.getBoundingClientRect();
+    lbGroup.sort((a, b) => (Math.round(at(a).top) - Math.round(at(b).top)) || (at(a).left - at(b).left));
+    lbIndex = lbGroup.indexOf(img);
+  }
   lightbox.classList.toggle('is-group', lbGroup.length > 1);
   showLightboxImage(img);
   lightbox.classList.add('open');
