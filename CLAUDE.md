@@ -5073,6 +5073,21 @@ photo panel and the section's foot (no padding under it, no shadow, no lift;
 hover changes the fill). The quote has no rule beside it: its first sentence is
 bold in `--paper` and the rest `--muted-ink`. Below 801 the phone layout stays.
 
+## The Operator Coaching case study (2026-12-31)
+
+`renderOperatorStudy` (SECTION 06) and the `.oc-*` block in styles.css, built
+from Jack's handoff design on the Bradley page's parts (the page is `.bd.oc`,
+so a Bradley rule that targets a section id or chip order needs `:not(.oc)`).
+Copy is his word for word; **English only until he asks**, so the other three
+languages still say the old award name in `proj.operator-coaching.body`.
+
+**He approved showing screens and boards on this page** ("the NDA allows it...
+I redesigned the whole thing to be okay"). The rest of the NDA rule stands:
+never name the client, city, brand or products, or use their colours.
+
+Stand-ins carry an `ocFlag()` label until the real file arrives. The video and
+chapter times are `OC_VIDEO` and `OC_CHAPTERS` (placeholder values).
+
 **Sandcastles photo order (2026-12-31, Jack):** in the right-hand stack the stage photo is on top and the bookmark is at the bottom. Older notes that say otherwise are history. Alt strings 2 and 3 follow that order.
 
 ## The Bradley page on a phone (2026-12-31)

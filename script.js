@@ -672,28 +672,17 @@ const projectData = {
     bg: '#4a5a78',
     thumb: { src: '/assets/projects/operator-coaching/thumb.jpg?v=44807931', w: 1400, h: 1050, altIndex: 1, small: '/assets/projects/operator-coaching/thumb-800.jpg?v=ce51d0f5' },
     category: 'UX/UI',
-    skills: ['skill.interaction-design', 'skill.user-research', 'skill.wireframing', 'skill.prototyping', 'skill.usability-testing'],
+    skills: ['skill.user-research', 'skill.usability-testing', 'skill.interaction-design'],
     title: 'OPERATOR COACHING INTERFACE',
     desc: "Adaptive coaching interface for heavy equipment operators.",
     type: 'Industrial UX Design Challenge · Fortune 500 partner',
     year: '2025',
     role: 'UX Research & Design',
-    layout: 'mixed',
-    // photos are supporting evidence here, not the point. `intro` picks the
-    // opening composition (see the PROJECT SHELL note in styles.css): split =
-    // identity beside the featured frame
-    intro: 'columns',
-    hero: { src: '/assets/projects/operator-coaching/hero.jpg?v=ed93cf27', w: 1900, h: 1069,
-            full: '/assets/projects/operator-coaching/hero-full.jpg?v=945becf6' },
-    // One supporting photo, not two: the team shot takes the full width
-    // under the hero - see the :only-child rule in styles.css. Alt strings are
-    // resolved BY POSITION and the hero is index 0, so detail images start at
-    // alt.2: adding a second photo means adding its string in all four
-    // languages.
-    detailImages: [
-      { src: '/assets/projects/operator-coaching/team.jpg?v=4b36eafc', w: 1400, h: 1400,
-        full: '/assets/projects/operator-coaching/team-full.jpg?v=172170e4' }
-    ]
+    // Jack's case study, built by renderOperatorStudy (SECTION 06)
+    layout: 'case',
+    hero: { src: '/assets/projects/operator-coaching/thumb.jpg?v=44807931', w: 1400, h: 1050 },
+    caseStudy: { operator: true },
+    detailImages: []
   },
 
   'fuse-partners-in-crime': {
@@ -1336,7 +1325,8 @@ const FIG_ROW = { 1: 'cs-figs-1', 2: 'cs-figs-2', 3: 'cs-figs-3' };
 function renderCaseStudy(data) {
   const cs = data.caseStudy;
   projectDetailEl.classList.toggle('is-case', !!cs);
-  projectDetailEl.classList.toggle('is-bradley', !!(cs && cs.bradley));
+  projectDetailEl.classList.toggle('is-bradley', !!(cs && (cs.bradley || cs.operator)));   // the pages with a section bar
+  projectDetailEl.classList.toggle('is-operator', !!(cs && cs.operator));
   /* PARK THE BORROWED NODES BEFORE WIPING, or the wipe destroys them.
      This layout MOVES three permanent elements into itself - the chip, the
      <h2> and #projectStage - and the next render starts by replacing all
@@ -1358,6 +1348,7 @@ function renderCaseStudy(data) {
   projectDetailEl.classList.remove('cs-bar-clear');
   if (!cs) { projectCase.innerHTML = ''; return; }
   if (cs.bradley) { renderBradleyStudy(data); return; }
+  if (cs.operator) { renderOperatorStudy(data); return; }
 
   /* The orientation goes on the figure because the CSS needs it and cannot
      ask: a lone portrait is capped so a 1000x1778 source does not draw
@@ -1929,6 +1920,448 @@ function renderBradleyStudy(data) {
   bdUpdate();
 }
 
+/* ------------------------------------------------------------------------
+   THE OPERATOR COACHING CASE STUDY (December 2026)
+   `caseStudy: { operator: true }`. Jack's finished design, built on the
+   Bradley page's parts: the same section bar, chips, title, foot and type
+   steps. Copy is his word for word; add no lines, labels or rules.
+   English only until he asks for the other three languages.
+
+   NDA: the client is only ever "a Fortune 500 heavy equipment manufacturer".
+   No name, logo, product names or their colours, in text or in alt text.
+
+   Anything with an ocFlag() on it is a stand-in until Jack sends the file.
+   ------------------------------------------------------------------------ */
+
+/* THE WALKTHROUGH. Put the file path in src (and a poster) when it is cut. */
+const OC_VIDEO = { src: '', poster: '' };
+/* CHAPTER START TIMES IN SECONDS. PLACEHOLDER VALUES: set them to the cut. */
+const OC_CHAPTERS = [['Log in', 0], ['Check in', 10], ['Work', 22], ['End of shift', 40]];
+
+const OC_SECTIONS = [
+  ['problem', 'Problem'], ['research', 'Research'], ['learned', 'Findings'], ['coaching', 'Coaching'],
+  ['design', 'Design'], ['testing', 'Testing'], ['redesign', 'Redesign'], ['reflection', 'Reflection'],
+];
+
+const ocIcon = (d, cls) => '<svg class="' + (cls || 'oc-ico') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + d + '</svg>';
+const OC_ICON = {
+  people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14c2 .8 3 2.8 3 6"/>',
+  screen: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  columns: '<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/>',
+  path: '<path d="M4 18 9 8l4 6 3-4 4 8"/>',
+  book: '<path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-7"/><path d="M15 9h5M15 13h5"/>',
+  sound: '<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>',
+  tired: '<circle cx="12" cy="12" r="9"/><path d="M8 10h2M14 10h2M9 16h6"/>',
+  award: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>',
+  next: '<path d="M8 4l8 8-8 8"/>',
+  down: '<path d="M5 9l7 7 7-7"/>',
+};
+
+const ocFlag = (text) => '<span class="oc-flag">' + ocIcon('<path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18v.5"/>', 'oc-flag-i') + 'Placeholder · ' + text + '</span>';
+/* an empty frame for a picture not sent yet */
+const ocSlot = (text, ratio, flag) => '<div class="oc-ph">' + ocFlag(flag || 'add your image')
+  + '<div class="oc-ph-box" style="aspect-ratio: ' + ratio + '">' + text + '</div></div>';
+const ocHead = (h, p) => '<div class="bd-head2 is-lead"><h2 class="bd-h is-big">' + h + '</h2><p>' + p + '</p></div>';
+const ocSec = (id, body) => '<section class="bd-section oc-sec" id="bd-' + id + '" tabindex="-1">' + body + '</section>';
+const ocPair = (h, p, cls) => '<div class="' + cls + '"><h4>' + h + '</h4><p>' + p + '</p></div>';
+const OC_STAGE = { Guided: 'is-guided', Supported: 'is-supported', Independent: 'is-independent' };
+const ocStage = (name) => '<span class="oc-stage ' + OC_STAGE[name] + '">' + name + '</span>';
+
+/* ---- the drawn product screens. Pictures of the app, so their colours are
+   literal and do not change with the site's theme. ------------------------ */
+const ocRect = (x, y, w, h, fill, extra) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '"' + (extra || '') + '/>';
+const ocText = (x, y, size, fill, text, extra) => '<text x="' + x + '" y="' + y + '" font-size="' + size + '" fill="' + fill + '"' + (extra || '') + '>' + text + '</text>';
+const OC_BOLD = ' font-weight="700"';
+const OC_END = ' text-anchor="end"';
+
+/* the five steps of attention, each on the same small home screen */
+function ocMini(step) {
+  const box = ' stroke="#2B2B28" stroke-width="2"';
+  const gauges = [['GGGYYYOOO'], ['------OOO'], ['--GYYYOOO']].map((r, row) => [...r[0]].map((c, i) =>
+    ocRect(166 + i * 7, 83 + row * 13, 5, 6, { G: '#5BC236', Y: '#E5C83A', O: '#E0612C', '-': '#DDD' }[c])).join('')).join('');
+  const top = step === 4
+    ? ocRect(0, 0, 236, 18, '#CF625A') + ocRect(0, 16, 130, 2, '#1A1A18') + ocText(8, 12.5, 9.5, '#1A1A18', 'Person behind you', OC_BOLD)
+    : ocRect(0, 0, 236, 18, '#111110') + '<circle cx="12" cy="9" r="3" fill="none" stroke="#8EC9F0" stroke-width="1.5"/>' + ocRect(20, 7, 22, 4, '#F7F3EB')
+      + (step === 0 ? ocText(206, 12, 8.5, '#F7F3EB', '1 saved for later', ' font-weight="600"' + OC_END) : '')
+      + [5, 8.5, 12].map((y) => ocRect(218, y, 10, 1.5, '#F7F3EB')).join('');
+  return '<svg class="oc-mini" viewBox="0 0 236 132" aria-hidden="true" focusable="false">'
+    + ocRect(0, 0, 236, 132, '#F2F1EE') + top
+    + ocRect(7, 25, 30, 100, 'none', ' rx="5"' + box)
+    + [33, 65, 97].map((y, i) => ocRect(12, y, 20, 18, step === 1 && i === 1 ? '#CF625A' : '#E6E3DC', ' rx="3" stroke="#2B2B28" stroke-width="1.5"')).join('')
+    + (step === 1 ? '<circle cx="32" cy="65" r="4" fill="#1A1A18" stroke="#FFFDF8" stroke-width="1.5"/>' : '')
+    + ocRect(44, 24, 104, 102, '#CFC6B4', ' rx="6"') + ocRect(44, 24, 104, 46, '#9FC6E8', ' rx="6"')
+    + ocRect(155, 25, 74, 42, 'none', ' rx="5"' + box) + ocRect(155, 75, 74, 50, 'none', ' rx="5"' + box)
+    + [171, 205].map((x) => '<path d="M' + (x - 10) + ' 52a10 10 0 0 1 20 0" fill="none" stroke="#2B2B28" stroke-width="4"/>').join('')
+    + gauges
+    + (step === 2 ? ocRect(48, 104, 96, 18, '#FFFDF8', ' rx="3" stroke="#CF625A" stroke-width="1.5"') + ocText(54, 116, 8, '#1A1A18', 'Stop at the line', OC_BOLD) : '')
+    + (step === 3 ? '<g transform="translate(112 28) scale(.76)"><path d="M4 11h6l8-7v22l-8-7H4z" fill="#CF625A"/><path d="M24 9a8 8 0 010 12M29 5a14 14 0 010 20" fill="none" stroke="#CF625A" stroke-width="2.6" stroke-linecap="round"/></g>' : '')
+    + '</svg>';
+}
+
+/* the post-project recap screen, redrawn until the Figma export arrives */
+function ocRecap() {
+  const card = (y, value, arc, name, delta, deltaFill, line) => ocRect(437, y, 806, 172, '#FFF', ' rx="12" stroke="#D4D4D4" stroke-width="2"')
+    + '<circle cx="525" cy="' + (y + 86) + '" r="51" fill="none" stroke="#E5E5E5" stroke-width="16"/>'
+    + '<circle cx="525" cy="' + (y + 86) + '" r="51" fill="none" stroke="#1F2937" stroke-width="16" stroke-dasharray="' + arc + ' 321" transform="rotate(-90 525 ' + (y + 86) + ')"/>'
+    + ocText(525, y + 97, 32, '#111', value, OC_BOLD + ' text-anchor="middle"')
+    + ocText(618, y + 82, 32, '#111', name + ' <tspan font-size="22" font-weight="600" fill="' + deltaFill + '">' + delta + '</tspan>', OC_BOLD)
+    + ocText(618, y + 118, 19, '#404040', line)
+    + '<circle cx="1193" cy="' + (y + 86) + '" r="26" fill="#111"/><path d="M1189 ' + (y + 75) + 'l11 11-11 11" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+  return '<svg class="oc-recap" viewBox="0 0 1280 800" role="img" aria-label="Redrawn end-of-shift recap: maintenance 100, safety 75 and productivity 50, with a next shift tip and the engine cooling down">'
+    + ocRect(0, 0, 1280, 800, '#F4F4F4') + ocRect(0, 0, 1280, 84, '#000')
+    + '<path d="M52 29v12M46 33a10.500 10.500 0 1 0 12 0" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>'
+    + ocText(84, 53, 30, '#FFF', 'Key off · Shift recap')
+    + ocText(1244, 50, 21, '#D4D4D4', 'All gauges normal', OC_END) + '<path d="M1026 43l6 6 11-12" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+    + ocRect(36, 104, 380, 560, '#FFF', ' rx="12"')
+    + ocText(64, 168, 38, '#111', 'Good shift, John.', OC_BOLD) + ocText(64, 200, 18, '#525252', 'Today, 6:00 to 9:00 AM')
+    + [[64, '3 hrs', 'in the cab'], [234, '50 mi', 'traveled']].map((t) => ocRect(t[0], 226, 154, 106, '#F4F4F4', ' rx="10"')
+      + ocText(t[0] + 18, 280, 38, '#111', t[1], OC_BOLD) + ocText(t[0] + 18, 310, 17, '#404040', t[2])).join('')
+    + ocRect(64, 358, 324, 278, '#E0F2FE', ' rx="10"')
+    + ocText(86, 402, 20, '#075985', 'Next shift', OC_BOLD)
+    + ['Call the truck in before', 'the bucket is full.'].map((s, i) => ocText(86, 444 + i * 33, 26, '#0C4A6E', s, OC_BOLD)).join('')
+    + ['Most of today’s idle time was spent', 'waiting at the truck line.'].map((s, i) => ocText(86, 522 + i * 25, 16.5, '#0C4A6E', s)).join('')
+    + ocText(86, 596, 16, '#075985', 'These tips stay with you ›', ' font-weight="600"')
+    + card(104, '100', 321, 'Maintenance', '— no change', '#525252', 'All checks done on time.')
+    + card(298, '75', 241, 'Safety', '▲ 10', '#0F7A3A', 'Two proximity alarms, down from four.')
+    + card(492, '50', 160, 'Productivity', '▼ 5', '#B42318', '40 more minutes idle between loads.')
+    + ocRect(36, 680, 1208, 96, '#FFF', ' rx="12"') + ocText(64, 750, 60, '#111', '1:45', OC_BOLD)
+    + ocText(226, 722, 24, '#111', 'Engine cooling down', OC_BOLD) + ocText(1216, 722, 17, '#525252', 'Closes when the engine stops', OC_END)
+    + ocRect(226, 740, 990, 20, '#E5E5E5', ' rx="10"') + ocRect(226, 740, 416, 20, '#38BDF8', ' rx="10"')
+    + '</svg>';
+}
+
+/* ---- the two diagrams that do follow the theme (classes, not colours) ---- */
+function ocJourney() {
+  const stops = [[70, 150, '05:45', 'Walk-around'], [260, 110, '06:00', 'Start of shift, log in'], [480, 190, 'Mid-shift', 'Long, tiring stretches'],
+    [700, 255, 'Any time', 'A warning goes to the manager'], [910, 140, '17:45', 'End of shift'], [1080, 120, '18:00', 'Heads home']];
+  return '<svg class="oc-journey" viewBox="0 0 1150 330" role="img" aria-label="Journey map of an operator’s shift">'
+    + [190, 840].map((x) => '<rect class="oc-moment" x="' + x + '" y="80" width="140" height="230"/><text class="oc-moment-t" x="' + (x + 70) + '" y="300" text-anchor="middle">Coaching moment</text>').join('')
+    + '<line class="oc-mid" x1="0" y1="170" x2="1150" y2="170"/><text class="oc-axis" x="0" y="98">Better</text><text class="oc-axis" x="0" y="262">Worse</text>'
+    + '<path class="oc-line" d="M' + stops.map((s) => s[0] + ',' + s[1]).join(' L') + '"/>'
+    + stops.map((s, i) => '<circle class="oc-dot' + (i === 3 ? ' is-bad' : '') + '" cx="' + s[0] + '" cy="' + s[1] + '" r="7"/>'
+      + '<text class="oc-axis is-time" x="' + s[0] + '" y="36" text-anchor="middle">' + s[2] + '</text><text class="oc-stop" x="' + s[0] + '" y="58" text-anchor="middle">' + s[3] + '</text>').join('')
+    + '</svg>';
+}
+
+function ocChart() {
+  const score = [15, 22, 28, 33, 38, 43, 47, 46, 52, 58, 63, 68, 72, 76, 80, 82, 85, 86, 88, 73, 77, 81, 84, 86];
+  const x = (i) => +(56 + i * 1080 / 23).toFixed(1);
+  const y = (v) => +(280 - v * 2.64).toFixed(1);
+  const mark = (n, i, at) => '<circle class="oc-mark" cx="' + x(i) + '" cy="' + at + '" r="14"/><text class="oc-mark-t" x="' + x(i) + '" y="' + (at + 5) + '" text-anchor="middle">' + n + '</text>';
+  return '<svg class="oc-chart" viewBox="0 0 1152 320" role="img" aria-label="Line chart of one skill’s score over 24 shifts, rising from 15 to 88, dropping to 73 after a safety event at shift 20, then recovering to 86">'
+    + '<rect class="oc-band is-guided" x="56" y="' + y(40) + '" width="1080" height="105.6"/><rect class="oc-band is-supported" x="56" y="' + y(75) + '" width="1080" height="92.4"/><rect class="oc-band is-independent" x="56" y="16" width="1080" height="66"/>'
+    + [45, 80].map((v) => '<line class="oc-plus" x1="56" x2="1136" y1="' + y(v) + '" y2="' + y(v) + '"/><text class="oc-axis" x="1130" y="' + (y(v) - 6) + '" text-anchor="end">' + v + '</text>').join('')
+    + [0, 40, 75, 100].map((v) => '<text class="oc-stop" x="48" y="' + (y(v) + 5) + '" text-anchor="end">' + v + '</text>').join('')
+    + '<path class="oc-line" d="M' + score.map((v, i) => x(i) + ' ' + y(v)).join(' L') + '"/>'
+    + score.map((v, i) => '<circle class="oc-pt' + (i === 19 ? ' is-bad' : '') + '" cx="' + x(i) + '" cy="' + y(v) + '" r="' + (i === 19 ? 6 : 4) + '"/>'
+      + (i % 2 === 0 || i === 23 ? '<text class="oc-axis" x="' + x(i) + '" y="306" text-anchor="middle">' + (i + 1) + '</text>' : '')).join('')
+    + mark(1, 10, 87.7) + mark(2, 18, 21.7) + mark(3, 19, 113.3)
+    + '</svg>';
+}
+
+/* the flowchart keeps its drawn 900 x 1430 and scrolls inside its own box */
+function ocFlow() {
+  const at = (top) => ' style="top:' + top + 'px"';
+  const step = (cls, top, html) => '<div class="oc-node ' + cls + '"' + at(top) + '>' + html + '</div>';
+  const side = (top, html) => '<div class="oc-node is-side"' + at(top) + '><span>' + html + '</span></div>';
+  const word = (left, top, t) => '<span class="oc-yn" style="left:' + left + 'px;top:' + top + 'px">' + t + '</span>';
+  const downs = [72, 278, 484, 690, 896, 1040, 1246].map((y) => 'M240 ' + y + 'v54M236 ' + (y + 48) + 'l4 7 4-7').join('');
+  const across = [203, 409, 615, 821, 1171].map((y) => 'M400 ' + y + 'h158M551 ' + (y - 4) + 'l7 4-7 4').join('');
+  return '<div class="oc-flow" role="group" aria-label="Flowchart: when coaching steps in mid-shift">'
+    + '<svg class="oc-wires" viewBox="0 0 900 1430" aria-hidden="true" focusable="false"><path d="' + downs + across + '"/></svg>'
+    + step('is-start', 0, 'Something goes wrong mid-shift')
+    + step('is-ask', 128, 'Is it a safety risk?') + side(147, '<b>The machine’s alert leads.</b> If it has none: a banner that clears itself. Never both at once.') + word(462, 180, 'yes')
+    + word(252, 298, 'no')
+    + step('is-ask', 334, 'Further off than this stage allows?') + side(353, '<b>Let them work.</b> Guided operators get a tight margin. Independent operators get a wide one.') + word(462, 386, 'no')
+    + word(252, 504, 'yes')
+    + step('is-ask', 540, 'Under this hour’s limit for tips?') + side(559, '<b>Save it for the end of the shift.</b> Guided gets 4 an hour, Supported 1, Independent 0.') + word(462, 592, 'no')
+    + word(252, 710, 'yes')
+    + step('is-ask', 746, 'A calm moment? Parked, idle or waiting') + side(765, '<b>Hold it up to 10 minutes.</b> No calm moment comes? It waits for the end of the shift.') + word(462, 798, 'no')
+    + word(252, 916, 'yes')
+    + step('is-act', 952, 'Step in, using the quietest<br>way not tried yet')
+    + step('is-ask', 1096, 'Fixed by the next cycle?') + side(1123, '<b>+2 points.</b> Next time, it starts again at the quietest step.') + word(462, 1148, 'yes')
+    + word(252, 1266, 'no')
+    + step('is-end', 1302, '<span><b>No:</b> next time, one step louder. After three misses on the same tip, it tries a different kind of help.</span>')
+    + '</div>';
+}
+
+/* ---- the page ------------------------------------------------------------ */
+function renderOperatorStudy(data) {
+  const facts = [['Role', 'UX designer and researcher'], ['Team', 'Three designers'], ['Timeline', '8 weeks, fall 2025'], ['Tested with', '5 operators']];
+  const video = OC_VIDEO.src
+    ? '<video class="oc-video" data-oc-video muted loop playsinline controls preload="metadata"' + (OC_VIDEO.poster ? ' poster="' + OC_VIDEO.poster + '"' : '') + ' aria-label="Prototype walkthrough, log in to end of shift"><source src="' + OC_VIDEO.src + '" type="video/mp4"></video>'
+    : '<div class="oc-video is-empty"><span class="oc-play" aria-hidden="true"></span><span>Prototype walkthrough · log in to end of shift<br>30 to 60 s, muted, autoplays and loops</span></div>';
+  const opening = '<header class="oc-open">'
+    + '<div class="oc-intro"><div class="cs-title-slot"></div>'
+      + '<p class="oc-award">' + ocIcon(OC_ICON.award) + 'Outstanding User Research Award</p>'
+      + '<p class="bd-lead">In-cab coaching that heavy equipment operators trust, instead of ignore.</p>'
+      + '<p class="oc-sub">A team project for a Fortune 500 heavy equipment manufacturer. After it ended, I redesigned the end of the shift on my own.</p>'
+      + '<dl class="oc-facts">' + facts.map((f) => '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('') + '</dl>'
+      + '<ul class="cs-tags"><li class="cs-tags-cat"></li>' + data.skills.map((k) => csText('li', 'cs-tag', k)).join('') + '</ul>'
+    + '</div>'
+    + '<div class="oc-media"><div class="oc-device">' + (OC_VIDEO.src ? '' : ocFlag('add the walkthrough video')) + video + '</div>'
+      + '<div class="oc-chapters" role="group" aria-label="Walkthrough chapters">' + OC_CHAPTERS.map((c, i) =>
+        '<button type="button" data-oc-at="' + i + '"' + (i ? '' : ' aria-current="true"') + '>' + c[0] + '</button>').join('<i aria-hidden="true"></i>') + '</div></div>'
+    + '</header>';
+
+  const bar = '<nav class="bd-bar" data-bd-bar aria-label="Case study sections">'
+    + '<button type="button" class="bd-bar-back" data-bd-back><span aria-hidden="true"><svg class="bd-arrow" viewBox="0 0 24 24" focusable="false"><path d="M21 12H5M12 5l-7 7 7 7"/></svg></span>'
+      + '<span class="bd-back-t" data-i18n="project.back">' + escapeAttr(T.t('project.back') || '') + '</span></button>'
+    + '<button type="button" class="bd-bar-menu" aria-expanded="false" aria-controls="bdMenu" data-bd-menu-btn><span data-bd-title>Problem</span><span aria-hidden="true">▾</span></button>'
+    + '<ul class="bd-menu" id="bdMenu">' + OC_SECTIONS.map((s) => '<li><a href="#bd-' + s[0] + '" data-bd-go="' + s[0] + '">' + s[1] + '</a></li>').join('') + '</ul>'
+    + '</nav>';
+
+  /* ---- problem, process, my part ---- */
+  const weeks = [['Wks 1–2', 'Understand', 'Brief, archetypes'], ['Wks 2–3', 'Research', 'Interviews, simulator'], ['Wks 3–4', 'Ideate', 'Sketches, how-might-we'],
+    ['Wks 5–6', 'Prototype', 'Figma flow'], ['Wks 7–8', 'Test', '5 remote sessions'], ['After', 'Redesign', 'End-of-shift recap']];
+  const mine = [
+    ['Came up with adaptive coaching', 'The core idea: coaching that adjusts to each operator.'],
+    ['Designed the home screen and menu', 'Including the icons operators already know.'],
+    ['Researched how products earn trust', 'The Building Trust and Coaching Inspiration boards.'],
+    ['Wrote operator questions', 'With my team, plus sketches, wireframes and a journey map.'],
+    ['Moderated usability tests', 'And took notes in the rest.'],
+    ['Redesigned the end of the shift', 'On my own, after the project.'],
+  ];
+  const felt = (who, h, p) => '<div class="oc-card"><p class="oc-k">' + who + '</p><h3>' + h + '</h3><p>' + p + '</p></div>';
+  const problem = ocSec('problem',
+    '<h2 class="bd-h is-big">The problem</h2>'
+    + '<p class="oc-big">Heavy equipment operators were ignoring the coaching on their machines, because they didn’t trust it.</p>'
+    + '<div class="oc-split"><div><p class="oc-p is-lead">Machine warnings went to their managers, and operators were written up with no context. To them, coaching was a tattletale.</p>'
+      + felt('New operators', 'They felt watched while still learning the machine.', 'Most learn on the job. Some were still guessing at icons after three hours of training.')
+      + felt('Veterans', 'They felt talked down to.', '<b>“Don’t tell me what to do,”</b> one veteran told us. They only use coaching when it makes the day easier.')
+    + '</div><div class="oc-asides"><div class="oc-panel"><p class="oc-k">The brief</p><p>Improve in-cab coaching for new operators and for veterans.</p></div>'
+      + '<div class="oc-panel is-ink"><p class="oc-k">What we found</p><p>Operators already had coaching, and avoided it. Better tips alone wouldn’t change that.</p></div></div></div>'
+    + '<div class="oc-hmw"><p>Problem statement</p><p>How might we coach operators of every experience level <mark>in a way they trust</mark>, without pulling their eyes off the work or reporting on&nbsp;them?</p></div>'
+    + '<div class="oc-block"><div class="oc-row"><h3 class="bd-h">Process</h3><span class="oc-note">Late September to early November</span></div>'
+      + '<ol class="oc-time">' + weeks.map((w) => '<li><span>' + w[0] + '</span><b>' + w[1] + '</b><p>' + w[2] + '</p></li>').join('') + '</ol></div>'
+    + '<div class="oc-block oc-side"><div><h3 class="oc-h">My part</h3><p class="oc-p">We were a team of three designers. These parts were mine.</p></div>'
+      + '<div class="oc-mine">' + mine.map((m) => ocPair(m[0], m[1], 'oc-pair')).join('') + '</div></div>');
+
+  /* ---- research ---- */
+  const methods = [
+    ['people', 'Expert interviews', 'Trainers and operators with up to 30 years in the cab.'],
+    ['screen', 'Simulator session', 'We ran the client’s operator simulator ourselves, on site.'],
+    ['columns', 'Competitive review', 'Existing displays, a rival coaching app and fleet tools.'],
+    ['path', 'Personas and journeys', '3 archetypes from the brief, 6 inclusive personas we wrote.'],
+  ];
+  const notes = [
+    ['Trust', 'is-guided', ['Warnings go to my manager, not me', 'Written up with no context', '“Don’t tell me what to do.”']],
+    ['Attention', 'is-supported', ['Tired within ten minutes in the simulator', 'Eyes stay outside, not on the screen', 'Engine, radio and alarms all day']],
+    ['Access', 'is-plum', ['Many sites ban phones', 'No signal for QR codes', 'Data costs money']],
+    ['Learning', 'is-independent', ['Still guessing icons after three hours of training', 'Years of wondering about a “red rabbit” icon', 'Novices learn on the job']],
+  ];
+  const quote = (t) => '<figure><blockquote>“' + t + '”</blockquote><figcaption>From my notes</figcaption></figure>';
+  const figures = (n, cls) => '<span class="oc-folk ' + cls + '" aria-hidden="true">' + Array.from({ length: n }, () => '<svg viewBox="0 0 26 40"><circle cx="13" cy="8" r="7"/><rect x="2" y="17" width="22" height="23" rx="8"/></svg>').join('') + '</span>';
+  const conditions = [
+    ['book', 'Low literacy', 'Some operators struggle with written instructions, so text can’t carry meaning alone.'],
+    ['sound', 'Overstimulation', 'Engines, radios, alarms and vibration, all day, in all five senses.'],
+    ['tired', 'Exhaustion', 'Shifts run 12 to 16 hours. Attention drops long before the shift ends.'],
+  ];
+  const research = ocSec('research',
+    ocHead('Research', 'We spent the first weeks with operators before sketching anything.')
+    + '<div class="oc-methods">' + methods.map((m) => '<div class="oc-card">' + ocIcon(OC_ICON[m[0]]) + '<h3>' + m[1] + '</h3><p>' + m[2] + '</p></div>').join('') + '</div>'
+    + '<div class="oc-block is-tight">' + ocSlot('Our FigJam research board, zoomed out', '21 / 8') + '</div>'
+    + '<figure class="oc-board"><div class="oc-row"><h3 class="oc-h">What operators told us</h3><span class="oc-note">Affinity map, redrawn from our FigJam board</span></div>'
+      + '<div class="oc-affinity">' + notes.map((n) => '<div class="' + n[1] + '"><h4>' + n[0] + '</h4><ul>' + n[2].map((t) => '<li>' + t + '</li>').join('') + '</ul></div>').join('') + '</div></figure>'
+    + '<div class="oc-block oc-two is-middle"><div><h3 class="oc-h">We tried the simulator ourselves</h3><p class="oc-p">On site, each of us ran the client’s operator simulator. Two things stuck with&nbsp;me.</p>'
+      + '<div class="oc-quotes">' + quote('I rarely looked at the screen unless I was trying to navigate to something.') + quote('It didn’t tell you what you could do better.') + '</div></div>'
+      + ocSlot('Simulator session photo', '4 / 3') + '</div>'
+    + '<figure class="oc-panel oc-fig"><div class="oc-row"><h3 class="oc-h">Operator journey map</h3><span class="oc-note">One shift, redrawn from our FigJam board</span></div>'
+      + '<div class="oc-scroll" tabindex="0">' + ocJourney() + '</div>'
+      + '<p>Mid-shift is the worst time for a lesson. The start and end of a shift are the calm moments, so that’s where coaching does most of its work.</p></figure>'
+    + '<div class="oc-block oc-two"><div><h3 class="oc-h">Who we designed for</h3><p class="oc-p">From first-week novices to 30-year veterans. Three conditions shaped every screen.</p>'
+      + '<div class="oc-who"><div class="is-guided">' + figures(3, 'is-red') + '<h4>3 archetypes, from the brief</h4><p>The Craftsman, the Soldier, the Quarterback</p></div>'
+      + '<div class="is-supported">' + figures(6, 'is-blue') + '<h4>6 inclusive personas, our own</h4><p>Color blindness, glare, hearing loss, noise, arthritis, a back injury</p></div></div></div>'
+      + '<table class="oc-needs"><tbody>' + conditions.map((c) => '<tr><td>' + ocIcon(OC_ICON[c[0]]) + '</td><th scope="row">' + c[1] + '</th><td>' + c[2] + '</td></tr>').join('') + '</tbody></table></div>'
+    + '<div class="oc-block oc-side"><h3 class="oc-h">The gap</h3><p class="oc-p is-lead">The client’s displays, a rival coaching app and fleet tools all had tips, scores and pop-ups. None of them adapted to the operator over time. That gap became adaptive coaching.</p></div>');
+
+  /* ---- findings ---- */
+  const found = [
+    ['people', 'Expert interviews', 'Trust is the product.', 'Warnings get tracked, and operators get in trouble without context. Field operators don’t want coaching. Management does.', 'Lead with what went well. Say plainly what’s shared.'],
+    ['screen', 'Simulator session', 'Operators glance. They don’t read.', 'In the simulator we barely looked at the screen. In real cabs it’s twelve-hour days, overstimulating in all five senses.', 'Camera and gauges stay in view. Nothing has to be read.'],
+    ['people', 'Expert interviews', 'Train first, coach later.', 'Trainers want operators moving material fast. Mid-task, operators need to be producing.', 'Most coaching at the start and end of a shift. Mid-task, only what the operator’s stage needs.'],
+    ['people', 'Expert interviews', 'Everything has to live in the cab.', 'Many sites ban phones. Data costs money, some carry flip phones, and QR codes fail without signal.', 'No phone, no app, no link. The display does it all.'],
+    ['path', 'Interviews and personas', 'One size fits no one.', 'A Rookie wants every step. A Veteran wants to be left alone. Our personas added glare, noise and color blindness.', 'The operator decides how much coaching they see.'],
+  ];
+  const learned = ocSec('learned',
+    '<h2 class="bd-h is-big">What we learned</h2><p class="bd-intro">Five findings, where each came from, and the rule it gave every screen.</p>'
+    + '<ol class="oc-found">' + found.map((f) => '<li><div><span class="oc-src">' + ocIcon(OC_ICON[f[0]]) + f[1] + '</span><h3>' + f[2] + '</h3><p>' + f[3] + '</p></div>'
+      + '<div class="oc-panel is-ink"><p class="oc-k">So every screen</p><p>' + f[4] + '</p></div></li>').join('') + '</ol>');
+
+  /* ---- adaptive coaching ---- */
+  const li = (b, t) => '<li><b>' + b + '</b> ' + t + '</li>';
+  const arrow = ocIcon(OC_ICON.next, 'oc-arrow');
+  const dial = (h, p) => '<div class="oc-dial"><h5>' + h + '</h5><p>' + p + '</p></div>';
+  const rules = [
+    ['Safety alerts come first.', 'Coaching never covers the machine’s own alerts or talks over them.'],
+    ['The operator’s choice wins.', 'Turn coaching up, down or off at any time. It beats the score.'],
+    ['Asking never costs points.', 'Tapping Help or Show me is learning, not failing.'],
+    ['Say the fix, not the fault.', '“Stop at the line” beats “Bucket overfilled.”'],
+  ];
+  const moments = [['Start of shift', 'Before the machine moves'], ['Working', 'Machine moving'], ['Calm moment', 'Parked, idling, waiting on a truck'], ['Something’s off', 'Outside the target'], ['End of shift', 'Engine off'], ['Any time', 'Operator asks']];
+  /* [stage, filled bars, who, [shade, words] x 6] */
+  const SHADE = { 3: 'is-lot', 2: 'is-some', 1: 'is-little', 0: 'is-none', h: 'is-there' };
+  const plan = [
+    ['Guided', 3, 'New hires, or anyone new to a skill or machine', [[3, 'A short brief, read aloud. Today’s one focus. The walk-around, step by step.'], [2, 'Assist tools on screen by default, like the bucket fill line. A label on every icon.'], [3, 'One glance hint with a Show me example. Up to 4 an hour.'], [3, 'A soft chime, then the fix, spoken: “Stop at the line next pass.”'], [3, 'A win first. Then one tip with a short example.'], ['h', 'Help, Show me, read aloud.']]],
+    ['Supported', 2, 'The score has climbed for a while', [[1, 'One focus line, from the weakest trend.'], [1, 'When an area dips, its shortcut slides into the bar.'], [1, 'A glance hint, only if a trend calls for it. 1 an hour.'], [2, 'A glance hint at the next calm moment. A chime only if it repeats.'], [2, 'Scores and change. One tip, only if a trend shows.'], ['h', 'Help, Show me, read aloud.']]],
+    ['Independent', 1, 'They’ve proven it, or they chose it', [[1, 'One line: scores since last shift, and the crew goal.'], [0, 'Nothing. Their layout, their shortcuts.'], [0, 'Nothing.'], [1, 'Safety only.'], [1, 'Scores and change. No tips unless they ask.'], ['h', 'Help, Show me, read aloud.']]],
+  ];
+  const matrix = '<div class="oc-scroll" tabindex="0"><table class="oc-matrix"><thead><tr><td></td>' + moments.map((m) => '<th scope="col"><b>' + m[0] + '</b><span>' + m[1] + '</span></th>').join('') + '</tr></thead><tbody>'
+    + plan.map((p) => '<tr><th scope="row">' + ocStage(p[0]) + '<span class="oc-bars" aria-hidden="true">' + [1, 2, 3].map((n) => '<i' + (n <= p[1] ? ' class="is-on"' : '') + '></i>').join('') + '</span><small>' + p[2] + '</small></th>'
+      + p[3].map((c) => '<td class="' + SHADE[c[0]] + '">' + c[1] + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  const key = [['is-lot', 'A lot'], ['is-some', 'Some'], ['is-little', 'A little'], ['is-none', 'Nothing'], ['is-there', 'Always there, never pushed']];
+  const ladder = [
+    ['Save it', 'The default', 'Logged for the end-of-shift recap or tomorrow’s brief. Most problems never go past this step.', 'None', 'Everyone'],
+    ['Shortcut', 'Nothing to read', 'The right tool slides into the shortcut bar, with a dot. Helpful without being buggy.', 'None', 'Guided and Supported'],
+    ['Glance hint', 'At a calm moment', 'One line in a fixed coaching lane, below the camera. It fades after 8 seconds and shows up again in the end-of-shift recap.', 'Under a second', 'Guided and Supported'],
+    ['Chime and voice', 'Eyes stay on the work', 'A soft two-note chime that sounds nothing like a machine alarm. With read-aloud on, it says the fix in six words or fewer.', 'None', 'Guided. Supported only if the problem repeats.'],
+    ['Banner', 'Last resort', 'A strip across the top edge. It never covers cameras or gauges, and clears itself after 6 seconds or as soon as it’s fixed. No tap needed.', 'About 1 second', 'Safety, at any stage, only when the machine has no alert of its own'],
+  ];
+  const research3 = [
+    ['Expertise reversal', 'Kalyuga and colleagues, 2003', 'Help that teaches a beginner can slow down someone who already knows the job.', 'So help fades as each skill improves.'],
+    ['The guidance hypothesis', 'Salmoni, Schmidt and Walter, 1984', 'Feedback that comes too often can turn into a crutch. Later studies are mixed.', 'So nudges are few, and get fewer over time.'],
+    ['Interruption research', 'Iqbal and Bailey', 'Interruptions cost less when they land at a natural break in the task.', 'So mid-shift coaching waits for a calm moment.'],
+  ];
+  const trusted = [['Duolingo', 'Corrects and encourages in the same moment.'], ['Tesla', 'Shows what the car sees, so the driver knows why it acts.'], ['Messaging apps', 'Mute the loud alerts, keep quiet signals like badges.'], ['Learning apps', 'Streaks and recaps make improvement visible.']];
+  const points = [
+    ['A cycle inside its target', '+1', 'Up to +10 a shift. Clean work is the main signal.'],
+    ['Fixed it right after a nudge', '+2', 'The coaching worked.'],
+    ['Tapped Help or Show me', '0', 'Asking is never a mark against you.'],
+    ['Needed a nudge', '−1', '', true],
+    ['Same nudge again, same shift', '−3', 'It didn’t land. One step louder next time.', true],
+    ['A safety event', '−15', 'And one step more help, starting next shift.', true],
+    ['14 or more days away', '→ 50', 'Each skill drifts a point a day toward the middle. Skills fade, so does certainty.'],
+  ];
+  const moment = (n, shift, t) => '<li><i>' + n + '</i><p><b>Shift ' + shift + '.</b> ' + t + '</p></li>';
+  const logic = '<details class="oc-logic"><summary><span><b>See the decision logic</b><small>How the score works, and how coaching decides when to step in</small></span>' + ocIcon(OC_ICON.down) + '</summary>'
+    + '<div class="oc-logic-in"><h4 class="oc-h">How the score works</h4><p class="oc-p">Each skill keeps a running score from 0 to 100. Clean work adds points, needing help costs a little, and asking for help costs nothing.</p>'
+    + '<div class="oc-block is-tight oc-two is-score"><div><h4 class="oc-h is-s">How points are earned</h4><div class="oc-scroll" tabindex="0"><table class="oc-table"><thead><tr><th scope="col">What happened</th><th scope="col">Points</th><th scope="col">Why</th></tr></thead><tbody>'
+      + points.map((p) => '<tr><th scope="row">' + p[0] + '</th><td class="oc-num' + (p[3] ? ' is-down' : '') + '">' + p[1] + '</td><td>' + p[2] + '</td></tr>').join('') + '</tbody></table></div></div>'
+    + '<div class="oc-when"><h4 class="oc-h is-s">When the stage changes</h4><div class="oc-scale">' + [['Guided', '0 to 39'], ['Supported', '40 to 74'], ['Independent', '75 and up']].map((s) => '<span class="' + OC_STAGE[s[0]] + '">' + s[0] + '<small>' + s[1] + '</small></span>').join('') + '</div>'
+      + '<div class="oc-pairs"><div class="oc-card"><h5>Less help takes time</h5><p>5 shifts in a row, at least 5 points past the line.</p></div><div class="oc-card"><h5>More help comes right away</h5><p>2 shifts under the line, or any safety event.</p></div></div>'
+      + '<p>So one good day can’t take help away, and one bad day can bring it back.</p></div></div>'
+    + '<figure class="oc-panel oc-fig"><div class="oc-row"><h4 class="oc-h is-s">One skill, 24 shifts: loading trucks</h4><div class="oc-legend"><span><i aria-hidden="true"></i>Line plus 5</span><span class="oc-dashed">Illustrative data</span></div></div>'
+      + '<div class="oc-scroll" tabindex="0"><div class="oc-chart-wrap">' + ocChart() + '<p class="oc-axis-name">Shift</p><div class="oc-spans"><span class="is-guided">Guided</span><span class="is-supported">Supported</span><span class="is-independent"></span><span class="is-supported">Supported</span></div></div></div>'
+      + '<ol class="oc-moments">' + moment(1, 11, 'Fifth shift in a row past 45. Help steps down to Supported.') + moment(2, 19, 'Fifth shift past 80. Independent: nothing mid-shift for this skill.') + moment(3, 20, 'An overloaded truck. −15, and Supported again from the next shift. It has to earn its way back down.') + '</ol></figure>'
+    + '<h4 class="oc-h oc-block">When does coaching step in mid-shift?</h4><p class="oc-p">What happens each time something goes wrong during the shift. Most paths end with coaching staying quiet.</p>'
+    + '<div class="oc-scroll oc-flow-box" tabindex="0">' + ocFlow() + '</div>'
+    + '<div class="oc-pairs is-wide"><div class="oc-card"><h5>How far off is too far</h5><p>Each stage allows a different margin before coaching reacts. The newer the operator, the smaller the margin.</p>'
+      + '<ul class="oc-margins">' + [['Guided', 25], ['Supported', 55], ['Independent', 90]].map((m) => '<li>' + ocStage(m[0]) + '<i style="width:' + m[1] + '%" aria-hidden="true"></i></li>').join('') + '</ul></div>'
+      + '<div class="oc-card"><h5>What counts as a calm moment</h5><p>The machine already knows: it’s parked, it’s been idle for 20 seconds, or the bucket is down while a truck pulls in. Research on interruptions shows they cost less at natural breaks like these.</p></div></div>'
+    + '<p class="oc-note is-foot">Every number here is a proposal to pilot, not a tested value.</p></div></details>';
+  const coaching = ocSec('coaching',
+    ocHead('Adaptive coaching', 'My idea, and the answer to those findings: the most help when an operator is new or struggling, then less and less as each skill improves.')
+    + '<div class="oc-block"><div class="oc-row"><h3 class="oc-h">How it works</h3><span class="oc-dashed">Concept · the tested prototype had one Coaching switch</span></div>'
+      + '<p class="oc-p">It reads what the machine and the operator do, keeps a score for every skill, and turns that score into when, how loud and how much it helps.</p></div>'
+    + '<div class="oc-how"><div class="oc-card"><h4>It reads</h4><ul>' + li('The machine’s own sensors.', 'Bucket fill, swing angle, cycle time, payload, idle time.') + li('Safety events.', 'Seat belt, near misses, zone breaches, overloads.') + li('What the operator does.', 'Help taps, examples opened, mutes, their settings.') + li('Time.', 'Shifts on this machine, and days since the last one.') + '</ul></div>' + arrow
+      + '<div class="oc-card"><h4>It decides</h4><p><b>Every skill keeps its own score, 0 to 100.</b> Digging, loading, swing, grading, walk-around, safety checks.</p>'
+        + '<div class="oc-scale is-small"><span class="is-guided">Guided</span><span class="is-supported">Supported</span><span class="is-independent">Independent</span></div>'
+        + '<div class="oc-ticks" aria-hidden="true"><span>0</span><span style="left:40%">40</span><span style="left:75%">75</span><span>100</span></div>'
+        + '<p><b>The score sets the stage for that skill.</b> It takes a streak to get less help, and one safety event to get more.</p><p>So a veteran on a new machine is Independent at digging and Guided on the new screen.</p></div>' + arrow
+      + '<div class="oc-card"><h4>It helps, on three dials</h4>' + dial('When', 'Before the shift beats during it. Mid-shift help waits for a calm moment: parked, idling or waiting on a truck.') + dial('How loud', 'The quietest way that works: saved for later, a shortcut, a glance hint, a chime, and a banner only as a last resort.') + dial('How much', 'The stage sets the limit. Guided: up to 4 nudges an hour. Supported: 1. Independent: safety only.') + '</div></div>'
+    + '<div class="oc-panel is-ink oc-rules"><h4>Four rules it never breaks</h4><div>' + rules.map((r) => '<div><h5>' + r[0] + '</h5><p>' + r[1] + '</p></div>').join('') + '</div></div>'
+    + '<div class="oc-block oc-start">' + ocSlot('Check-in screen with last shift’s scores and a note on coaching', '16 / 10', 'replace with a clean export')
+      + '<div><span class="bd-label">Start of shift</span><h3 class="oc-h">Most coaching happens before the machine moves</h3><p class="oc-p">A lesson I heard a lot growing up: advice is best given before it’s needed. So the check-in screen sets one focus for the shift, and coaching rarely has to interrupt the work later.</p></div></div>'
+    + '<div class="oc-block"><h3 class="oc-h">Three stages, the whole shift</h3><p class="oc-p">Guided helps before, during and after the shift, so a brand-new operator is never alone. Supported helps a little, mostly before and after. Independent checks in at the start and end to keep them on track, and steps in mid-shift only for safety.</p>'
+      + matrix + '<ul class="oc-key"><li><b>Shade = how much coaching asks of the operator</b></li>' + key.map((k) => '<li><i class="' + k[0] + '" aria-hidden="true"></i>' + k[1] + '</li>').join('') + '</ul>'
+      + '<p class="oc-p"><b>Stages are per skill, not per person.</b> A 20-year veteran on a new machine can be Independent at digging and Guided on the one screen that’s new.</p></div>'
+    + '<div class="oc-block"><h3 class="oc-h">How coaching gets an operator’s attention</h3><p class="oc-p">We didn’t want operators looking at the screen, so pop-ups were out as the default. Coaching starts at 0 and uses the quietest step that works. It only gets louder if the same problem keeps coming back.</p>'
+      + '<ol class="oc-ladder" start="0">' + ladder.map((s, i) => '<li><span class="oc-step' + (i === 4 ? ' is-last' : '') + '" aria-hidden="true">' + i + '</span>' + ocMini(i)
+        + '<div class="oc-ladder-w"><h4>' + s[0] + ' <small>' + s[1] + '</small></h4><p>' + s[2] + '</p></div>'
+        + '<p class="oc-fact"><span>Eyes off the work</span><b>' + s[3] + '</b></p><p class="oc-fact is-who"><span>Who gets it</span>' + s[4] + '</p></li>').join('') + '</ol>'
+      + '<p class="oc-p">The machine’s own alarms aren’t on this list. Coaching never sounds during one. Read aloud is an option for steps 2 and 3.</p></div>'
+    + '<div class="oc-block"><h3 class="oc-h">Why it works this way</h3><p class="oc-p">Three findings from learning research shaped how much coaching says, and when.</p>'
+      + '<div class="oc-why">' + research3.map((r) => '<div class="oc-panel"><p class="oc-k"><b>' + r[0] + '</b> · ' + r[1] + '</p><p>' + r[2] + '</p><p class="oc-so">' + r[3] + '</p></div>').join('') + '</div>'
+      + '<h4 class="oc-h is-s oc-also">And from products people already trust</h4><div class="oc-trusted">' + trusted.map((t) => ocPair(t[0], t[1], 'oc-pair')).join('') + '</div></div>'
+    + logic);
+
+  /* ---- the design ---- */
+  const note = (h, p) => ocPair(h, p, 'oc-pair is-big');
+  const screenHead = (h) => '<span class="bd-label is-mine">My screen</span><h3 class="oc-h is-l">' + h + '</h3>';
+  const shot = (text, ratio) => ocSlot(text, ratio, 'replace with a clean export');
+  const design = ocSec('design',
+    ocHead('The design', 'The screens I designed, plus a few from my teammates. Coaching does most of its work at the start and end of the shift.')
+    + '<div class="oc-block oc-sketch"><div><h3 class="oc-h">Sketches and wireframes</h3><p class="oc-p">Where adaptive coaching started, before any screen was in color.</p></div>' + ocSlot('Sketches and wireframes', '16 / 9') + '</div>'
+    + '<div class="oc-block">' + screenHead('Home') + shot('Home screen with shortcuts on the left, the camera view in the middle and gauges on the right', '16 / 9')
+      + '<div class="oc-notes">' + note('Shortcuts they pick', 'A Rookie keeps Coaching one tap away. A Veteran leaves it off.') + note('The camera stays biggest', 'Operators look outside. Nothing covers the view.') + note('Gauges always pinned', 'Gear, speed and fluids stay on every screen.') + note('Labels under every icon', 'Added after testing, when people guessed at icons.') + '</div></div>'
+    + '<div class="oc-block">' + screenHead('Menu and coaching settings') + '<div class="oc-menu">' + shot('The menu, and the coaching settings panel', '4 / 3')
+      + '<div>' + note('Slides over one side', 'The camera never disappears behind the menu.') + note('Icons operators know', 'I matched each one to what they already see on their machines.') + note('Coaching is one switch', 'Kept apart from the accessibility settings: visual cues, audio tones, text to speech and do not disturb.') + '</div></div></div>'
+    + '<div class="oc-block"><h3 class="oc-h">Other screens</h3><div class="oc-two is-screens"><figure>' + shot('Log in', '16 / 10') + '<figcaption><b>Log in.</b> A four-digit keypad sized for gloves.</figcaption></figure>'
+      + '<figure>' + ocSlot('Log out screen', '16 / 10') + '<figcaption><b>Log out.</b> [One line about this screen.]</figcaption></figure></div></div>');
+
+  /* ---- testing ---- */
+  const how = [['How we tested', 'Remote sessions, one operator at a time, thinking out loud'], ['Who', '5 operators, from 6 months to over 20 years in the cab'], ['What they did', '10 tasks, in the order of a real shift'], ['What came out of it', '7 findings. We fixed 6.']];
+  const WHO = { team: ['is-team', 'Team fix'], mine: ['is-mine', 'My redesign'], open: ['is-open', 'Still open'] };
+  const saw = [
+    ['Too much text', '“A lot of verbiage.” Most said they’d skip a paragraph.', 'Plainer, shorter copy', 'team'],
+    ['Hidden taps', 'Nobody realized the score rings were tappable.', 'Rings that read as tappable', 'team'],
+    ['Icons still misread', 'People guessed at shortcut and camera icons.', 'Labels under every icon', 'team'],
+    ['Checkboxes looked tappable', 'People tried to tick maintenance items themselves.', 'Checkboxes that don’t look tappable', 'team'],
+    ['Where does +5 come from?', 'Scores read as lifetime totals.', 'Change since last shift, and why', 'mine'],
+    ['Nobody reaches Log Out', 'Operators turn the key and leave.', 'Recap opens when the engine turns off', 'mine'],
+    ['Nobody dragged', 'Adding a shortcut needed drag-and-drop. People tapped.', 'Not fixed yet', 'open'],
+  ];
+  const testing = ocSec('testing',
+    ocHead('Testing', 'We tested the full prototype with five operators who had never seen it. Each one worked through a whole shift, from logging in to heading home, and talked us through what they were thinking.')
+    + '<div class="oc-block is-tight oc-panel"><dl class="oc-method">' + how.map((h) => '<div><dt>' + h[0] + '</dt><dd>' + h[1] + '</dd></div>').join('') + '</dl><p>I moderated sessions and took notes in the rest.</p></div>'
+    + '<div class="oc-scroll" tabindex="0"><table class="oc-table is-findings"><thead><tr><th scope="col">What we saw</th><th scope="col">Evidence</th><th scope="col">What changed</th><th scope="col">Who</th></tr></thead><tbody>'
+      + saw.map((s) => '<tr><th scope="row">' + s[0] + '</th><td>' + s[1] + '</td><td><b>' + s[2] + '</b></td><td><span class="oc-who-tag ' + WHO[s[3]][0] + '">' + WHO[s[3]][1] + '</span></td></tr>').join('') + '</tbody></table></div>'
+    + '<div class="oc-panel is-ink oc-biggest"><p>The biggest finding</p><div><p>Operators end a shift by turning the key. Our recap sat behind a Log Out button nobody would&nbsp;press.</p><p>A 21-year veteran asked why he couldn’t just turn the key off. The screens worked. The flow didn’t.</p></div></div>'
+    + '<div class="oc-two is-screens oc-compare"><div><span class="bd-label">Before testing</span>' + ocSlot('Home screen before testing', '16 / 10') + '</div><div><span class="bd-label is-mine">After testing</span>' + ocSlot('Home screen after testing, with labels', '16 / 10') + '</div></div>');
+
+  /* ---- the redesign ---- */
+  const fixes = [
+    ['Operators turn the key. Nobody reaches Log Out.', 'The recap opens on end-of-shift and fills the engine cool-down.'],
+    ['“Where does +5 come from?”', 'Each score shows change since last shift, and why.'],
+    ['Nobody realized the scores were tappable.', 'Every score is a full-width button with a big arrow.'],
+    ['“A lot of verbiage.”', 'One tip, two lines.'],
+  ];
+  const redesign = ocSec('redesign',
+    ocHead('Redesign: the end-of-shift recap', 'It started as one sticky note of mine after testing: “progress bar for delayed shutdown.” After the project, I redesigned the end of the shift around how operators actually leave the cab.')
+    + '<div class="oc-block is-tight oc-two is-screens"><div><span class="bd-label">Tested</span>' + shot('Tested end-of-shift screen', '16 / 10') + '</div>'
+      + '<div><span class="bd-label is-mine">Post-project concept</span><div class="oc-ph">' + ocFlag('redrawn here, swap in your Figma export') + ocRecap() + '</div></div></div>'
+    + '<table class="oc-table is-fixes"><thead><tr><th scope="col">Problem in testing</th><th scope="col">Fix in the redesign</th></tr></thead><tbody>' + fixes.map((f) => '<tr><td>' + f[0] + '</td><td><b>' + f[1] + '</b></td></tr>').join('') + '</tbody></table>'
+    + '<div class="oc-shows"><div><h4>Coaching shows its work</h4><p>Operators can open “How coaching works” at any time. It’s not a tattletale. It’s there to move them in the right direction, and it says so.</p></div>'
+      + '<div>' + ocPair('Why this tip', 'Every tip says what it’s about and why it showed up today.', 'oc-pair') + ocPair('What’s shared', 'What stays in the cab, and what the machine already reports to managers. Nothing is hidden.', 'oc-pair') + ocPair('Asking is safe', 'Tapping Help or Show me never counts against anyone.', 'oc-pair') + '</div></div>');
+
+  /* ---- looking back ---- */
+  const back = [['Keep', 'Starting with operators. Every rule we designed came from them.'], ['Change', 'Map the whole shift before designing screens. We’d have caught the end-of-shift gap before testing did.'], ['Next', 'Test in a real cab with glare and gloves, and pilot the three coaching stages with new hires.']];
+  const reflection = ocSec('reflection',
+    '<h2 class="bd-h is-big">Looking back</h2><div class="oc-back">' + back.map((b) => '<div><p>' + b[0] + '</p><p>' + b[1] + '</p></div>').join('') + '</div>'
+    + '<div class="oc-block"><div class="oc-side"><h3 class="oc-h is-l">The challenge day</h3><p class="oc-p is-lead">Eight weeks ended on site, presenting to the client’s UX team. Our research won the Outstanding User Research Award. I learned how much good research shapes a design, and the three of us had a great time doing&nbsp;it.</p></div>'
+      + '<div class="oc-two is-screens">' + ocSlot('Challenge day photo', '4 / 3') + ocSlot('Team photo (no logos)', '4 / 3') + '</div></div>');
+
+  projectCase.innerHTML = '<div class="bd oc" lang="en">'
+    + opening + bar
+    + '<div class="bd-flow">' + problem + research + learned + coaching + design + testing + redesign + reflection + '</div>'
+    + '<div class="cs-foot">'
+      + '<p class="cs-disclaimer">A student project at Bradley University for a Fortune 500 heavy equipment manufacturer. Branding has been removed for confidentiality.</p>'
+      + nextProjectLink(data.id)
+    + '</div></div>';
+
+  ocVideoInit();
+  bdObserve();
+  bdUpdate();
+}
+
+/* the chapter row follows the video and jumps it; reduced motion never autoplays */
+function ocVideoInit() {
+  const video = projectCase.querySelector('[data-oc-video]');
+  const tabs = [...projectCase.querySelectorAll('[data-oc-at]')];
+  const mark = (at) => tabs.forEach((t, i) => {
+    if (i === at) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+  });
+  tabs.forEach((t, i) => t.addEventListener('click', () => {
+    if (video) video.currentTime = OC_CHAPTERS[i][1];
+    mark(i);
+  }));
+  if (!video) return;
+  video.addEventListener('timeupdate', () => {
+    mark(OC_CHAPTERS.reduce((at, c, i) => (video.currentTime >= c[1] ? i : at), 0));
+  });
+  if (!prefersReducedMotion) video.play().catch(() => {});
+}
+
 /* ---- phones: the full page, at a readable size, opened where you tapped --- */
 function bdOpenPage(at) {
   const full = projectCase.querySelector('.bd-side img[data-full*="redesign-full"]');
@@ -2049,8 +2482,10 @@ function bdUpdate() {
   secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) at = i; });
   // the last section is short: at the very bottom it can never reach the line
   if (projectOverlay.scrollTop + projectOverlay.clientHeight >= projectOverlay.scrollHeight - 2) at = secs.length - 1;
-  const [id, title] = BD_SECTIONS[at];
-  bar.querySelector('[data-bd-title]').textContent = title;
+  if (!secs[at]) return;
+  const id = secs[at].id.slice(3);   // the section id less its bd- prefix
+  const link = bar.querySelector('[data-bd-go="' + id + '"]');
+  if (link) bar.querySelector('[data-bd-title]').textContent = link.textContent;
   bar.querySelectorAll('.bd-menu a').forEach((a) => {
     if (a.dataset.bdGo === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
   });
@@ -2082,7 +2517,7 @@ function bdGo(id) {
   const el = projectCase.querySelector('#bd-' + id);
   if (!el) return;
   // to the title: where two columns are centred it sits well below the section's top
-  el.querySelector('h3').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+  el.querySelector('h2, h3').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
   el.focus({ preventScroll: true });
 }
 
