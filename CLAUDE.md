@@ -5069,3 +5069,14 @@ hover changes the fill). The quote has no rule beside it: its first sentence is
 bold in `--paper` and the rest `--muted-ink`. Below 801 the phone layout stays.
 
 **Sandcastles photo order (2026-12-31, Jack):** in the right-hand stack the stage photo is on top and the bookmark is at the bottom. Older notes that say otherwise are history. Alt strings 2 and 3 follow that order.
+
+## The Bradley page on a phone (2026-12-31)
+
+Under 768px the page has its own layout (the block before DISPLAY WEIGHT in
+styles.css). `.bd-m` is markup for phones only, `.bd-d` is what it replaces, so
+**a wording change to the facts, school cards, wireframe captions or "What
+changed" may need making twice**. Section by section: images are edge to edge,
+"Everything you'll need" is captioned "Benefits" and shares one picture with
+the quote, and a tap opens the whole page 1000px wide at that section
+(`bdOpenPage`). Phone-only copies of pictures carry no `full`, or they would
+join the lightbox run. 15 people tested it: 15, 13 and 15 picked the redesign.
