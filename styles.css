@@ -7541,7 +7541,7 @@ html { font-synthesis: none; }
 
   .pm-row {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    min-height: 60px; border-top: 1px solid var(--line);
+    min-height: 60px;
   }
   .pm-row-first { margin-top: 26px; }
   .pm-label { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--muted); }
