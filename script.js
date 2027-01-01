@@ -669,8 +669,8 @@ const projectData = {
   },
 
   'operator-coaching': {
-    bg: '#4a5a78',
-    thumb: { src: '/assets/projects/operator-coaching/thumb.jpg?v=44807931', w: 1400, h: 1050, altIndex: 1, small: '/assets/projects/operator-coaching/thumb-800.jpg?v=ce51d0f5' },
+    bg: '#2F7F86',
+    thumb: { src: '/assets/projects/operator-coaching/thumb.jpg?v=7d539967', w: 1400, h: 1050, altIndex: 1, small: '/assets/projects/operator-coaching/thumb-800.jpg?v=fe347706' },
     category: 'UX/UI',
     skills: ['skill.user-research', 'skill.usability-testing', 'skill.interaction-design'],
     title: 'OPERATOR COACHING INTERFACE',
@@ -680,7 +680,7 @@ const projectData = {
     role: 'UX Research & Design',
     // Jack's case study, built by renderOperatorStudy (SECTION 06)
     layout: 'case',
-    hero: { src: '/assets/projects/operator-coaching/thumb.jpg?v=44807931', w: 1400, h: 1050 },
+    hero: { src: '/assets/projects/operator-coaching/thumb.jpg?v=7d539967', w: 1400, h: 1050 },
     caseStudy: { operator: true },
     detailImages: []
   },
