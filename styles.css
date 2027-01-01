@@ -7688,7 +7688,10 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .oc-rules p { margin-top: 6px; font-size: 0.9375rem; line-height: 1.5; color: var(--muted-ink); }
 .oc-start { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; align-items: center; }
 .oc-start h3 { margin-top: 12px; }
-.oc .oc-matrix { min-width: 1000px; margin-top: 32px; border-collapse: separate; border-spacing: 8px; table-layout: fixed; width: calc(100% + 16px); margin-inline: -8px; }
+/* the 8px spacing is pulled out on the wrapper: a negative margin on the table
+   itself left it 8px wider than its scroll box */
+.oc .oc-scroll:has(.oc-matrix) { max-width: none; margin-inline: -8px; }
+.oc .oc-matrix { min-width: 820px; margin-top: 32px; border-collapse: separate; border-spacing: 8px; table-layout: fixed; width: 100%; }
 .oc-matrix thead td { width: 200px; }
 .oc-matrix thead th { background: var(--ink); color: var(--paper); padding: 10px 12px; vertical-align: top; }
 .oc-matrix thead b { display: block; font-size: 1rem; }
