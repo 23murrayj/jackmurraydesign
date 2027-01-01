@@ -7565,7 +7565,7 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .oc.bd .cs-tags { margin-top: 0; gap: 8px; }
 .oc.bd .cs-tags .cs-tag, .oc.bd .cs-tags .project-cat { padding: 0 11px; }
 .oc-device { position: relative; background: var(--ink); border-radius: 22px; padding: 16px; box-shadow: 6px 6px 0 color-mix(in srgb, var(--black) 18%, transparent); }
-.oc-video { display: block; width: 100%; aspect-ratio: 1280 / 800; border-radius: 6px; background: color-mix(in srgb, var(--paper) 10%, var(--ink)); }
+.oc-video { display: block; width: 100%; aspect-ratio: 1600 / 998; border-radius: 6px; background: color-mix(in srgb, var(--paper) 10%, var(--ink)); }
 .oc-video.is-empty { display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; text-align: center; padding: 0 24px; color: var(--muted-ink); font-size: 0.9375rem; }
 .oc-play { width: 84px; height: 84px; border-radius: 50%; background: var(--paper); position: relative; }
 .oc-play::after { content: ''; position: absolute; left: 34px; top: 28px; border-left: 22px solid var(--ink); border-block: 14px solid transparent; }

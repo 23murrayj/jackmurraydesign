@@ -1933,10 +1933,11 @@ function renderBradleyStudy(data) {
    Anything with an ocFlag() on it is a stand-in until Jack sends the file.
    ------------------------------------------------------------------------ */
 
-/* THE WALKTHROUGH. Put the file path in src (and a poster) when it is cut. */
-const OC_VIDEO = { src: '', poster: '' };
-/* CHAPTER START TIMES IN SECONDS. PLACEHOLDER VALUES: set them to the cut. */
-const OC_CHAPTERS = [['Log in', 0], ['Check in', 10], ['Work', 22], ['End of shift', 40]];
+/* THE WALKTHROUGH, log in to end of shift. 43 seconds, 1600 x 998. */
+const OC_VIDEO = { src: '/assets/projects/operator-coaching/walkthrough.mp4?v=c1b90a5c', poster: '/assets/projects/operator-coaching/walkthrough-poster.webp?v=e89a69c7' };
+/* CHAPTER START TIMES IN SECONDS, read off the cut: the welcome screen, the
+   dashboard, then the end-of-shift summary. Re-read them if it is re-cut. */
+const OC_CHAPTERS = [['Log in', 0], ['Check in', 5], ['Work', 10], ['End of shift', 36]];
 
 const OC_SECTIONS = [
   ['problem', 'Problem'], ['research', 'Research'], ['learned', 'Findings'], ['coaching', 'Coaching'],

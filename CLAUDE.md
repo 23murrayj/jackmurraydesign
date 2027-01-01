@@ -5085,13 +5085,14 @@ languages still say the old award name in `proj.operator-coaching.body`.
 I redesigned the whole thing to be okay"). The rest of the NDA rule stands:
 never name the client, city, brand or products, or use their colours.
 
-Stand-ins carry an `ocFlag()` label until the real file arrives. The video and
-chapter times are `OC_VIDEO` and `OC_CHAPTERS` (placeholder values).
+Stand-ins carry an `ocFlag()` label until the real file arrives. The
+walkthrough is in (`OC_VIDEO`, 43s, 1600 x 998); `OC_CHAPTERS` are read off that
+cut, so a re-cut means re-reading them.
 
 His exports are in (2027-01-01), listed in `OC_PIC`: crops and resizes only,
 under neutral file names with metadata stripped (two originals carried the
-client’s name in their file names). Still stand-ins: the FigJam board,
-the video and the log out caption.
+client’s name in their file names). Still stand-ins: the FigJam board
+and the log out caption.
 
 **Sandcastles photo order (2026-12-31, Jack):** in the right-hand stack the stage photo is on top and the bookmark is at the bottom. Older notes that say otherwise are history. Alt strings 2 and 3 follow that order.
 
