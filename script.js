@@ -1983,6 +1983,8 @@ const OC_PIC = {
     alt: 'Tested performance summary with coaching advice, three score rings, score history, a map and a Log Out button' },
   recap: { src: '/assets/projects/operator-coaching/shift-recap-concept.jpg?v=f670d8ce', w: 2400, h: 1500,
     alt: 'Redesigned end-of-shift recap with maintenance 100, safety 82, productivity 62, a next shift tip and the engine cooling down' },
+  simulator: { src: '/assets/projects/operator-coaching/simulator.jpg?v=e846b483', w: 1600, h: 1200,
+    alt: 'A designer at an excavator simulator with three screens, tapping its touchscreen' },
   working: { src: '/assets/projects/operator-coaching/team-working.jpg?v=9881448b', w: 2000, h: 1624,
     alt: 'Three designers working on laptops around a conference table' },
   team: { src: '/assets/projects/operator-coaching/team-portrait.jpg?v=73ee54b5', w: 1200, h: 1600,
@@ -2162,7 +2164,7 @@ function renderOperatorStudy(data) {
       + '<div class="oc-affinity">' + notes.map((n) => '<div class="' + n[1] + '"><h4>' + n[0] + '</h4><ul>' + n[2].map((t) => '<li>' + t + '</li>').join('') + '</ul></div>').join('') + '</div></figure>'
     + '<div class="oc-block oc-two is-middle"><div><h3 class="oc-h">We tried the simulator ourselves</h3><p class="oc-p">On site, each of us ran the client’s operator simulator. Two things stuck with&nbsp;me.</p>'
       + '<div class="oc-quotes">' + quote('I rarely looked at the screen unless I was trying to navigate to something.') + quote('It didn’t tell you what you could do better.') + '</div></div>'
-      + ocSlot('Simulator session photo', '4 / 3') + '</div>'
+      + ocPic(OC_PIC.simulator) + '</div>'
     + '<figure class="oc-panel oc-fig"><div class="oc-row"><h3 class="oc-h">Operator journey map</h3><span class="oc-note">One shift, redrawn from our FigJam board</span></div>'
       + '<div class="oc-scroll" tabindex="0">' + ocJourney() + '</div>'
       + '<p>Mid-shift is the worst time for a lesson. The start and end of a shift are the calm moments, so that’s where coaching does most of its work.</p></figure>'

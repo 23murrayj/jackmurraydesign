@@ -5090,8 +5090,8 @@ chapter times are `OC_VIDEO` and `OC_CHAPTERS` (placeholder values).
 
 His exports are in (2027-01-01), listed in `OC_PIC`: crops and resizes only,
 under neutral file names with metadata stripped (two originals carried the
-client’s name in their file names). Still stand-ins: the FigJam board, the
-simulator photo, the video and the log out caption.
+client’s name in their file names). Still stand-ins: the FigJam board,
+the video and the log out caption.
 
 **Sandcastles photo order (2026-12-31, Jack):** in the right-hand stack the stage photo is on top and the bookmark is at the bottom. Older notes that say otherwise are history. Alt strings 2 and 3 follow that order.
 
