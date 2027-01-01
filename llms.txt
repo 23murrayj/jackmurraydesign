@@ -26,13 +26,14 @@ Contact: the form or the address in the contact section of the site.
 
 Eight case studies, all real, none speculative or invented:
 
-- **Operator Coaching Interface** — Industrial UX Design Challenge with a
-  Fortune 500 partner. UX research and design for heavy equipment operators by
-  a three-person team in an Advanced Interaction Design course at Bradley. Won
-  Outstanding User Research Award. Seven weeks of review with the company's UX team, two
-  rounds of iteration, usability testing with five participants, and an on-site
-  visit to their offices. Completed for a Fortune 500 heavy equipment
-  manufacturer; branding has been removed for confidentiality.
+- **Operator Coaching Interface** — An in-cab coaching interface that adapts to
+  heavy equipment operators as they learn and improve. A three-person student
+  team at Bradley, 8 weeks in fall 2025, for a Fortune 500 heavy equipment
+  manufacturer. Won the Outstanding User Research Award. Jack proposed the
+  adaptive coaching concept, designed the home screen, menu and coaching
+  settings, and moderated usability tests with five operators. The end-of-shift
+  recap redesign is Jack's independent post-project concept and has not been
+  retested. Branding has been removed for confidentiality.
   This is the strongest evidence of process on the site.
 - **Pot Clip** — a product design exercise at NABA in Milan:
   a pair of movable rests that clip to a pot rim and hold a utensil above the
