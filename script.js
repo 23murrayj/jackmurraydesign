@@ -2019,7 +2019,7 @@ function ocMini(step) {
     + (step === 1 ? '<circle cx="32" cy="65" r="4" fill="#1A1A18" stroke="#FFFDF8" stroke-width="1.5"/>' : '')
     + ocRect(44, 24, 104, 102, '#CFC6B4', ' rx="6"') + ocRect(44, 24, 104, 46, '#9FC6E8', ' rx="6"')
     + ocRect(155, 25, 74, 42, 'none', ' rx="5"' + box) + ocRect(155, 75, 74, 50, 'none', ' rx="5"' + box)
-    + [171, 205].map((x) => '<path d="M' + (x - 10) + ' 52a10 10 0 0 1 20 0" fill="none" stroke="#2B2B28" stroke-width="4"/>').join('')
+    + [175, 209].map((x) => '<path d="M' + (x - 10) + ' 52a10 10 0 0 1 20 0" fill="none" stroke="#2B2B28" stroke-width="4"/>').join('')
     + gauges
     + (step === 2 ? ocRect(48, 104, 96, 18, '#FFFDF8', ' rx="3" stroke="#CF625A" stroke-width="1.5"') + ocText(54, 116, 8, '#1A1A18', 'Stop at the line', OC_BOLD) : '')
     + (step === 3 ? '<g transform="translate(112 28) scale(.76)"><path d="M4 11h6l8-7v22l-8-7H4z" fill="#CF625A"/><path d="M24 9a8 8 0 010 12M29 5a14 14 0 010 20" fill="none" stroke="#CF625A" stroke-width="2.6" stroke-linecap="round"/></g>' : '')

@@ -7835,7 +7835,11 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .oc-back p + p { margin-top: 6px; font-size: 1.1875rem; font-weight: 600; line-height: 1.45; }
 
 @media (max-width: 1100px) {
-  .oc-open { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  /* stacked, the video comes before the facts so it is on the first screen */
+  .oc-open { display: flex; flex-direction: column; gap: 18px; }
+  .oc-intro { display: contents; }
+  .oc-media { order: 1; min-width: 0; }
+  .oc-open .oc-facts, .oc-open .cs-tags { order: 2; }
   .oc-how { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .oc-arrow { transform: rotate(90deg); }
   .oc-ladder li { grid-template-columns: 56px minmax(0, 236px) minmax(0, 1fr); }
@@ -7864,6 +7868,9 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
   .oc-hmw, .oc-biggest { padding: 22px 18px; }
   .oc-chapters { flex-wrap: wrap; gap: 8px 20px; }
   .oc-chapters i { display: none; }
+  /* one line at any phone width: the type follows the screen */
+  .oc-award { gap: 8px; padding: 12px; font-size: clamp(0.75rem, 3.9vw, 1.25rem); white-space: nowrap; }
+  .oc-award .oc-ico { width: 22px; height: 22px; flex: none; }
   .oc-play { width: 56px; height: 56px; }
   .oc-play::after { left: 22px; top: 18px; border-left-width: 16px; border-block-width: 10px; }
   .oc-video.is-empty { font-size: 0.8125rem; gap: 8px; }
