@@ -1961,6 +1961,34 @@ const ocFlag = (text) => '<span class="oc-flag">' + ocIcon('<path d="M12 3 2 21h
 /* an empty frame for a picture not sent yet */
 const ocSlot = (text, ratio, flag) => '<div class="oc-ph">' + ocFlag(flag || 'add your image')
   + '<div class="oc-ph-box" style="aspect-ratio: ' + ratio + '">' + text + '</div></div>';
+/* the pictures. Crops and resizes of Jack’s exports, never retouched */
+const OC_PIC = {
+  checkIn: { src: '/assets/projects/operator-coaching/check-in.jpg?v=aab74134', w: 2400, h: 1500,
+    alt: 'Check-in screen reading Welcome John, with an adaptive coaching note, three score rings, a map and a Go to Dashboard button' },
+  wireframe: { src: '/assets/projects/operator-coaching/wireframe.jpg?v=1ca0ab9c', w: 2400, h: 1500,
+    alt: 'Grayscale wireframe of a shift summary with bar scores, a score history line and two coaching cards' },
+  home: { src: '/assets/projects/operator-coaching/home-labeled.jpg?v=a972914d', w: 2400, h: 1500,
+    alt: 'Home screen with labeled shortcuts on the left, the camera view in the middle and gauges on the right' },
+  homeBefore: { src: '/assets/projects/operator-coaching/home-unlabeled.jpg?v=786a8c33', w: 2400, h: 1500,
+    alt: 'Earlier home screen with unlabeled shortcut buttons and unlabeled dials' },
+  menu: { src: '/assets/projects/operator-coaching/menu.jpg?v=626cd673', w: 1000, h: 1597,
+    alt: 'Side menu listing Machine Assist, Gauges, Audio, Coaching, Performance Summary, Settings, Help and Logout' },
+  menuCoaching: { src: '/assets/projects/operator-coaching/menu-coaching.jpg?v=0a038dfe', w: 1000, h: 1597,
+    alt: 'Coaching settings panel with an Enable Assistance switch and four accessibility switches' },
+  logIn: { src: '/assets/projects/operator-coaching/log-in.jpg?v=343a4cf0', w: 2000, h: 1250,
+    alt: 'Log in screen with a large number pad, a guest button and Start shift and log in' },
+  logOut: { src: '/assets/projects/operator-coaching/log-out.jpg?v=b60bfdb2', w: 2000, h: 1250,
+    alt: 'Log out screen with three score rings, highlights, history charts and Complete shift and log out' },
+  summary: { src: '/assets/projects/operator-coaching/shift-summary.jpg?v=51c1c462', w: 2400, h: 1500,
+    alt: 'Tested performance summary with coaching advice, three score rings, score history, a map and a Log Out button' },
+  recap: { src: '/assets/projects/operator-coaching/shift-recap-concept.jpg?v=a69c0da7', w: 2400, h: 1500,
+    alt: 'Redesigned end-of-shift recap with maintenance 100, safety 75, productivity 50, a next shift tip and the engine cooling down' },
+  working: { src: '/assets/projects/operator-coaching/team-working.jpg?v=9881448b', w: 2000, h: 1624,
+    alt: 'Three designers working on laptops around a conference table' },
+  team: { src: '/assets/projects/operator-coaching/team-portrait.jpg?v=73ee54b5', w: 1200, h: 1600,
+    alt: 'The three designers standing against a gray wall' },
+};
+const ocPic = (p) => '<div class="oc-shot">' + mediaTag(Object.assign({ full: p.src }, p), 'operator-coaching', 0, '') + '</div>';
 const ocHead = (h, p) => '<div class="bd-head2 is-lead"><h2 class="bd-h is-big">' + h + '</h2><p>' + p + '</p></div>';
 const ocSec = (id, body) => '<section class="bd-section oc-sec" id="bd-' + id + '" tabindex="-1">' + body + '</section>';
 const ocPair = (h, p, cls) => '<div class="' + cls + '"><h4>' + h + '</h4><p>' + p + '</p></div>';
@@ -1998,37 +2026,6 @@ function ocMini(step) {
     + '</svg>';
 }
 
-/* the post-project recap screen, redrawn until the Figma export arrives */
-function ocRecap() {
-  const card = (y, value, arc, name, delta, deltaFill, line) => ocRect(437, y, 806, 172, '#FFF', ' rx="12" stroke="#D4D4D4" stroke-width="2"')
-    + '<circle cx="525" cy="' + (y + 86) + '" r="51" fill="none" stroke="#E5E5E5" stroke-width="16"/>'
-    + '<circle cx="525" cy="' + (y + 86) + '" r="51" fill="none" stroke="#1F2937" stroke-width="16" stroke-dasharray="' + arc + ' 321" transform="rotate(-90 525 ' + (y + 86) + ')"/>'
-    + ocText(525, y + 97, 32, '#111', value, OC_BOLD + ' text-anchor="middle"')
-    + ocText(618, y + 82, 32, '#111', name + ' <tspan font-size="22" font-weight="600" fill="' + deltaFill + '">' + delta + '</tspan>', OC_BOLD)
-    + ocText(618, y + 118, 19, '#404040', line)
-    + '<circle cx="1193" cy="' + (y + 86) + '" r="26" fill="#111"/><path d="M1189 ' + (y + 75) + 'l11 11-11 11" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
-  return '<svg class="oc-recap" viewBox="0 0 1280 800" role="img" aria-label="Redrawn end-of-shift recap: maintenance 100, safety 75 and productivity 50, with a next shift tip and the engine cooling down">'
-    + ocRect(0, 0, 1280, 800, '#F4F4F4') + ocRect(0, 0, 1280, 84, '#000')
-    + '<path d="M52 29v12M46 33a10.500 10.500 0 1 0 12 0" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>'
-    + ocText(84, 53, 30, '#FFF', 'Key off · Shift recap')
-    + ocText(1244, 50, 21, '#D4D4D4', 'All gauges normal', OC_END) + '<path d="M1026 43l6 6 11-12" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
-    + ocRect(36, 104, 380, 560, '#FFF', ' rx="12"')
-    + ocText(64, 168, 38, '#111', 'Good shift, John.', OC_BOLD) + ocText(64, 200, 18, '#525252', 'Today, 6:00 to 9:00 AM')
-    + [[64, '3 hrs', 'in the cab'], [234, '50 mi', 'traveled']].map((t) => ocRect(t[0], 226, 154, 106, '#F4F4F4', ' rx="10"')
-      + ocText(t[0] + 18, 280, 38, '#111', t[1], OC_BOLD) + ocText(t[0] + 18, 310, 17, '#404040', t[2])).join('')
-    + ocRect(64, 358, 324, 278, '#E0F2FE', ' rx="10"')
-    + ocText(86, 402, 20, '#075985', 'Next shift', OC_BOLD)
-    + ['Call the truck in before', 'the bucket is full.'].map((s, i) => ocText(86, 444 + i * 33, 26, '#0C4A6E', s, OC_BOLD)).join('')
-    + ['Most of today’s idle time was spent', 'waiting at the truck line.'].map((s, i) => ocText(86, 522 + i * 25, 16.5, '#0C4A6E', s)).join('')
-    + ocText(86, 596, 16, '#075985', 'These tips stay with you ›', ' font-weight="600"')
-    + card(104, '100', 321, 'Maintenance', '— no change', '#525252', 'All checks done on time.')
-    + card(298, '75', 241, 'Safety', '▲ 10', '#0F7A3A', 'Two proximity alarms, down from four.')
-    + card(492, '50', 160, 'Productivity', '▼ 5', '#B42318', '40 more minutes idle between loads.')
-    + ocRect(36, 680, 1208, 96, '#FFF', ' rx="12"') + ocText(64, 750, 60, '#111', '1:45', OC_BOLD)
-    + ocText(226, 722, 24, '#111', 'Engine cooling down', OC_BOLD) + ocText(1216, 722, 17, '#525252', 'Closes when the engine stops', OC_END)
-    + ocRect(226, 740, 990, 20, '#E5E5E5', ' rx="10"') + ocRect(226, 740, 416, 20, '#38BDF8', ' rx="10"')
-    + '</svg>';
-}
 
 /* ---- the two diagrams that do follow the theme (classes, not colours) ---- */
 function ocJourney() {
@@ -2260,7 +2257,7 @@ function renderOperatorStudy(data) {
         + '<p><b>The score sets the stage for that skill.</b> It takes a streak to get less help, and one safety event to get more.</p><p>So a veteran on a new machine is Independent at digging and Guided on the new screen.</p></div>' + arrow
       + '<div class="oc-card"><h4>It helps, on three dials</h4>' + dial('When', 'Before the shift beats during it. Mid-shift help waits for a calm moment: parked, idling or waiting on a truck.') + dial('How loud', 'The quietest way that works: saved for later, a shortcut, a glance hint, a chime, and a banner only as a last resort.') + dial('How much', 'The stage sets the limit. Guided: up to 4 nudges an hour. Supported: 1. Independent: safety only.') + '</div></div>'
     + '<div class="oc-panel is-ink oc-rules"><h4>Four rules it never breaks</h4><div>' + rules.map((r) => '<div><h5>' + r[0] + '</h5><p>' + r[1] + '</p></div>').join('') + '</div></div>'
-    + '<div class="oc-block oc-start">' + ocSlot('Check-in screen with last shift’s scores and a note on coaching', '16 / 10', 'replace with a clean export')
+    + '<div class="oc-block oc-start">' + ocPic(OC_PIC.checkIn)
       + '<div><span class="bd-label">Start of shift</span><h3 class="oc-h">Most coaching happens before the machine moves</h3><p class="oc-p">A lesson I heard a lot growing up: advice is best given before it’s needed. So the check-in screen sets one focus for the shift, and coaching rarely has to interrupt the work later.</p></div></div>'
     + '<div class="oc-block"><h3 class="oc-h">Three stages, the whole shift</h3><p class="oc-p">Guided helps before, during and after the shift, so a brand-new operator is never alone. Supported helps a little, mostly before and after. Independent checks in at the start and end to keep them on track, and steps in mid-shift only for safety.</p>'
       + matrix + '<ul class="oc-key"><li><b>Shade = how much coaching asks of the operator</b></li>' + key.map((k) => '<li><i class="' + k[0] + '" aria-hidden="true"></i>' + k[1] + '</li>').join('') + '</ul>'
@@ -2278,16 +2275,15 @@ function renderOperatorStudy(data) {
   /* ---- the design ---- */
   const note = (h, p) => ocPair(h, p, 'oc-pair is-big');
   const screenHead = (h) => '<span class="bd-label is-mine">My screen</span><h3 class="oc-h is-l">' + h + '</h3>';
-  const shot = (text, ratio) => ocSlot(text, ratio, 'replace with a clean export');
   const design = ocSec('design',
     ocHead('The design', 'The screens I designed, plus a few from my teammates. Coaching does most of its work at the start and end of the shift.')
-    + '<div class="oc-block oc-sketch"><div><h3 class="oc-h">Sketches and wireframes</h3><p class="oc-p">Where adaptive coaching started, before any screen was in color.</p></div>' + ocSlot('Sketches and wireframes', '16 / 9') + '</div>'
-    + '<div class="oc-block">' + screenHead('Home') + shot('Home screen with shortcuts on the left, the camera view in the middle and gauges on the right', '16 / 9')
+    + '<div class="oc-block oc-sketch"><div><h3 class="oc-h">Sketches and wireframes</h3><p class="oc-p">Where adaptive coaching started, before any screen was in color.</p></div>' + ocPic(OC_PIC.wireframe) + '</div>'
+    + '<div class="oc-block">' + screenHead('Home') + ocPic(OC_PIC.home)
       + '<div class="oc-notes">' + note('Shortcuts they pick', 'A Rookie keeps Coaching one tap away. A Veteran leaves it off.') + note('The camera stays biggest', 'Operators look outside. Nothing covers the view.') + note('Gauges always pinned', 'Gear, speed and fluids stay on every screen.') + note('Labels under every icon', 'Added after testing, when people guessed at icons.') + '</div></div>'
-    + '<div class="oc-block">' + screenHead('Menu and coaching settings') + '<div class="oc-menu">' + shot('The menu, and the coaching settings panel', '4 / 3')
+    + '<div class="oc-block">' + screenHead('Menu and coaching settings') + '<div class="oc-menu">' + '<div class="oc-menus">' + ocPic(OC_PIC.menu) + ocPic(OC_PIC.menuCoaching) + '</div>'
       + '<div>' + note('Slides over one side', 'The camera never disappears behind the menu.') + note('Icons operators know', 'I matched each one to what they already see on their machines.') + note('Coaching is one switch', 'Kept apart from the accessibility settings: visual cues, audio tones, text to speech and do not disturb.') + '</div></div></div>'
-    + '<div class="oc-block"><h3 class="oc-h">Other screens</h3><div class="oc-two is-screens"><figure>' + shot('Log in', '16 / 10') + '<figcaption><b>Log in.</b> A four-digit keypad sized for gloves.</figcaption></figure>'
-      + '<figure>' + ocSlot('Log out screen', '16 / 10') + '<figcaption><b>Log out.</b> [One line about this screen.]</figcaption></figure></div></div>');
+    + '<div class="oc-block"><h3 class="oc-h">Other screens</h3><div class="oc-two is-screens"><figure>' + ocPic(OC_PIC.logIn) + '<figcaption><b>Log in.</b> A four-digit keypad sized for gloves.</figcaption></figure>'
+      + '<figure>' + ocPic(OC_PIC.logOut) + '<figcaption><b>Log out.</b> [One line about this screen.]</figcaption></figure></div></div>');
 
   /* ---- testing ---- */
   const how = [['How we tested', 'Remote sessions, one operator at a time, thinking out loud'], ['Who', '5 operators, from 6 months to over 20 years in the cab'], ['What they did', '10 tasks, in the order of a real shift'], ['What came out of it', '7 findings. We fixed 6.']];
@@ -2307,7 +2303,7 @@ function renderOperatorStudy(data) {
     + '<div class="oc-scroll" tabindex="0"><table class="oc-table is-findings"><thead><tr><th scope="col">What we saw</th><th scope="col">Evidence</th><th scope="col">What changed</th><th scope="col">Who</th></tr></thead><tbody>'
       + saw.map((s) => '<tr><th scope="row">' + s[0] + '</th><td>' + s[1] + '</td><td><b>' + s[2] + '</b></td><td><span class="oc-who-tag ' + WHO[s[3]][0] + '">' + WHO[s[3]][1] + '</span></td></tr>').join('') + '</tbody></table></div>'
     + '<div class="oc-panel is-ink oc-biggest"><p>The biggest finding</p><div><p>Operators end a shift by turning the key. Our recap sat behind a Log Out button nobody would&nbsp;press.</p><p>A 21-year veteran asked why he couldn’t just turn the key off. The screens worked. The flow didn’t.</p></div></div>'
-    + '<div class="oc-two is-screens oc-compare"><div><span class="bd-label">Before testing</span>' + ocSlot('Home screen before testing', '16 / 10') + '</div><div><span class="bd-label is-mine">After testing</span>' + ocSlot('Home screen after testing, with labels', '16 / 10') + '</div></div>');
+    + '<div class="oc-two is-screens oc-compare"><div><span class="bd-label">Before testing</span>' + ocPic(OC_PIC.homeBefore) + '</div><div><span class="bd-label is-mine">After testing</span>' + ocPic(OC_PIC.home) + '</div></div>');
 
   /* ---- the redesign ---- */
   const fixes = [
@@ -2318,8 +2314,8 @@ function renderOperatorStudy(data) {
   ];
   const redesign = ocSec('redesign',
     ocHead('Redesign: the end-of-shift recap', 'It started as one sticky note of mine after testing: “progress bar for delayed shutdown.” After the project, I redesigned the end of the shift around how operators actually leave the cab.')
-    + '<div class="oc-block is-tight oc-two is-screens"><div><span class="bd-label">Tested</span>' + shot('Tested end-of-shift screen', '16 / 10') + '</div>'
-      + '<div><span class="bd-label is-mine">Post-project concept</span><div class="oc-ph">' + ocFlag('redrawn here, swap in your Figma export') + ocRecap() + '</div></div></div>'
+    + '<div class="oc-block is-tight oc-two is-screens"><div><span class="bd-label">Tested</span>' + ocPic(OC_PIC.summary) + '</div>'
+      + '<div><span class="bd-label is-mine">Post-project concept</span>' + ocPic(OC_PIC.recap) + '</div></div>'
     + '<table class="oc-table is-fixes"><thead><tr><th scope="col">Problem in testing</th><th scope="col">Fix in the redesign</th></tr></thead><tbody>' + fixes.map((f) => '<tr><td>' + f[0] + '</td><td><b>' + f[1] + '</b></td></tr>').join('') + '</tbody></table>'
     + '<div class="oc-shows"><div><h4>Coaching shows its work</h4><p>Operators can open “How coaching works” at any time. It’s not a tattletale. It’s there to move them in the right direction, and it says so.</p></div>'
       + '<div>' + ocPair('Why this tip', 'Every tip says what it’s about and why it showed up today.', 'oc-pair') + ocPair('What’s shared', 'What stays in the cab, and what the machine already reports to managers. Nothing is hidden.', 'oc-pair') + ocPair('Asking is safe', 'Tapping Help or Show me never counts against anyone.', 'oc-pair') + '</div></div>');
@@ -2329,9 +2325,9 @@ function renderOperatorStudy(data) {
   const reflection = ocSec('reflection',
     '<h2 class="bd-h is-big">Looking back</h2><div class="oc-back">' + back.map((b) => '<div><p>' + b[0] + '</p><p>' + b[1] + '</p></div>').join('') + '</div>'
     + '<div class="oc-block"><div class="oc-side"><h3 class="oc-h is-l">The challenge day</h3><p class="oc-p is-lead">Eight weeks ended on site, presenting to the client’s UX team. Our research won the Outstanding User Research Award. I learned how much good research shapes a design, and the three of us had a great time doing&nbsp;it.</p></div>'
-      + '<div class="oc-two is-screens">' + ocSlot('Challenge day photo', '4 / 3') + ocSlot('Team photo (no logos)', '4 / 3') + '</div></div>');
+      + '<div class="oc-photos">' + ocPic(OC_PIC.working) + ocPic(OC_PIC.team) + '</div></div>');
 
-  projectCase.innerHTML = '<div class="bd oc" lang="en">'
+  projectCase.innerHTML = '<div class="bd oc" lang="en" data-lb-group="operator">'
     + opening + bar
     + '<div class="bd-flow">' + problem + research + learned + coaching + design + testing + redesign + reflection + '</div>'
     + '<div class="cs-foot">'
@@ -5885,9 +5881,9 @@ function openLightbox(img) {
   const groupEl = img.closest('[data-lb-group]') || (img.closest('#projectMedia') ? projectMedia : null);
   lbGroup = groupEl ? [...groupEl.querySelectorAll('img[data-full]')] : [];
   lbIndex = groupEl ? lbGroup.indexOf(img) : -1;
-  /* Bradley shows some files more than once (the team page in three cuts and
-     whole, the three phones), so its run holds each file once */
-  if (groupEl && groupEl.dataset.lbGroup === 'bradley') {
+  /* Bradley and the coaching project show some files more than once, so
+     their runs hold each file once */
+  if (groupEl && ['bradley', 'operator'].includes(groupEl.dataset.lbGroup)) {
     lbGroup = lbGroup.filter((el, i) => lbGroup.findIndex((o) => o.dataset.full === el.dataset.full) === i);
     lbIndex = lbGroup.findIndex((el) => el.dataset.full === img.dataset.full);
   }

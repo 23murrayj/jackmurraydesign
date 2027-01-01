@@ -7792,7 +7792,19 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .oc-two figcaption { margin-top: 10px; font-size: 1rem; color: var(--body-copy); }
 .oc-two figcaption b { color: var(--black); }
 .oc-two .bd-label { margin-bottom: 10px; }
-.oc-recap { display: block; width: 100%; border: 2px solid var(--black); font-family: var(--ff-body); }
+.oc-shot { overflow: hidden; border: 2px solid var(--black); }
+.oc-shot img { display: block; width: 100%; height: auto; }
+.oc .oc-block > .oc-shot { margin-top: 20px; }
+.oc-shot img[data-full] { transition: transform .2s ease-out; }
+@media (hover: hover) { .oc-shot img[data-full]:hover { transform: scale(1.01); } }
+@media (prefers-reduced-motion: reduce) { .oc-shot img[data-full], .oc-shot img[data-full]:hover { transition: none; transform: none; } }
+/* the two menus are portrait panels with their own shadow, so no frame */
+.oc-menus { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.oc-menus .oc-shot { border: 0; }
+/* flex by each photo's ratio, so the pair is one height with nothing cropped */
+.oc-photos { display: flex; gap: 24px; align-items: flex-start; margin-top: 20px; }
+.oc-photos > :first-child { flex: 1.232 1 0; }
+.oc-photos > :last-child { flex: .75 1 0; }
 .oc .oc-method { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
 .oc-method dt { font-size: 0.9375rem; font-weight: 600; color: var(--muted); }
 .oc-method dd { margin-top: 6px; font-size: 1.1875rem; font-weight: 600; line-height: 1.4; }
@@ -7834,6 +7846,8 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
   .oc .bd-flow { gap: 88px; }
   .oc-two, .oc-two.is-score, .oc-two.is-screens, .oc-side, .oc-split, .oc-hmw, .oc-found li, .oc-start, .oc-sketch, .oc-menu, .oc-biggest, .oc-shows { grid-template-columns: minmax(0, 1fr); }
   .oc-two { gap: 32px; }
+  .oc-photos { flex-direction: column; align-items: stretch; }
+  .oc-photos > :first-child, .oc-photos > :last-child { flex: none; }
   .oc-side, .oc-hmw, .oc-biggest { gap: 18px; }
   .oc-methods, .oc-affinity, .oc-rules > div, .oc-trusted, .oc .oc-method { grid-template-columns: 1fr 1fr; }
   .oc-mine { grid-template-columns: 1fr 1fr; }
