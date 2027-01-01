@@ -1960,8 +1960,6 @@ const OC_ICON = {
 
 const ocFlag = (text) => '<span class="oc-flag">' + ocIcon('<path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18v.5"/>', 'oc-flag-i') + 'Placeholder · ' + text + '</span>';
 /* an empty frame for a picture not sent yet */
-const ocSlot = (text, ratio, flag) => '<div class="oc-ph">' + ocFlag(flag || 'add your image')
-  + '<div class="oc-ph-box" style="aspect-ratio: ' + ratio + '">' + text + '</div></div>';
 /* the pictures. Crops and resizes of Jack’s exports, never retouched */
 const OC_PIC = {
   checkIn: { src: '/assets/projects/operator-coaching/check-in.jpg?v=aab74134', w: 2400, h: 1500,
@@ -1990,6 +1988,8 @@ const OC_PIC = {
     alt: 'Three designers working on laptops around a conference table' },
   team: { src: '/assets/projects/operator-coaching/team-portrait.jpg?v=73ee54b5', w: 1200, h: 1600,
     alt: 'The three designers standing against a gray wall' },
+  board: { src: '/assets/projects/operator-coaching/research-board.jpg?v=22d0ea11', w: 2400, h: 2320,
+    alt: 'The team\'s whole FigJam board zoomed out, with rows for research, synthesis and ideation, design and testing' },
 };
 const ocPic = (p) => '<div class="oc-shot">' + mediaTag(Object.assign({ full: p.src }, p), 'operator-coaching', 0, '') + '</div>';
 const ocHead = (h, p) => '<div class="bd-head2 is-lead"><h2 class="bd-h is-big">' + h + '</h2><p>' + p + '</p></div>';
@@ -2160,7 +2160,7 @@ function renderOperatorStudy(data) {
   const research = ocSec('research',
     ocHead('Research', 'We spent the first weeks with operators before sketching anything.')
     + '<div class="oc-methods">' + methods.map((m) => '<div class="oc-card">' + ocIcon(OC_ICON[m[0]]) + '<h3>' + m[1] + '</h3><p>' + m[2] + '</p></div>').join('') + '</div>'
-    + '<div class="oc-block is-tight">' + ocSlot('Our FigJam research board, zoomed out', '21 / 8') + '</div>'
+    + '<div class="oc-block is-tight">' + ocPic(OC_PIC.board) + '</div>'
     + '<figure class="oc-board"><div class="oc-row"><h3 class="oc-h">What operators told us</h3><span class="oc-note">Affinity map, redrawn from our FigJam board</span></div>'
       + '<div class="oc-affinity">' + notes.map((n) => '<div class="' + n[1] + '"><h4>' + n[0] + '</h4><ul>' + n[2].map((t) => '<li>' + t + '</li>').join('') + '</ul></div>').join('') + '</div></figure>'
     + '<div class="oc-block oc-two is-middle"><div><h3 class="oc-h">We tried the simulator ourselves</h3><p class="oc-p">On site, each of us ran the client’s operator simulator. Two things stuck with&nbsp;me.</p>'
