@@ -5088,6 +5088,9 @@ never name the client, city, brand or products, or use their colours.
 Stand-ins carry an `ocFlag()` label until the real file arrives. The
 walkthrough is in (`OC_VIDEO`, 43s, 1600 x 998); `OC_CHAPTERS` are read off that
 cut, so a re-cut means re-reading them.
+Inline the video has no controls (Jack): hover pauses, click or Enter opens
+full screen with controls. The chapter marker is one bar (`.oc-ink`) whose two
+ends move at different times.
 
 His exports are in (2027-01-01), listed in `OC_PIC`: crops and resizes only,
 under neutral file names with metadata stripped (two originals carried the

@@ -1988,7 +1988,7 @@ const OC_PIC = {
     alt: 'Three designers working on laptops around a conference table' },
   team: { src: '/assets/projects/operator-coaching/team-portrait.jpg?v=73ee54b5', w: 1200, h: 1600,
     alt: 'The three designers standing against a gray wall' },
-  board: { src: '/assets/projects/operator-coaching/research-board.jpg?v=22d0ea11', w: 2400, h: 2320,
+  board: { src: '/assets/projects/operator-coaching/research-board.jpg?v=3fa981d8', w: 2400, h: 2320,
     alt: 'The team\'s whole FigJam board zoomed out, with rows for research, synthesis and ideation, design and testing' },
 };
 const ocPic = (p) => '<div class="oc-shot">' + mediaTag(Object.assign({ full: p.src }, p), 'operator-coaching', 0, '') + '</div>';
@@ -2089,7 +2089,7 @@ function ocFlow() {
 function renderOperatorStudy(data) {
   const facts = [['Role', 'UX designer and researcher'], ['Team', 'Three designers'], ['Timeline', '8 weeks, fall 2025'], ['Tested with', '5 operators']];
   const video = OC_VIDEO.src
-    ? '<video class="oc-video" data-oc-video muted loop playsinline controls preload="metadata"' + (OC_VIDEO.poster ? ' poster="' + OC_VIDEO.poster + '"' : '') + ' aria-label="Prototype walkthrough, log in to end of shift"><source src="' + OC_VIDEO.src + '" type="video/mp4"></video>'
+    ? '<video class="oc-video" data-oc-video muted loop playsinline preload="metadata" tabindex="0" role="button"' + (OC_VIDEO.poster ? ' poster="' + OC_VIDEO.poster + '"' : '') + ' aria-label="Prototype walkthrough, log in to end of shift. Open full screen"><source src="' + OC_VIDEO.src + '" type="video/mp4"></video>'
     : '<div class="oc-video is-empty"><span class="oc-play" aria-hidden="true"></span><span>Prototype walkthrough · log in to end of shift<br>30 to 60 s, muted, autoplays and loops</span></div>';
   const opening = '<header class="oc-open">'
     + '<div class="oc-intro"><div class="cs-title-slot"></div>'
@@ -2101,7 +2101,7 @@ function renderOperatorStudy(data) {
     + '</div>'
     + '<div class="oc-media"><div class="oc-device">' + (OC_VIDEO.src ? '' : ocFlag('add the walkthrough video')) + video + '</div>'
       + '<div class="oc-chapters" role="group" aria-label="Walkthrough chapters">' + OC_CHAPTERS.map((c, i) =>
-        '<button type="button" data-oc-at="' + i + '"' + (i ? '' : ' aria-current="true"') + '>' + c[0] + '</button>').join('<i aria-hidden="true"></i>') + '</div></div>'
+        '<button type="button" data-oc-at="' + i + '"' + (i ? '' : ' aria-current="true"') + '>' + c[0] + '</button>').join('<i aria-hidden="true"></i>') + '<span class="oc-ink" aria-hidden="true"></span></div></div>'
     + '</header>';
 
   const bar = '<nav class="bd-bar" data-bd-bar aria-label="Case study sections">'
@@ -2343,13 +2343,32 @@ function renderOperatorStudy(data) {
   bdUpdate();
 }
 
-/* the chapter row follows the video and jumps it; reduced motion never autoplays */
+/* the chapter row follows the video and jumps it; reduced motion never autoplays.
+   Hovering the video pauses it, a click or Enter opens it full screen with the
+   browser's own controls. Inline it carries none. */
 function ocVideoInit() {
   const video = projectCase.querySelector('[data-oc-video]');
-  const tabs = [...projectCase.querySelectorAll('[data-oc-at]')];
-  const mark = (at) => tabs.forEach((t, i) => {
-    if (i === at) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
-  });
+  const row = projectCase.querySelector('.oc-chapters');
+  const ink = row.querySelector('.oc-ink');
+  const tabs = [...row.querySelectorAll('[data-oc-at]')];
+  let now = 0;
+  // one bar for the whole row: its two ends move at different times, so it
+  // stretches toward the next label and then gathers itself in (styles.css)
+  const place = () => {
+    const t = tabs[now];
+    ink.style.left = t.offsetLeft + 'px';
+    ink.style.right = (row.clientWidth - t.offsetLeft - t.offsetWidth) + 'px';
+    ink.style.top = (t.offsetTop + t.offsetHeight - 3) + 'px';
+  };
+  const mark = (at) => {
+    if (at !== now) { ink.dataset.way = at > now ? 'on' : 'back'; now = at; place(); }
+    tabs.forEach((t, i) => {
+      if (i === at) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+    });
+  };
+  // a resize or a late webfont moves the labels: follow without animating
+  new ResizeObserver(() => { delete ink.dataset.way; place(); }).observe(row);
+  tabs.forEach((t) => new ResizeObserver(() => { delete ink.dataset.way; place(); }).observe(t));
   tabs.forEach((t, i) => t.addEventListener('click', () => {
     if (video) video.currentTime = OC_CHAPTERS[i][1];
     mark(i);
@@ -2358,7 +2377,33 @@ function ocVideoInit() {
   video.addEventListener('timeupdate', () => {
     mark(OC_CHAPTERS.reduce((at, c, i) => (video.currentTime >= c[1] ? i : at), 0));
   });
-  if (!prefersReducedMotion) video.play().catch(() => {});
+
+  const play = () => { video.play().catch(() => {}); };
+  const isFull = () => document.fullscreenElement === video || document.webkitFullscreenElement === video || !!video.webkitDisplayingFullscreen;
+  const resume = () => { if (!prefersReducedMotion && !isFull()) play(); };
+  const open = () => {
+    video.controls = true;
+    if (video.requestFullscreen) video.requestFullscreen().catch(() => { video.controls = false; });
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();   // iPhone
+    play();
+  };
+  const closed = () => {
+    video.controls = false;
+    if (prefersReducedMotion || video.matches(':hover')) video.pause(); else play();
+  };
+  video.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !isFull()) video.pause(); });
+  video.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') resume(); });
+  video.addEventListener('focus', () => { if (video.matches(':focus-visible') && !isFull()) video.pause(); });
+  video.addEventListener('blur', resume);
+  video.addEventListener('click', () => { if (!isFull()) open(); });
+  video.addEventListener('keydown', (e) => {
+    if ((e.key !== 'Enter' && e.key !== ' ') || isFull()) return;
+    e.preventDefault();
+    open();
+  });
+  video.addEventListener('fullscreenchange', () => { if (!isFull()) closed(); });
+  video.addEventListener('webkitendfullscreen', closed);
+  resume();
 }
 
 /* ---- phones: the full page, at a readable size, opened where you tapped --- */
@@ -3412,7 +3457,7 @@ if (window.matchMedia('(pointer: fine)').matches) {
      reflow, because the transition that would otherwise run is the base
      rule's and it is shared with .big. */
   const zoomDotHit = (e) => {
-    const img = e.target.closest && e.target.closest('img[data-full]');
+    const img = e.target.closest && e.target.closest('img[data-full], video.oc-video');
     return !!(img && img.closest('.project-detail'));
   };
   document.addEventListener('mouseover', (e) => { if (zoomDotHit(e)) cursorDot.classList.add('zoom'); });
