@@ -5096,7 +5096,7 @@ His exports are in (2027-01-01), listed in `OC_PIC`: crops and resizes only,
 under neutral file names with metadata stripped (two originals carried the
 client’s name in their file names). The FigJam board is his screenshot, resized to 2400 wide on the
 board cream; keep it that small, so sticky-note authors and interview notes
-stay unreadable. Still a stand-in: the log out caption.
+stay unreadable. No stand-ins are left.
 
 **Sandcastles photo order (2026-12-31, Jack):** in the right-hand stack the stage photo is on top and the bookmark is at the bottom. Older notes that say otherwise are history. Alt strings 2 and 3 follow that order.
 

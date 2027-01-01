@@ -7796,10 +7796,9 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .oc-margins i { height: 12px; background: var(--black); }
 
 /* ---- the design, testing, redesign ---- */
-.oc-sketch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px; align-items: center; }
-.oc-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 56px; margin-top: 28px; }
-.oc-menu { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 20px; }
-.oc-menu > div:last-child { display: flex; flex-direction: column; gap: 28px; }
+.oc-menu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: start; margin-top: 20px; }
+/* words on the left, picture on the right; stacked, the picture leads */
+.oc-menu > .oc-words { display: flex; flex-direction: column; gap: 28px; order: -1; }
 .oc-two figcaption { margin-top: 10px; font-size: 1rem; color: var(--body-copy); }
 .oc-two figcaption b { color: var(--black); }
 .oc-two .bd-label { margin-bottom: 10px; }
@@ -7859,7 +7858,8 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 }
 @media (max-width: 1000px) {
   .oc .bd-flow { gap: 88px; }
-  .oc-two, .oc-two.is-score, .oc-two.is-screens, .oc-side, .oc-split, .oc-hmw, .oc-found li, .oc-start, .oc-sketch, .oc-menu, .oc-biggest, .oc-shows { grid-template-columns: minmax(0, 1fr); }
+  .oc-two, .oc-two.is-score, .oc-two.is-screens, .oc-side, .oc-split, .oc-hmw, .oc-found li, .oc-start, .oc-menu, .oc-biggest, .oc-shows { grid-template-columns: minmax(0, 1fr); }
+  .oc-menu > .oc-words { order: 0; }
   .oc-two { gap: 32px; }
   .oc-photos { flex-direction: column; align-items: stretch; }
   .oc-photos > :first-child, .oc-photos > :last-child { flex: none; }
@@ -7872,7 +7872,7 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 }
 @media (max-width: 700px) {
   .oc-block { margin-top: 56px; }
-  .oc-methods, .oc-affinity, .oc-rules > div, .oc-trusted, .oc .oc-method, .oc-mine, .oc-who, .oc-pairs, .oc-notes { grid-template-columns: minmax(0, 1fr); }
+  .oc-methods, .oc-affinity, .oc-rules > div, .oc-trusted, .oc .oc-method, .oc-mine, .oc-who, .oc-pairs { grid-template-columns: minmax(0, 1fr); }
   .oc-time { grid-template-columns: 1fr 1fr; }
   .oc .oc-board, .oc .oc-fig { padding: 22px 18px; }
   .oc-logic-in { padding: 24px 16px; }

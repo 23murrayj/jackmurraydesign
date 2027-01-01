@@ -1974,8 +1974,6 @@ const OC_PIC = {
     alt: 'Side menu listing Machine Assist, Gauges, Audio, Coaching, Performance Summary, Settings, Help and Logout' },
   menuCoaching: { src: '/assets/projects/operator-coaching/menu-coaching.jpg?v=0a038dfe', w: 1000, h: 1597,
     alt: 'Coaching settings panel with an Enable Assistance switch and four accessibility switches' },
-  logIn: { src: '/assets/projects/operator-coaching/log-in.jpg?v=343a4cf0', w: 2000, h: 1250,
-    alt: 'Log in screen with a large number pad, a guest button and Start shift and log in' },
   logOut: { src: '/assets/projects/operator-coaching/log-out.jpg?v=b60bfdb2', w: 2000, h: 1250,
     alt: 'Log out screen with three score rings, highlights, history charts and Complete shift and log out' },
   summary: { src: '/assets/projects/operator-coaching/shift-summary.jpg?v=4fadfed6', w: 2400, h: 1500,
@@ -2280,13 +2278,12 @@ function renderOperatorStudy(data) {
   const screenHead = (h) => '<span class="bd-label is-mine">My screen</span><h3 class="oc-h is-l">' + h + '</h3>';
   const design = ocSec('design',
     ocHead('The design', 'The screens I designed, plus a few from my teammates. Coaching does most of its work at the start and end of the shift.')
-    + '<div class="oc-block oc-sketch"><div><h3 class="oc-h">Sketches and wireframes</h3><p class="oc-p">Where adaptive coaching started, before any screen was in color.</p></div>' + ocPic(OC_PIC.wireframe) + '</div>'
-    + '<div class="oc-block">' + screenHead('Home') + ocPic(OC_PIC.home)
-      + '<div class="oc-notes">' + note('Shortcuts they pick', 'A Rookie keeps Coaching one tap away. A Veteran leaves it off.') + note('The camera stays biggest', 'Operators look outside. Nothing covers the view.') + note('Gauges always pinned', 'Gear, speed and fluids stay on every screen.') + note('Labels under every icon', 'Added after testing, when people guessed at icons.') + '</div></div>'
+    + '<div class="oc-block">' + screenHead('Home') + '<div class="oc-menu">' + ocPic(OC_PIC.home)
+      + '<div class="oc-words">' + note('Shortcuts they pick', 'A Rookie keeps Coaching one tap away. A Veteran leaves it off.') + note('The camera stays biggest', 'Operators look outside. Nothing covers the view.') + note('Gauges always pinned', 'Gear, speed and fluids stay on every screen.') + note('Labels under every icon', 'Added after testing, when people guessed at icons.') + '</div></div></div>'
     + '<div class="oc-block">' + screenHead('Menu and coaching settings') + '<div class="oc-menu">' + '<div class="oc-menus">' + ocPic(OC_PIC.menu) + ocPic(OC_PIC.menuCoaching) + '</div>'
-      + '<div>' + note('Slides over one side', 'The camera never disappears behind the menu.') + note('Icons operators know', 'I matched each one to what they already see on their machines.') + note('Coaching is one switch', 'Kept apart from the accessibility settings: visual cues, audio tones, text to speech and do not disturb.') + '</div></div></div>'
-    + '<div class="oc-block"><h3 class="oc-h">Other screens</h3><div class="oc-two is-screens"><figure>' + ocPic(OC_PIC.logIn) + '<figcaption><b>Log in.</b> A four-digit keypad sized for gloves.</figcaption></figure>'
-      + '<figure>' + ocPic(OC_PIC.logOut) + '<figcaption><b>Log out.</b> [One line about this screen.]</figcaption></figure></div></div>');
+      + '<div class="oc-words">' + note('Slides over one side', 'The camera never disappears behind the menu.') + note('Icons operators know', 'I matched each one to what they already see on their machines.') + note('Coaching is one switch', 'Kept apart from the accessibility settings: visual cues, audio tones, text to speech and do not disturb.') + '</div></div></div>'
+    + '<div class="oc-block"><h3 class="oc-h">Wireframes</h3><p class="oc-p">Where adaptive coaching started, before any screen was in color.</p><div class="oc-two is-screens"><figure>' + ocPic(OC_PIC.wireframe) + '<figcaption><b>Shift summary.</b></figcaption></figure>'
+      + '<figure>' + ocPic(OC_PIC.logOut) + '<figcaption><b>Log out.</b></figcaption></figure></div></div>');
 
   /* ---- testing ---- */
   const how = [['How we tested', 'Remote sessions, one operator at a time, thinking out loud'], ['Who', '5 operators, from 6 months to over 20 years in the cab'], ['What they did', '10 tasks, in the order of a real shift'], ['What came out of it', '7 findings. We fixed 6.']];
