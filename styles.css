@@ -6618,6 +6618,9 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
   object-fit: contain;
   background: #0a0a0a;
 }
+/* a video in the lightbox takes the picture's place; 1.603 is the walkthrough's ratio */
+.lightbox.is-video .lightbox-img { display: none; }
+.lightbox-video { display: block; width: min(100%, 1400px, 82vh * 1.603); aspect-ratio: 1600 / 998; border: 4px solid var(--paper); background: #0a0a0a; }
 /* ---- the zoom tooltip -------------------------------------------------
    REPLACING THE NATIVE title=. Jack: the "Click to enlarge" text "appears
    to be a native browser tooltip and remains visible after the cursor
@@ -7569,7 +7572,6 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .oc-play::after { content: ''; position: absolute; left: 34px; top: 28px; border-left: 22px solid var(--ink); border-block: 14px solid transparent; }
 .oc-video:not(.is-empty) { cursor: pointer; }
 .oc-video:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.oc-video:fullscreen { border-radius: 0; background: var(--ink); cursor: auto; }
 .oc-chapters { position: relative; display: flex; align-items: flex-end; gap: 12px; margin-top: 16px; }
 .oc-chapters button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 0 6px; font: 600 0.9375rem/1.3 var(--ff-body); color: var(--body-copy); white-space: nowrap; cursor: pointer; transition: color .45s ease; }
 .oc-chapters button[aria-current="true"] { color: var(--black); }

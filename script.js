@@ -2089,7 +2089,7 @@ function ocFlow() {
 function renderOperatorStudy(data) {
   const facts = [['Role', 'UX designer and researcher'], ['Team', 'Three designers'], ['Timeline', '8 weeks, fall 2025'], ['Tested with', '5 operators']];
   const video = OC_VIDEO.src
-    ? '<video class="oc-video" data-oc-video muted loop playsinline preload="metadata" tabindex="0" role="button"' + (OC_VIDEO.poster ? ' poster="' + OC_VIDEO.poster + '"' : '') + ' aria-label="Prototype walkthrough, log in to end of shift. Open full screen"><source src="' + OC_VIDEO.src + '" type="video/mp4"></video>'
+    ? '<video class="oc-video" data-oc-video muted loop playsinline preload="metadata" tabindex="0" role="button"' + (OC_VIDEO.poster ? ' poster="' + OC_VIDEO.poster + '"' : '') + ' aria-label="Prototype walkthrough, log in to end of shift. View larger"><source src="' + OC_VIDEO.src + '" type="video/mp4"></video>'
     : '<div class="oc-video is-empty"><span class="oc-play" aria-hidden="true"></span><span>Prototype walkthrough · log in to end of shift<br>30 to 60 s, muted, autoplays and loops</span></div>';
   const opening = '<header class="oc-open">'
     + '<div class="oc-intro"><div class="cs-title-slot"></div>'
@@ -2344,8 +2344,8 @@ function renderOperatorStudy(data) {
 }
 
 /* the chapter row follows the video and jumps it; reduced motion never autoplays.
-   Hovering the video pauses it, a click or Enter opens it full screen with the
-   browser's own controls. Inline it carries none. */
+   Hovering the video pauses it; a click or Enter opens it larger in the
+   lightbox, with controls. Inline it carries none. */
 function ocVideoInit() {
   const video = projectCase.querySelector('[data-oc-video]');
   const row = projectCase.querySelector('.oc-chapters');
@@ -2379,30 +2379,25 @@ function ocVideoInit() {
   });
 
   const play = () => { video.play().catch(() => {}); };
-  const isFull = () => document.fullscreenElement === video || document.webkitFullscreenElement === video || !!video.webkitDisplayingFullscreen;
-  const resume = () => { if (!prefersReducedMotion && !isFull()) play(); };
+  const enlarged = () => !!lightbox && lightbox.classList.contains('open');
+  const resume = () => { if (!prefersReducedMotion && !enlarged()) play(); };
   const open = () => {
-    video.controls = true;
-    if (video.requestFullscreen) video.requestFullscreen().catch(() => { video.controls = false; });
-    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();   // iPhone
-    play();
+    video.pause();
+    openLightboxVideo(video, (time) => {
+      video.currentTime = time;
+      if (!video.matches(':hover')) resume();
+    });
   };
-  const closed = () => {
-    video.controls = false;
-    if (prefersReducedMotion || video.matches(':hover')) video.pause(); else play();
-  };
-  video.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !isFull()) video.pause(); });
+  video.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') video.pause(); });
   video.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') resume(); });
-  video.addEventListener('focus', () => { if (video.matches(':focus-visible') && !isFull()) video.pause(); });
+  video.addEventListener('focus', () => { if (video.matches(':focus-visible')) video.pause(); });
   video.addEventListener('blur', resume);
-  video.addEventListener('click', () => { if (!isFull()) open(); });
+  video.addEventListener('click', open);
   video.addEventListener('keydown', (e) => {
-    if ((e.key !== 'Enter' && e.key !== ' ') || isFull()) return;
+    if (e.key !== 'Enter' && e.key !== ' ') return;
     e.preventDefault();
     open();
   });
-  video.addEventListener('fullscreenchange', () => { if (!isFull()) closed(); });
-  video.addEventListener('webkitendfullscreen', closed);
   resume();
 }
 
@@ -5919,9 +5914,41 @@ function stepLightbox(delta) {
   showLightboxImage(lbGroup[lbIndex]);
 }
 
+/* a video opened large: a second player that starts where the inline one was,
+   and hands its time back on close */
+let lbVideo = null, lbVideoDone = null;
+function dropLightboxVideo() {
+  if (lbVideo) { lbVideo.pause(); lbVideo.remove(); lbVideo = null; }
+  lbVideoDone = null;
+  lightbox.classList.remove('is-video');
+}
+function openLightboxVideo(source, onClose) {
+  if (!lightbox) return;
+  clearTimeout(lbClearTimer);
+  hideZoomTip();
+  dropLightboxVideo();
+  lbGroup = []; lbIndex = -1;
+  lightbox.classList.remove('is-group', 'is-long', 'is-page');
+  lightbox.classList.add('is-video');
+  const v = document.createElement('video');
+  v.className = 'lightbox-video';
+  v.controls = true; v.muted = true; v.loop = true; v.playsInline = true; v.tabIndex = 0;
+  v.setAttribute('aria-label', 'Prototype walkthrough, log in to end of shift');
+  const at = source.currentTime;
+  v.addEventListener('loadedmetadata', () => { v.currentTime = at; }, { once: true });
+  v.src = source.currentSrc;
+  lightbox.insertBefore(v, lightboxImg);
+  lbVideo = v; lbVideoDone = onClose;
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  activateDialog(lightbox, lightboxClose);
+  v.play().catch(() => {});
+}
+
 function openLightbox(img) {
   if (!lightbox || !img) return;
   clearTimeout(lbClearTimer);      // a reopen inside the fade keeps its image
+  dropLightboxVideo();
   hideZoomTip();
   /* a Pot Clip section carrying data-lb-group is its own run; on every other
      project all of the page's photographs (#projectMedia, in reading order)
@@ -5958,6 +5985,11 @@ function closeLightbox() {
     document.body.style.overflow = '';
   }
   deactivateDialog(lightbox);
+  if (lbVideo) {
+    lbVideo.pause();
+    if (lbVideoDone) lbVideoDone(lbVideo.currentTime);
+    lbVideoDone = null;
+  }
   /* THE FLASH ON CLOSE WAS THE ALT TEXT. Jack: "a brief small text-box
      flash... while closing". Dropping the src freed the memory and did it
      on the same frame as the class came off - and an <img> with no src and
@@ -5970,6 +6002,7 @@ function closeLightbox() {
   clearTimeout(lbClearTimer);
   lbClearTimer = setTimeout(() => {
     if (lightbox.classList.contains('open')) return;
+    dropLightboxVideo();
     lightboxImg.removeAttribute('src');
     lightboxImg.alt = '';
     lightboxCaption.textContent = '';
