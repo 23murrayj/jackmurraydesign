@@ -2160,20 +2160,20 @@ function renderOperatorStudy(data) {
     ocHead('Research', 'We spent the first few weeks learning how operators work before designing the interface.')
     + '<div class="oc-methods">' + methods.map((m) => '<div class="oc-card">' + ocIcon(OC_ICON[m[0]]) + '<h3>' + m[1] + '</h3><p>' + m[2] + '</p></div>').join('') + '</div>'
     + '<div class="oc-block is-tight">' + ocPic(OC_PIC.board) + '</div>'
-    + '<figure class="oc-board"><div class="oc-row">' + h3('What operators told us') + '<span class="oc-note">Affinity map, redrawn from our FigJam board</span></div>'
+    + '<figure class="oc-board"><div class="oc-row">' + h3('What operators told us') + '</div>'
       + '<div class="oc-affinity">' + notes.map((n) => '<div class="' + n[1] + '"><h4>' + n[0] + '</h4><ul>' + n[2].map((t) => '<li>' + t + '</li>').join('') + '</ul></div>').join('') + '</div></figure>'
     + '<div class="oc-block oc-two is-middle"><div>' + h3('The simulator')
       + p('I found the machine’s existing assistance genuinely helpful. As someone who had never operated heavy equipment, having visual guidance helped me understand what I was doing and when I was going too far.')
       + p('What surprised me was how rarely I looked at the machine’s display.')
-      + '<div class="oc-quotes"><figure><blockquote>“I rarely looked at the screen unless I was trying to navigate to something.”</blockquote><figcaption>From my notes</figcaption></figure></div>'
+      + '<div class="oc-quotes"><figure><blockquote>“I rarely looked at the screen unless I was trying to navigate to something.”</blockquote></figure></div>'
       + p('Most of my attention was on moving material, not looking through the interface. That experience influenced how I designed the home screen and reinforced the importance of providing coaching at the right time.') + '</div>'
       + ocPic(OC_PIC.simulator) + '</div>'
-    + '<figure class="oc-panel oc-fig"><div class="oc-row">' + h3('Operator journey map') + '<span class="oc-note">One shift, redrawn from our FigJam board</span></div>'
+    + '<figure class="oc-panel oc-fig"><div class="oc-row">' + h3('Operator journey map') + '</div>'
       + '<div class="oc-scroll" tabindex="0">' + ocJourney() + '</div>'
       + '<p>Mapping a shift helped us identify when operators were more likely to have time for coaching. We focused on the beginning and end of the shift, when they could receive advice without having to divide their attention as much.</p></figure>'
     + '<div class="oc-block oc-two"><div>' + h3('Who we designed for') + p('The original archetypes helped us understand differences in experience and motivation. Our additional personas considered other factors, including color blindness, glare, hearing loss and limited mobility.')
-      + '<div class="oc-who"><div class="is-guided">' + figures(3, 'is-red') + '<h4>3 archetypes</h4><p>The Craftsman, the Soldier, the Quarterback</p></div>'
-      + '<div class="is-supported">' + figures(6, 'is-blue') + '<h4>6 inclusive personas</h4><p>Also noise, arthritis and a back injury</p></div></div></div>'
+      + '<div class="oc-who"><div class="is-guided">' + figures(3, 'is-red') + '<h4>3 archetypes</h4></div>'
+      + '<div class="is-supported">' + figures(6, 'is-blue') + '<h4>6 inclusive personas</h4></div></div></div>'
       + '<table class="oc-needs"><tbody>' + conditions.map((c) => '<tr><td>' + ocIcon(OC_ICON[c[0]]) + '</td><th scope="row">' + c[1] + '</th><td>' + c[2] + '</td></tr>').join('') + '</tbody></table></div>'
     + '<div class="oc-block oc-side">' + h3('Competitive analysis') + p('Existing products offered tips, performance scores and notifications, but the ones we reviewed didn’t adapt their coaching as an operator’s skills developed. This was an opportunity worth exploring.', 'is-lead') + '</div>');
 
@@ -2187,7 +2187,7 @@ function renderOperatorStudy(data) {
   ];
   const learned = ocSec('learned',
     '<h2 class="bd-h is-big">What we learned</h2>'
-    + '<ol class="oc-found">' + found.map((f) => '<li><div><span class="oc-src">' + ocIcon(OC_ICON[f[0]]) + f[1] + '</span><h3>' + f[2] + '</h3></div>'
+    + '<ol class="oc-found">' + found.map((f) => '<li><div><h3>' + f[2] + '</h3></div>'
       + '<div class="oc-panel is-ink"><p class="oc-k">Our design</p><p>' + f[3] + '</p></div></li>').join('') + '</ol>');
 
   /* ---- adaptive coaching ---- */
@@ -2271,7 +2271,12 @@ function renderOperatorStudy(data) {
     + '<div class="oc-pairs is-wide"><div class="oc-card"><h5>How far off is too far</h5><p>Each stage allows a different margin before coaching reacts. The newer the operator, the smaller the margin.</p>'
       + '<ul class="oc-margins">' + [['Guided', 25], ['Supported', 55], ['Independent', 90]].map((m) => '<li>' + ocStage(m[0]) + '<i style="width:' + m[1] + '%" aria-hidden="true"></i></li>').join('') + '</ul></div>'
       + '<div class="oc-card"><h5>What counts as a calm moment</h5><p>The machine already knows: it’s parked, it’s been idle for 20 seconds, or the bucket is down while a truck pulls in.</p></div></div>'
-    + '<p class="oc-note is-foot">Every number here is a proposal to pilot, not a tested value.</p></div></details>';
+    + '<p class="oc-note is-foot">Every number here is a proposal to pilot, not a tested value.</p>'
+    + '<h4 class="oc-h oc-block">Products I looked at</h4><div class="oc-trusted">' + trusted.map((t) => ocPair(t[0], t[1], 'oc-pair')).join('') + '</div>'
+    + '<h4 class="oc-h oc-block">Research notes</h4>'
+    + '<p class="oc-p"><b>Where the findings came from.</b> Being monitored, timing and phone access: expert interviews. Rarely looking at the display: the simulator session. Different needs: interviews and personas.</p>'
+    + '<p class="oc-p"><b>Who we designed for.</b> The three archetypes were the Craftsman, the Soldier and the Quarterback. Our personas also covered noise, arthritis and a back injury.</p>'
+    + '<p class="oc-p">The affinity map and journey map are redrawn from our FigJam board.</p></div></details>';
   const coaching = ocSec('coaching',
     '<div class="bd-head2 is-lead oc-lede"><h2 class="bd-h is-big">Adaptive coaching</h2><div>'
       + '<p>One of the biggest challenges was that solutions for one group of operators often created problems for another. Adding more coaching could help someone who was learning, but it could frustrate someone who had been operating machines for decades.</p>'
@@ -2298,7 +2303,7 @@ function renderOperatorStudy(data) {
     + '<div class="oc-block">' + h3('Why this approach?') + p('Research on learning and interruptions helped inform the concept. Guidance that helps beginners may be unnecessary for experienced users, frequent feedback can become something learners depend on, and interruptions are generally less disruptive at natural breaks in a task.')
       + '<div class="oc-why">' + research3.map((r) => '<div class="oc-panel"><p class="oc-k"><b>' + r[0] + '</b> · ' + r[1] + '</p><p class="oc-so">' + r[2] + '</p></div>').join('') + '</div>'
       + p('I also explored how other products communicate progress, explain their decisions and give users control over notifications.', 'oc-also')
-      + '<div class="oc-trusted">' + trusted.map((t) => ocPair(t[0], t[1], 'oc-pair')).join('') + '</div></div>'
+      + '</div>'
     + logic);
 
   /* ---- the design ---- */

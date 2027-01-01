@@ -5101,10 +5101,11 @@ stay unreadable. No stand-ins are left.
 **Sandcastles photo order (2026-12-31, Jack):** in the right-hand stack the stage photo is on top and the bookmark is at the bottom. Older notes that say otherwise are history. Alt strings 2 and 3 follow that order.
 
 **The writing was replaced on 2027-01-01 with Jack's revised draft** (about
-2,300 visible words, plus about 950 inside "See the decision logic"). Plain,
+2,240 visible words, plus about 1,050 inside "See the decision logic"). Plain,
 first person for his decisions, "we" for the team's; add no claims. The
 detail his draft trimmed (the full stage table, how each attention level
-behaves, what the system reads) lives inside the decision logic, not on the
+behaves, what the system reads, the app examples, where each finding came
+from, the archetype names) lives inside the decision logic, not on the
 main page. The Team fix / My redesign / Still open column stays: it keeps his
 work and the team's apart. Other languages' write-ups still hold the old text
 until he asks.
