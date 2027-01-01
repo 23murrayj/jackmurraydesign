@@ -193,6 +193,23 @@ const projectData = {
     detailImages: []
   },
 
+  'operator-coaching': {
+    bg: '#2F7F86',
+    thumb: { src: '/assets/projects/operator-coaching/thumb.jpg?v=7d539967', w: 1400, h: 1050, altIndex: 1, small: '/assets/projects/operator-coaching/thumb-800.jpg?v=fe347706' },
+    category: 'UX/UI',
+    skills: ['skill.user-research', 'skill.usability-testing', 'skill.interaction-design'],
+    title: 'OPERATOR COACHING INTERFACE',
+    desc: "Adaptive coaching interface for heavy equipment operators.",
+    type: 'Industrial UX Design Challenge · Fortune 500 partner',
+    year: '2025',
+    role: 'UX Research & Design',
+    // Jack's case study, built by renderOperatorStudy (SECTION 06)
+    layout: 'case',
+    hero: { src: '/assets/projects/operator-coaching/thumb.jpg?v=7d539967', w: 1400, h: 1050 },
+    caseStudy: { operator: true },
+    detailImages: []
+  },
+
   'pot-clip': {
     /* THE CARD IS A PIECE JACK MADE FOR THE SLOT. "Change the project card
        to newAlessicard.png" - the render on its own red ground with four
@@ -666,23 +683,6 @@ const projectData = {
       // index into the alt.N series, 0-based — 13 resolves proj.…alt.14
       altIndex: 13,
     },
-  },
-
-  'operator-coaching': {
-    bg: '#2F7F86',
-    thumb: { src: '/assets/projects/operator-coaching/thumb.jpg?v=7d539967', w: 1400, h: 1050, altIndex: 1, small: '/assets/projects/operator-coaching/thumb-800.jpg?v=fe347706' },
-    category: 'UX/UI',
-    skills: ['skill.user-research', 'skill.usability-testing', 'skill.interaction-design'],
-    title: 'OPERATOR COACHING INTERFACE',
-    desc: "Adaptive coaching interface for heavy equipment operators.",
-    type: 'Industrial UX Design Challenge · Fortune 500 partner',
-    year: '2025',
-    role: 'UX Research & Design',
-    // Jack's case study, built by renderOperatorStudy (SECTION 06)
-    layout: 'case',
-    hero: { src: '/assets/projects/operator-coaching/thumb.jpg?v=7d539967', w: 1400, h: 1050 },
-    caseStudy: { operator: true },
-    detailImages: []
   },
 
   'fuse-partners-in-crime': {

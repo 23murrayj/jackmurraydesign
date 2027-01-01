@@ -51,12 +51,12 @@
       "destination": "/pages/bradley-redesign.html"
     },
     {
-      "source": "/work/pot-clip",
-      "destination": "/pages/pot-clip.html"
-    },
-    {
       "source": "/work/operator-coaching",
       "destination": "/pages/operator-coaching.html"
+    },
+    {
+      "source": "/work/pot-clip",
+      "destination": "/pages/pot-clip.html"
     },
     {
       "source": "/work/fuse-partners-in-crime",
