@@ -7813,8 +7813,8 @@ html[lang="ja"] .hero-name { letter-spacing: -0.04em; }
 .oc-menus .oc-shot { border: 0; }
 /* flex by each photo's ratio, so the pair is one height with nothing cropped */
 .oc-photos { display: flex; gap: 24px; align-items: flex-start; margin-top: 20px; }
-.oc-photos > :first-child { flex: 1.232 1 0; }
-.oc-photos > :last-child { flex: .75 1 0; }
+.oc-photos > :first-child { flex: 1.538 1 0; }
+.oc-photos > :last-child { flex: .9375 1 0; }
 .oc .oc-method { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
 .oc-method dt { font-size: 0.9375rem; font-weight: 600; color: var(--muted); }
 .oc-method dd { margin-top: 6px; font-size: 1.1875rem; font-weight: 600; line-height: 1.4; }
